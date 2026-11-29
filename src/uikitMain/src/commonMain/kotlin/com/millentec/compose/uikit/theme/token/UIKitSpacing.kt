@@ -1,11 +1,13 @@
 package com.millentec.compose.uikit.theme.token
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.foundation.isDesktopOS
 
+@Immutable
 data class UIKitSpacingTokens(
     val noneSpacing: Dp = 0.dp,
     val smallSpacing: Dp = 4.dp,
@@ -23,10 +25,8 @@ data class UIKitSpacingTokens(
     val subheadSpacing: Dp = 12.dp,
     val itemSpacing: Dp = 8.dp,
     val cardPadding: Dp = 12.dp,
-
-    val interactiveHotspot: Dp = if (isDesktopOS()) 24.dp else 44.dp
 )
 
 val LocalUIKitSpacing = staticCompositionLocalOf { UIKitSpacingTokens() }
 val UIKitSpacing: UIKitSpacingTokens
-    @Composable get() = LocalUIKitSpacing.current
+    @Composable @ReadOnlyComposable get() = LocalUIKitSpacing.current

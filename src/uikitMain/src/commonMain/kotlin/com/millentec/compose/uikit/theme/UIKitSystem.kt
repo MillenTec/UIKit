@@ -1,7 +1,9 @@
 package com.millentec.compose.uikit.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
+@Immutable
 data class UIKitThemeSystem(
     val controlSurfaceColor: Color,
     val controlTextColor: Color,

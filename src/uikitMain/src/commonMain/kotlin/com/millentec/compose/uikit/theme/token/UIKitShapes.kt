@@ -2,11 +2,14 @@ package com.millentec.compose.uikit.theme.token
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
+@Immutable
 data class UIKitShapeTokens(
     val none: Shape = RectangleShape,
     val small: Shape = RoundedCornerShape(4.dp),
@@ -19,4 +22,4 @@ data class UIKitShapeTokens(
 
 val LocalUIKitShapes = staticCompositionLocalOf { UIKitShapeTokens() }
 val UIKitShapes: UIKitShapeTokens
-    @Composable get() = LocalUIKitShapes.current
+    @Composable @ReadOnlyComposable get() = LocalUIKitShapes.current

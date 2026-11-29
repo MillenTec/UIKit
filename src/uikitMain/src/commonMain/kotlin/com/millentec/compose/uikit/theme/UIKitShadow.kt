@@ -1,12 +1,14 @@
 package com.millentec.compose.uikit.theme
 
 import androidx.annotation.FloatRange
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 
+@Immutable
 data class UIKitShadowSchema(
     val radius: Dp,
     val spread: Dp,
@@ -26,6 +28,7 @@ data class UIKitShadowSchema(
         )
 }
 
+@Immutable
 data class UIKitThemeElevation(
     val shadowL0: List<UIKitShadowSchema>,
     val shadowL1: List<UIKitShadowSchema>,

@@ -2,6 +2,7 @@ package com.millentec.compose.uikit.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
@@ -35,17 +36,17 @@ sealed interface IUIKitTheme {
 val LocalUIKitTheme = staticCompositionLocalOf { IUIKitTheme.Default }
 
 val UIKitTheme: IUIKitTheme
-    @Composable get() = LocalUIKitTheme.current
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current
 val UIKitColor: UIKitThemeColors
-    @Composable get() = LocalUIKitTheme.current.colors
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.colors
 val UIKitMaterial: UIKitThemeMaterial
-    @Composable get() = LocalUIKitTheme.current.material
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.material
 val UIKitElevation: UIKitThemeElevation
-    @Composable get() = LocalUIKitTheme.current.elevation
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.elevation
 val UIKitSystemTheme: UIKitThemeSystem
-    @Composable get() = LocalUIKitTheme.current.system
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.system
 val UIKitComponentsTheme: UIKitThemeComponents
-    @Composable get() = LocalUIKitTheme.current.components
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.components
 
 @Composable
 fun UIKitTheme(theme: IUIKitTheme, content: @Composable () -> Unit) {

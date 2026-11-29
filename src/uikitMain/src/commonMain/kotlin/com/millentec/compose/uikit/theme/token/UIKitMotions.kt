@@ -1,8 +1,11 @@
 package com.millentec.compose.uikit.theme.token
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 
+@Immutable
 data class UIKitMotionTokens(
     val regularSpringDampingRatio: Float = 0.7f,
     val regularSpringStiffness: Float = 240f,
@@ -22,4 +25,4 @@ data class UIKitMotionTokens(
 
 val LocalUIKitMotions = staticCompositionLocalOf { UIKitMotionTokens() }
 val UIKitMotions: UIKitMotionTokens
-    @Composable get() = LocalUIKitMotions.current
+    @Composable @ReadOnlyComposable get() = LocalUIKitMotions.current

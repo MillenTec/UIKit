@@ -1,7 +1,9 @@
 package com.millentec.compose.uikit.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
+@Immutable
 data class UIKitThemeComponents(
     val buttonControl: UIKitButtonControlTheme,
     val menu: UIKitMenuTheme,
@@ -9,6 +11,7 @@ data class UIKitThemeComponents(
     val flyout: UIKitFlyoutTheme,
     val materialControl: UIKitMaterialControlTheme
 ) {
+    @Immutable
     data class UIKitButtonControlTheme(
         val surface: Color,
         val text: Color,
@@ -18,6 +21,7 @@ data class UIKitThemeComponents(
         val borderDisabled: Color
     )
 
+    @Immutable
     data class UIKitMenuTheme(
         val surface: Color,
         val text: Color,
@@ -34,6 +38,7 @@ data class UIKitThemeComponents(
         val disabledSeparator: Color
     )
 
+    @Immutable
     data class UIKitCardTheme(
         val surface: Color,
         val header: Color,
@@ -45,12 +50,14 @@ data class UIKitThemeComponents(
         val disabledBorder: Color
     )
 
+    @Immutable
     data class UIKitFlyoutTheme(
         val surface: Color,
         val surfaceModal: Color,
         val border: Color
     )
 
+    @Immutable
     data class UIKitMaterialControlTheme(
         val surface: Color,
         val border: Color,

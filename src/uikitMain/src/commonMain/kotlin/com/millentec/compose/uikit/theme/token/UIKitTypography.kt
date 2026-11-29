@@ -1,6 +1,8 @@
 package com.millentec.compose.uikit.theme.token
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -8,6 +10,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.millentec.compose.uikit.foundation.isDesktopOS
 
+@Immutable
 data class UIKitTypographyTokens(
     /**
      * 大型显示文本, 用于需突出强调的文本
@@ -178,4 +181,4 @@ val LocalUIKitTypography = staticCompositionLocalOf {
 }
 
 val UIKitTypography: UIKitTypographyTokens
-    @Composable get() = LocalUIKitTypography.current
+    @Composable @ReadOnlyComposable get() = LocalUIKitTypography.current

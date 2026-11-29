@@ -1,7 +1,9 @@
 package com.millentec.compose.uikit.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
+@Immutable
 data class UIKitThemeColors(
     val surface: UIKitSurfaceTheme,
     val text: UIKitTextTheme,
@@ -9,6 +11,7 @@ data class UIKitThemeColors(
     val semantics: UIKitSemanticsTheme,
     val basicColors: UIKitBasicColorsTheme,
 ) {
+    @Immutable
     data class UIKitSurfaceTheme(
         val background: Color,
         val surfaceModal: Color,
@@ -19,6 +22,7 @@ data class UIKitThemeColors(
         val disabled: Color
     )
 
+    @Immutable
     data class UIKitTextTheme(
         val primary: Color,
         val secondary: Color,
@@ -28,6 +32,7 @@ data class UIKitThemeColors(
         val reversed: Color
     )
 
+    @Immutable
     data class UIKitStrokeTheme(
         val primary: Color,
         val light: Color,
@@ -35,6 +40,7 @@ data class UIKitThemeColors(
         val disabled: Color
     )
 
+    @Immutable
     data class UIKitMultiColorSchema(
         val primary: Color,
         val secondary: Color,
@@ -42,6 +48,7 @@ data class UIKitThemeColors(
         val fourth: Color
     )
 
+    @Immutable
     data class UIKitSemanticsTheme(
         val accent: UIKitMultiColorSchema,
         val positive: UIKitMultiColorSchema,
@@ -49,6 +56,7 @@ data class UIKitThemeColors(
         val negative: UIKitMultiColorSchema
     )
 
+    @Immutable
     data class UIKitBasicColorsTheme(
         val white: Color,
         val black: Color,
