@@ -18,8 +18,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
  */
 sealed interface IUIKitTheme {
     val colors: UIKitThemeColors
-    val material: UIKitThemeMaterial
-    val elevation: UIKitThemeElevation
+    val materials: UIKitThemeMaterials
+    val elevations: UIKitThemeElevation
     val system: UIKitThemeSystem
     val components: UIKitThemeComponents
 
@@ -37,13 +37,13 @@ val LocalUIKitTheme = staticCompositionLocalOf { IUIKitTheme.Default }
 
 val UIKitTheme: IUIKitTheme
     @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current
-val UIKitColor: UIKitThemeColors
+val UIKitColors: UIKitThemeColors
     @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.colors
-val UIKitMaterial: UIKitThemeMaterial
-    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.material
-val UIKitElevation: UIKitThemeElevation
-    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.elevation
-val UIKitSystemTheme: UIKitThemeSystem
+val UIKitMaterials: UIKitThemeMaterials
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.materials
+val UIKitElevations: UIKitThemeElevation
+    @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.elevations
+val UIKitSystemColors: UIKitThemeSystem
     @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.system
 val UIKitComponentsTheme: UIKitThemeComponents
     @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current.components

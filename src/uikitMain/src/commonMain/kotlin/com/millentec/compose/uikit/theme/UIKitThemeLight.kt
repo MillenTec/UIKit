@@ -9,21 +9,21 @@ open class UIKitThemeLight: IUIKitTheme {
     override fun equals(other: Any?): Boolean {
         return if (other is IUIKitTheme) {
             this.colors == other.colors
-                    && this.material == other.material
-                    && this.elevation == other.elevation
+                    && this.materials == other.materials
+                    && this.elevations == other.elevations
                     && this.system == other.system
                     && this.components === other.components
         } else false
     }
 
     override fun toString(): String {
-        return "UIKitTheme(colors=$colors, material=$material, elevation=$elevation, system=$system, components=$components)"
+        return "UIKitTheme(colors=$colors, material=$materials, elevation=$elevations, system=$system, components=$components)"
     }
 
     override fun hashCode(): Int {
         var result = colors.hashCode()
-        result = 31 * result + material.hashCode()
-        result = 31 * result + elevation.hashCode()
+        result = 31 * result + materials.hashCode()
+        result = 31 * result + elevations.hashCode()
         result = 31 * result + system.hashCode()
         result = 31 * result + components.hashCode()
         return result
@@ -159,8 +159,8 @@ open class UIKitThemeLight: IUIKitTheme {
         )
     }
 
-    override val material: UIKitThemeMaterial by lazy {
-        UIKitThemeMaterial(
+    override val materials: UIKitThemeMaterials by lazy {
+        UIKitThemeMaterials(
             ultraThin = UIKitAcrylicMaterial(
                 blurRadius = 20.dp,
                 tint = this.colors.surface.top,
@@ -207,7 +207,7 @@ open class UIKitThemeLight: IUIKitTheme {
         )
     }
 
-    override val elevation: UIKitThemeElevation by lazy {
+    override val elevations: UIKitThemeElevation by lazy {
         UIKitThemeElevation(
             shadowL0 = listOf(
                 UIKitShadowSchema(
@@ -374,7 +374,7 @@ open class UIKitThemeLight: IUIKitTheme {
             ),
             materialControl = UIKitThemeComponents.UIKitMaterialControlTheme(
                 surface = this.colors.surface.top,
-                border = this.material.strokeOverlay.primary,
+                border = this.materials.strokeOverlay.primary,
                 label = this.system.labelColor,
                 overlayIndicator = Color(0x401D1D1F)
             )

@@ -12,7 +12,7 @@ data class UIKitAcrylicMaterial(
 )
 
 @Immutable
-data class UIKitThemeMaterial(
+data class UIKitThemeMaterials(
     val ultraThin: UIKitAcrylicMaterial,
     val thin: UIKitAcrylicMaterial,
     val regular: UIKitAcrylicMaterial,
