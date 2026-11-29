@@ -32,7 +32,7 @@ import com.millentec.compose.uikit.theme.*
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(UIKitTheme(
+    UIKitThemeHost(IUIKitTheme(
         colors = UIKitColors.getLight()
     )) {
         Column(

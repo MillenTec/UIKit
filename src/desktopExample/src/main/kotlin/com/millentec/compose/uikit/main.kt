@@ -26,9 +26,9 @@ fun main() = application {
     ) {
         UIKitThemeHost(
             when (AppTheme.theme.collectAsState().value) {
-                ThemeType.System -> if (isSystemInDarkTheme()) UIKitTheme.getDark() else UIKitTheme.getLight()
-                ThemeType.Light -> UIKitTheme.getLight()
-                ThemeType.Dark -> UIKitTheme.getDark()
+                ThemeType.System -> if (isSystemInDarkTheme()) IUIKitTheme.getDark() else IUIKitTheme.getLight()
+                ThemeType.Light -> IUIKitTheme.getLight()
+                ThemeType.Dark -> IUIKitTheme.getDark()
             }
         ) {
             Column(

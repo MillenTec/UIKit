@@ -1,0 +1,55 @@
+package com.millentec.compose.uikit.theme
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+
+/**
+ * UIKit 主题接口, 包含 UIKit 所有可主题化 DesignTokens
+ *
+ * ## 使用
+ * 你需要使用 [UIKitTheme] 为你的页面应用主题, 一般将其放置于最顶层, 其下的所有元素都会使用传入的主题
+ *
+ * 你可以选择内置主题的其一或自定义主题传入 UIKitTheme, [Light] (等价于 [UIKitThemeLight]), [Dark] (等价于 [UIKitThemeDark])  或 [Default] (等价于 [Light])
+ *
+ * ## 自定义主题
+ * 实现该接口即可自定义主题, 但你不应该直接实现 [IUIKitTheme], 你需要继承 [UIKitThemeLight] 或 [UIKitThemeDark] 并覆写你需要的字段以创建派生主题
+ */
+sealed interface IUIKitTheme {
+    val colors: UIKitThemeColors
+    val material: UIKitThemeMaterial
+    val elevation: UIKitThemeElevation
+    val system: UIKitThemeSystem
+    val components: UIKitThemeComponents
+
+    companion object {
+        val Default: IUIKitTheme
+            get() = UIKitThemeLight()
+        val Light: IUIKitTheme
+            get() = UIKitThemeLight()
+        val Dark: IUIKitTheme
+            get() = UIKitThemeDark()
+    }
+}
+
+val LocalUIKitTheme = staticCompositionLocalOf { IUIKitTheme.Default }
+
+val UIKitTheme: IUIKitTheme
+    @Composable get() = LocalUIKitTheme.current
+val UIKitColor: UIKitThemeColors
+    @Composable get() = LocalUIKitTheme.current.colors
+val UIKitMaterial: UIKitThemeMaterial
+    @Composable get() = LocalUIKitTheme.current.material
+val UIKitElevation: UIKitThemeElevation
+    @Composable get() = LocalUIKitTheme.current.elevation
+val UIKitSystemTheme: UIKitThemeSystem
+    @Composable get() = LocalUIKitTheme.current.system
+val UIKitComponentsTheme: UIKitThemeComponents
+    @Composable get() = LocalUIKitTheme.current.components
+
+@Composable
+fun UIKitTheme(theme: IUIKitTheme, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalUIKitTheme provides theme) {
+        content()
+    }
+}

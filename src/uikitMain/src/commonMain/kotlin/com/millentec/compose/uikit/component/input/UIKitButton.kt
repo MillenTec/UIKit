@@ -37,7 +37,7 @@ import com.millentec.compose.uikit.theme.*
 @Preview
 private fun Preview() {
     UIKitThemeHost(
-        UIKitTheme(
+        IUIKitTheme(
             colors = UIKitColors.getLight()
         )
     ) {

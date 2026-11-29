@@ -35,7 +35,7 @@ import com.millentec.compose.uikit.theme.*
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(UIKitTheme.getDark()) {
+    UIKitThemeHost(IUIKitTheme.getDark()) {
         UIKitCodeViewer(
             config = UIKitCodeBlockConfig.kotlin(UIKitCodeBlockColors.IntelliJ),
         ) {
