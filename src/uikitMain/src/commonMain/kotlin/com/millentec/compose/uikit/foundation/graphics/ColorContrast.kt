@@ -1,6 +1,9 @@
 package com.millentec.compose.uikit.foundation.graphics
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
+import com.millentec.compose.uikit.theme.UIKitColors
 import kotlin.math.pow
 
 private fun linearize(c: Float): Double = when {
@@ -26,3 +29,23 @@ fun Color.contrast(color: Color): Double {
     return Color.contrast(this, color)
 }
 
+fun Color.compareContrast(
+    colors: List<Color>,
+    getMin: Boolean = false
+): Color {
+    return if (getMin) {
+        colors.minBy { this.contrast(it) }
+    } else colors.maxBy { this.contrast(it) }
+}
+
+fun Color.compareContrast(
+    color1: Color,
+    color2: Color,
+    getMin: Boolean = false
+) = compareContrast(listOf(color1, color2), getMin)
+
+@Composable
+@ReadOnlyComposable
+fun Color.contentColor(): Color {
+    return compareContrast(UIKitColors.text.primary, UIKitColors.text.reversed)
+}

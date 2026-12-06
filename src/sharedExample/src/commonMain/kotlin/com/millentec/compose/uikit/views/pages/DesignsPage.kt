@@ -14,9 +14,10 @@ import com.millentec.compose.uikit.foundation.UIKitNavigationType
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Symbols
 import com.millentec.compose.uikit.theme.LocalStrings
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
-import com.millentec.compose.uikit.theme.getUIKitTypography
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
@@ -26,27 +27,27 @@ fun DesignsPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush),
+            .background(UIKitSystemColors.applicationBackgroundColor),
         contentPadding = PaddingValues(
-            start = getUIKitLayout().screenSideSpacing,
-            top = getUIKitLayout().screenSideSpacing,
-            end = getUIKitLayout().screenSideSpacing,
+            start = UIKitSpacing.screenSideSpacing,
+            top = UIKitSpacing.screenSideSpacing,
+            end = UIKitSpacing.screenSideSpacing,
             bottom = maxOf(
-                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                getUIKitLayout().screenSideSpacing
+                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                UIKitSpacing.screenSideSpacing
             )
         ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
     ) {
         item {
             Text(
                 text = LocalStrings.current.designs.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(Modifier.height(UIKitSpacing.titleSpacing))
         }
 
         item {

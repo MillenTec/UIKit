@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,6 +43,7 @@ import com.millentec.compose.uikit.component.input.UIKitToggleSwitch
 import com.millentec.compose.uikit.component.layout.*
 import com.millentec.compose.uikit.foundation.UIKitHSVColor
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
+import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
 import com.millentec.compose.uikit.foundation.helper.toHsv
@@ -55,6 +55,7 @@ import com.millentec.compose.uikit.icons.fluenticons.animatable.*
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
 import com.millentec.compose.uikit.icons.fluenticons.resizeable.shapes
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.*
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -81,8 +82,8 @@ private class OptionState(
 @Preview
 private fun OptionsWindowPreview() {
     val optionState = OptionState(
-        initialTint = getUIKitColors().textFillColorPrimaryBrush.toHsv(),
-        initialBackground = getUIKitColors().contentFillColorSecondaryBrush.toHsv()
+        initialTint = UIKitColors.text.primary.toHsv(),
+        initialBackground = UIKitSystemColors.cardSurfaceColor.toHsv()
     )
 
     optionState.iconPreview.value = {
@@ -122,7 +123,7 @@ private fun OptionsWindow(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize(),
-        contentPadding = PaddingValues(getUIKitLayout().x2Spacing)
+        contentPadding = PaddingValues(UIKitSpacing.x2Spacing)
     ) {
         item {
             Column(
@@ -130,27 +131,27 @@ private fun OptionsWindow(
                     .fillMaxWidth()
                     .animateContentSize(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis
+                            UIKitMotions.motionRegular
                         )
                     )
             ) {
                 AnimatedVisibility(
                     visible = state.iconPreview.value != null,
-                    enter = fadeIn(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis)),
-                    exit = fadeOut(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis))
+                    enter = fadeIn(animationSpec = tween(UIKitMotions.transformRegular)),
+                    exit = fadeOut(animationSpec = tween(UIKitMotions.transformRegular))
                 ) {
                     Column {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                .clip(UIKitShapes.card)
                                 .fillMaxWidth()
-                                .background(getUIKitColors().contentFillColorSecondaryBrush)
-                                .padding(getUIKitLayout().mediumSpacing),
+                                .background(UIKitSystemColors.cardSurfaceColor)
+                                .padding(UIKitSpacing.mediumSpacing),
                             contentAlignment = Alignment.Center,
                             content = state.iconPreview.value ?: {}
                         )
 
-                        Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                        Spacer(Modifier.height(UIKitSpacing.basicSpacing))
                     }
                 }
             }
@@ -162,14 +163,14 @@ private fun OptionsWindow(
                     .fillMaxWidth()
                     .animateContentSize(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis
+                            UIKitMotions.motionRegular
                         )
                     )
             ) {
                 AnimatedVisibility(
                     visible = state.iconPreview.value != null,
-                    enter = fadeIn(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis)),
-                    exit = fadeOut(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis))
+                    enter = fadeIn(animationSpec = tween(UIKitMotions.transformRegular)),
+                    exit = fadeOut(animationSpec = tween(UIKitMotions.transformRegular))
                 ) {
                     Column {
                         Row(
@@ -177,19 +178,19 @@ private fun OptionsWindow(
                         ) {
                             Text(
                                 text = LocalStrings.current.designs.fluentIcons.options.info,
-                                style = getUIKitTypography().body,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.body,
+                                color = UIKitColors.text.secondary
                             )
 
-                            Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                            Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                             HorizontalDivider(
                                 thickness = 1.dp,
-                                color = getUIKitColors().lineFillColorPrimaryBrush
+                                color = UIKitColors.stroke.primary
                             )
                         }
 
-                        Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                        Spacer(Modifier.height(UIKitSpacing.basicSpacing))
                     }
                 }
             }
@@ -201,14 +202,14 @@ private fun OptionsWindow(
                     .fillMaxWidth()
                     .animateContentSize(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis
+                            UIKitMotions.motionRegular
                         )
                     )
             ) {
                 AnimatedVisibility(
                     visible = state.iconPreview.value != null,
-                    enter = fadeIn(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis)),
-                    exit = fadeOut(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis))
+                    enter = fadeIn(animationSpec = tween(UIKitMotions.transformRegular)),
+                    exit = fadeOut(animationSpec = tween(UIKitMotions.transformRegular))
                 ) {
                     UIKitGroupedCard {
                         SettingCard(
@@ -218,8 +219,8 @@ private fun OptionsWindow(
                         ) {
                             Text(
                                 text = state.iconInfo.value?.iconName ?: LocalStrings.current.designs.fluentIcons.options.unknown,
-                                style = getUIKitTypography().body,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.body,
+                                color = UIKitColors.text.secondary
                             )
                         }
                         Divider()
@@ -230,13 +231,13 @@ private fun OptionsWindow(
                         ) {
                             Text(
                                 text = state.iconInfo.value?.iconSize ?: LocalStrings.current.designs.fluentIcons.options.unknown,
-                                style = getUIKitTypography().body,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.body,
+                                color = UIKitColors.text.secondary
                             )
                         }
                     }
 
-                    Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.basicSpacing))
                 }
             }
         }
@@ -247,33 +248,33 @@ private fun OptionsWindow(
                     .fillMaxWidth()
                     .animateContentSize(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis
+                            UIKitMotions.motionRegular
                         )
                     )
             ) {
                 AnimatedVisibility(
                     visible = state.extendedOptions.value != null,
-                    enter = fadeIn(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis)),
-                    exit = fadeOut(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis))
+                    enter = fadeIn(animationSpec = tween(UIKitMotions.transformRegular)),
+                    exit = fadeOut(animationSpec = tween(UIKitMotions.transformRegular))
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = LocalStrings.current.designs.fluentIcons.options.extension,
-                            style = getUIKitTypography().body,
-                            color = getUIKitColors().textFillColorSecondaryBrush
+                            style = UIKitTypography.body,
+                            color = UIKitColors.text.secondary
                         )
 
-                        Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                        Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                         HorizontalDivider(
                             thickness = 1.dp,
-                            color = getUIKitColors().lineFillColorPrimaryBrush
+                            color = UIKitColors.stroke.primary
                         )
                     }
 
-                    Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.basicSpacing))
                 }
             }
         }
@@ -284,21 +285,21 @@ private fun OptionsWindow(
                     .fillMaxWidth()
                     .animateContentSize(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis
+                            UIKitMotions.motionRegular
                         )
                     )
             ) {
                 AnimatedVisibility(
                     visible = state.extendedOptions.value != null,
-                    enter = fadeIn(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis)),
-                    exit = fadeOut(animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis))
+                    enter = fadeIn(animationSpec = tween(UIKitMotions.transformRegular)),
+                    exit = fadeOut(animationSpec = tween(UIKitMotions.transformRegular))
                 ) {
                     Column {
                         Column(
                             content = state.extendedOptions.value ?: {}
                         )
 
-                        Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                        Spacer(Modifier.height(UIKitSpacing.basicSpacing))
                     }
                 }
             }
@@ -310,24 +311,24 @@ private fun OptionsWindow(
             ) {
                 Text(
                     text = LocalStrings.current.designs.fluentIcons.options.general,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorSecondaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.secondary
                 )
 
-                Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                 HorizontalDivider(
                     thickness = 1.dp,
-                    color = getUIKitColors().lineFillColorPrimaryBrush
+                    color = UIKitColors.stroke.primary
                 )
             }
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
         }
 
         item {
             UIKitSettingCard(
-                icon = FluentIcons.layerDiagonal(getUIKitColors().textFillColorPrimaryBrush, true),
+                icon = FluentIcons.layerDiagonal(UIKitColors.text.primary, true),
                 title = LocalStrings.current.designs.fluentIcons.options.layeredIcon,
                 onClick = {
                     state.isLayered.value = !state.isLayered.value
@@ -341,7 +342,7 @@ private fun OptionsWindow(
                 )
             }
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
         }
         
         item {
@@ -360,24 +361,24 @@ private fun OptionsWindow(
                     }
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 val itemHeight = 48.dp
 
                 val optionalColor = listOf(
-                    OptionalColorInfo(getUIKitColors().textFillColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.primary),
-                    OptionalColorInfo(getUIKitColors().textFillColorPrimaryBrushReversed, LocalStrings.current.designs.fluentIcons.options.colors.reversed),
-                    OptionalColorInfo(getUIKitColors().highlightColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
-                    OptionalColorInfo(getUIKitColors().successGreenColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.success),
-                    OptionalColorInfo(getUIKitColors().warningYellowColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.warning),
-                    OptionalColorInfo(getUIKitColors().errorRedColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.error),
+                    OptionalColorInfo(UIKitColors.text.primary, LocalStrings.current.designs.fluentIcons.options.colors.primary),
+                    OptionalColorInfo(UIKitColors.text.reversed, LocalStrings.current.designs.fluentIcons.options.colors.reversed),
+                    OptionalColorInfo(UIKitColors.semantics.accent.primary, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
+                    OptionalColorInfo(UIKitColors.semantics.positive.primary, LocalStrings.current.designs.fluentIcons.options.colors.success),
+                    OptionalColorInfo(UIKitColors.semantics.warning.primary, LocalStrings.current.designs.fluentIcons.options.colors.warning),
+                    OptionalColorInfo(UIKitColors.semantics.negative.primary, LocalStrings.current.designs.fluentIcons.options.colors.error),
                 )
 
                 BoxWithConstraints {
                     LazyVerticalGrid(
                         modifier = Modifier
                             .height(
-                                (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + getUIKitLayout().smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
+                                (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + UIKitSpacing.smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
                             ),
                         columns = GridCells.Adaptive(128.dp),
                         userScrollEnabled = false
@@ -385,8 +386,8 @@ private fun OptionsWindow(
                         items(optionalColor.size) {
                             Box(
                                 modifier = Modifier
-                                    .padding(getUIKitLayout().smallSpacing)
-                                    .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                    .padding(UIKitSpacing.smallSpacing)
+                                    .clip(UIKitShapes.card)
                                     .height(itemHeight)
                                     .background(optionalColor[it].color)
                                     .uikitClickable(
@@ -399,8 +400,8 @@ private fun OptionsWindow(
                             ) {
                                 Text(
                                     text = optionalColor[it].name,
-                                    style = getUIKitTypography().body,
-                                    color = UIKitColors.contentColor(optionalColor[it].color),
+                                    style = UIKitTypography.body,
+                                    color = optionalColor[it].color.contentColor(),
                                 )
                             }
                         }
@@ -408,7 +409,7 @@ private fun OptionsWindow(
                 }
             }
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
         }
 
         item {
@@ -427,24 +428,24 @@ private fun OptionsWindow(
                     }
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 val itemHeight = 48.dp
 
                 val optionalColor = listOf(
-                    OptionalColorInfo(getUIKitColors().contentFillColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.primary),
-                    OptionalColorInfo(getUIKitColors().contentFillColorSecondaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.secondary),
-                    OptionalColorInfo(getUIKitColors().highlightColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
-                    OptionalColorInfo(getUIKitColors().successGreenColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.success),
-                    OptionalColorInfo(getUIKitColors().warningYellowColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.warning),
-                    OptionalColorInfo(getUIKitColors().errorRedColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.error),
+                    OptionalColorInfo(UIKitSystemColors.applicationBackgroundColor, LocalStrings.current.designs.fluentIcons.options.colors.primary),
+                    OptionalColorInfo(UIKitSystemColors.cardSurfaceColor, LocalStrings.current.designs.fluentIcons.options.colors.secondary),
+                    OptionalColorInfo(UIKitColors.semantics.accent.fourth, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
+                    OptionalColorInfo(UIKitColors.semantics.positive.fourth, LocalStrings.current.designs.fluentIcons.options.colors.success),
+                    OptionalColorInfo(UIKitColors.semantics.warning.fourth, LocalStrings.current.designs.fluentIcons.options.colors.warning),
+                    OptionalColorInfo(UIKitColors.semantics.negative.fourth, LocalStrings.current.designs.fluentIcons.options.colors.error),
                 )
 
                 BoxWithConstraints {
                     LazyVerticalGrid(
                         modifier = Modifier
                             .height(
-                                (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + getUIKitLayout().smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
+                                (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + UIKitSpacing.smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
                             ),
                         columns = GridCells.Adaptive(128.dp),
                         userScrollEnabled = false
@@ -452,8 +453,8 @@ private fun OptionsWindow(
                         items(optionalColor.size) {
                             Box(
                                 modifier = Modifier
-                                    .padding(getUIKitLayout().smallSpacing)
-                                    .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                    .padding(UIKitSpacing.smallSpacing)
+                                    .clip(UIKitShapes.card)
                                     .height(itemHeight)
                                     .background(optionalColor[it].color)
                                     .uikitClickable(
@@ -466,8 +467,8 @@ private fun OptionsWindow(
                             ) {
                                 Text(
                                     text = optionalColor[it].name,
-                                    style = getUIKitTypography().body,
-                                    color = UIKitColors.contentColor(optionalColor[it].color),
+                                    style = UIKitTypography.body,
+                                    color = optionalColor[it].color.contentColor(),
                                 )
                             }
                         }
@@ -475,7 +476,7 @@ private fun OptionsWindow(
                 }
             }
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
         }
     }
 }
@@ -490,14 +491,14 @@ private fun IconItemPreview() {
         IconItem(
             title = "Icon",
             onClick = {},
-            background = getUIKitColors().contentFillColorSecondaryBrush,
+            background = UIKitSystemColors.cardSurfaceColor,
         ) {
             Icon(
                 modifier = Modifier
                     .fillMaxSize(),
                 imageVector = FluentIcons.Tag,
                 contentDescription = null,
-                tint = getUIKitColors().textFillColorPrimaryBrush
+                tint = UIKitColors.text.primary
             )
         }
     }
@@ -513,14 +514,14 @@ private fun IconItem(
     Column(
         modifier = Modifier
             .aspectRatio(1f)
-            .padding(getUIKitLayout().smallSpacing)
-            .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+            .padding(UIKitSpacing.smallSpacing)
+            .clip(UIKitShapes.card)
             .background(background)
             .uikitClickable(
                 onClick = onClick,
                 indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
             )
-            .padding(getUIKitLayout().mediumSpacing),
+            .padding(UIKitSpacing.mediumSpacing),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -531,12 +532,12 @@ private fun IconItem(
             content()
         }
 
-        Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+        Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
         Text(
             text = title,
-            style = getUIKitTypography().body,
-            color = getUIKitColors().textFillColorPrimaryBrush,
+            style = UIKitTypography.body,
+            color = UIKitColors.text.primary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -546,11 +547,11 @@ private fun IconItem(
 @Composable
 @Preview
 fun IconGalleryPage() {
-    val uikitTheme = getUIKitTheme()
+    val uikitTheme = UIKitTheme
     val acrylicMaterialsState = rememberAcrylicMaterialState()
     val optionsState = remember { OptionState(
-        initialTint = uikitTheme.colors.highlightColorPrimaryBrush.toHsv(),
-        initialBackground = uikitTheme.colors.contentFillColorSecondaryBrush.toHsv()
+        initialTint = uikitTheme.colors.semantics.accent.primary.toHsv(),
+        initialBackground = uikitTheme.colors.surface.surface.toHsv()
     ) }
     val iconLists = remember { mutableStateOf(IconGalleryList(
         optionsState.tintColor.value.getColor(),
@@ -603,7 +604,7 @@ fun IconGalleryPage() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(getUIKitColors().contentFillColorPrimaryBrush)
+                .background(UIKitSystemColors.applicationBackgroundColor)
                 .uikitBottomSheetCollaborativeAnimation(
                     state = bottomSheetState,
                     blurEffectEnabled = AppTheme.useAcrylic.collectAsState().value
@@ -616,34 +617,34 @@ fun IconGalleryPage() {
                         .acrylicMaterialSource(acrylicMaterialsState),
                     columns = GridCells.Adaptive(minSize = 128.dp),
                     contentPadding = PaddingValues(
-                        start = getUIKitLayout().screenSideSpacing,
-                        top = getUIKitLayout().screenSideSpacing,
-                        end = getUIKitLayout().screenSideSpacing,
+                        start = UIKitSpacing.screenSideSpacing,
+                        top = UIKitSpacing.screenSideSpacing,
+                        end = UIKitSpacing.screenSideSpacing,
                         bottom = maxOf(
-                            LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                            getUIKitLayout().screenSideSpacing
+                            LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                            UIKitSpacing.screenSideSpacing
                         )
                     ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
                 ) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Text(
                             text = LocalStrings.current.designs.fluentIcons.title,
-                            style = getUIKitTypography().largeTitle,
-                            color = getUIKitColors().textFillColorPrimaryBrush
+                            style = UIKitTypography.largeTitle,
+                            color = UIKitColors.text.primary
                         )
 
-                        Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+                        Spacer(Modifier.height(UIKitSpacing.titleSpacing))
                     }
 
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Column {
                             Text(
                                 text = LocalStrings.current.designs.fluentIcons.regularIcons,
-                                style = getUIKitTypography().subtitle,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.subtitle,
+                                color = UIKitColors.text.secondary
                             )
 
-                            Spacer(Modifier.height(getUIKitLayout().subheadSpacing))
+                            Spacer(Modifier.height(UIKitSpacing.subheadSpacing))
                         }
                     }
 
@@ -672,15 +673,15 @@ fun IconGalleryPage() {
 
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Column {
-                            Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+                            Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
 
                             Text(
                                 text = LocalStrings.current.designs.fluentIcons.filledIcons,
-                                style = getUIKitTypography().subtitle,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.subtitle,
+                                color = UIKitColors.text.secondary
                             )
 
-                            Spacer(Modifier.height(getUIKitLayout().subheadSpacing))
+                            Spacer(Modifier.height(UIKitSpacing.subheadSpacing))
                         }
                     }
 
@@ -709,15 +710,15 @@ fun IconGalleryPage() {
 
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Column {
-                            Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+                            Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
 
                             Text(
                                 text = LocalStrings.current.designs.fluentIcons.animatableIcons,
-                                style = getUIKitTypography().subtitle,
-                                color = getUIKitColors().textFillColorSecondaryBrush
+                                style = UIKitTypography.subtitle,
+                                color = UIKitColors.text.secondary
                             )
 
-                            Spacer(Modifier.height(getUIKitLayout().subheadSpacing))
+                            Spacer(Modifier.height(UIKitSpacing.subheadSpacing))
                         }
                     }
 
@@ -758,8 +759,8 @@ fun IconGalleryPage() {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Spacer(Modifier.height(
                             maxOf(
-                                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                                getUIKitLayout().x4Spacing
+                                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                                UIKitSpacing.x4Spacing
                             )
                         ))
                     }
@@ -769,7 +770,7 @@ fun IconGalleryPage() {
                     visible = this@BoxWithConstraints.maxWidth >= 1024.dp,
                     enter = slideInHorizontally(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis,
+                            UIKitMotions.motionRegular,
                             easing = FastOutSlowInEasing
                         )
                     ) {
@@ -777,7 +778,7 @@ fun IconGalleryPage() {
                     },
                     exit = slideOutHorizontally(
                         animationSpec = tween(
-                            getUIKitAnimate().motionRegularDurationMillis,
+                            UIKitMotions.motionRegular,
                             easing = FastOutSlowInEasing
                         )
                     ) {
@@ -789,25 +790,25 @@ fun IconGalleryPage() {
                             .width(420.dp)
                             .fillMaxHeight()
                     ) {
-                        Spacer(Modifier.height(getUIKitLayout().screenSideSpacing + (WindowInsets.safeDrawing.getTop(LocalDensity.current) / LocalDensity.current.density).dp))
+                        Spacer(Modifier.height(UIKitSpacing.screenSideSpacing + (WindowInsets.safeDrawing.getTop(LocalDensity.current) / LocalDensity.current.density).dp))
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().largeTitle.lineHeight.value.dp),
-                                imageVector = FluentIcons.options(getUIKitColors().textFillColorPrimaryBrush, true),
+                                    .size(UIKitTypography.largeTitle.lineHeight.value.dp),
+                                imageVector = FluentIcons.options(UIKitColors.text.primary, true),
                                 contentDescription = LocalStrings.current.designs.fluentIcons.options.title,
-                                tint = getUIKitColors().textFillColorPrimaryBrush
+                                tint = UIKitColors.text.primary
                             )
 
-                            Spacer(Modifier.width(getUIKitLayout().mediumSpacing))
+                            Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                             Text(
                                 text = LocalStrings.current.designs.fluentIcons.options.title,
-                                style = getUIKitTypography().largeTitle,
-                                color = getUIKitColors().textFillColorPrimaryBrush
+                                style = UIKitTypography.largeTitle,
+                                color = UIKitColors.text.primary
                             )
                         }
 
@@ -824,8 +825,8 @@ fun IconGalleryPage() {
                         .fillMaxSize(),
                     state = rememberUIKitAdaptiveCornerContainerState(
                         position = UIKitAlignment.TopEnd,
-                        expectHeight = getUIKitLayout().interactiveHotspot,
-                        expectWidth = getUIKitLayout().interactiveHotspot,
+                        expectHeight = UIKitDefaultSize.interactiveHotspot,
+                        expectWidth = UIKitDefaultSize.interactiveHotspot,
                         fillWidth = false,
                         fillHeight = false,
                     ),
@@ -838,9 +839,9 @@ fun IconGalleryPage() {
                     Icon(
                         modifier = Modifier
                             .fillMaxSize(0.6f),
-                        imageVector = FluentIcons.options(getUIKitColors().textFillColorPrimaryBrush, true),
+                        imageVector = FluentIcons.options(UIKitColors.text.primary, true),
                         contentDescription = LocalStrings.current.designs.fluentIcons.options.title,
-                        tint = getUIKitColors().textFillColorPrimaryBrush
+                        tint = UIKitColors.text.primary
                     )
                 }
             }
@@ -890,7 +891,8 @@ private open class AnimatableIconItem(
         iconEnd: @Composable BoxScope.() -> Unit = {},
         maxValue: Float = 1f,
     ) {
-        val uikitTheme = getUIKitTheme()
+        val uikitTheme = UIKitTheme
+        val uikitMotions = UIKitMotions
         val isAnimatedChange = remember { mutableStateOf(false) }
         val value = remember { mutableStateOf(state.value) }
         val valueAnimated = remember { Animatable(
@@ -903,7 +905,7 @@ private open class AnimatableIconItem(
                 valueAnimated.animateTo(
                     targetValue = value.value,
                     animationSpec = tween(
-                        uikitTheme.animate.motionRegularDurationMillis,
+                        uikitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 )
@@ -918,18 +920,18 @@ private open class AnimatableIconItem(
 
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                .clip(UIKitShapes.card)
                 .fillMaxWidth()
-                .background(getUIKitColors().contentFillColorSecondaryBrush)
-                .padding(getUIKitLayout().basicSpacing)
+                .background(UIKitSystemColors.cardSurfaceColor)
+                .padding(UIKitSpacing.basicSpacing)
         ) {
             Box(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
                 contentAlignment = Alignment.Center,
                 content = iconStart
             )
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             UIKitSlider(
                 modifier = Modifier
@@ -942,11 +944,11 @@ private open class AnimatableIconItem(
                 },
             )
 
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             Box(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
                 contentAlignment = Alignment.Center,
                 content = iconEnd
             )
@@ -955,7 +957,8 @@ private open class AnimatableIconItem(
 
     @Composable
     open fun ProgressSlider() {
-        val uikitTheme = getUIKitTheme()
+        val uikitColors = UIKitColors
+        val uikitMotions = UIKitMotions
         val isAnimatedChange = remember { mutableStateOf(false) }
         val progress = remember { mutableStateOf(progressProperty.value) }
         val progressAnimated = remember { Animatable(
@@ -968,7 +971,7 @@ private open class AnimatableIconItem(
                 progressAnimated.animateTo(
                     targetValue = progress.value,
                     animationSpec = tween(
-                        uikitTheme.animate.motionRegularDurationMillis,
+                        uikitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 )
@@ -985,7 +988,7 @@ private open class AnimatableIconItem(
         fun arc(progress: Float) {
             Canvas(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp)
+                    .size(UIKitTypography.body.lineHeight.value.dp)
                     .aspectRatio(1f)
             ) {
                 scale(
@@ -996,7 +999,7 @@ private open class AnimatableIconItem(
                         left = size.width / 2 - 15.dp.toPx() / 2
                     ) {
                         drawArc(
-                            color = uikitTheme.colors.textFillColorPrimaryBrush.copy(0.3f),
+                            color = uikitColors.text.primary.copy(0.3f),
                             startAngle = -90f,
                             sweepAngle = 360f,
                             useCenter = false,
@@ -1011,7 +1014,7 @@ private open class AnimatableIconItem(
                         )
 
                         drawArc(
-                            color = uikitTheme.colors.textFillColorPrimaryBrush,
+                            color = uikitColors.text.primary,
                             startAngle = -90f,
                             sweepAngle = progress.coerceIn(0f..1f) * 360f,
                             useCenter = false,
@@ -1031,14 +1034,14 @@ private open class AnimatableIconItem(
 
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                .clip(UIKitShapes.card)
                 .fillMaxWidth()
-                .background(getUIKitColors().contentFillColorSecondaryBrush)
-                .padding(getUIKitLayout().basicSpacing)
+                .background(UIKitSystemColors.cardSurfaceColor)
+                .padding(UIKitSpacing.basicSpacing)
         ) {
             arc(0.2f)
             
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             UIKitSlider(
                 modifier = Modifier
@@ -1050,7 +1053,7 @@ private open class AnimatableIconItem(
                 },
             )
 
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             arc(0.8f)
         }
@@ -1058,7 +1061,8 @@ private open class AnimatableIconItem(
 
     @Composable
     open fun LineWidthSlider() {
-        val uikitTheme = getUIKitTheme()
+        val uikitTheme = UIKitTheme
+        val uikitMotions = UIKitMotions
         val isAnimatedChange = remember { mutableStateOf(false) }
         val lineWidth = remember { mutableStateOf(lineWidthProperty.value) }
         val lineWidthAnimated = remember { Animatable(
@@ -1071,7 +1075,7 @@ private open class AnimatableIconItem(
                 lineWidthAnimated.animateTo(
                     targetValue = lineWidth.value,
                     animationSpec = tween(
-                        uikitTheme.animate.motionRegularDurationMillis,
+                        uikitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 )
@@ -1086,20 +1090,20 @@ private open class AnimatableIconItem(
 
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                .clip(UIKitShapes.card)
                 .fillMaxWidth()
-                .background(getUIKitColors().contentFillColorSecondaryBrush)
-                .padding(getUIKitLayout().basicSpacing)
+                .background(UIKitSystemColors.cardSurfaceColor)
+                .padding(UIKitSpacing.basicSpacing)
         ) {
             Icon(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
-                imageVector = FluentIcons.ResizableIcons.shapes(getUIKitColors().textFillColorPrimaryBrush, true, 0.5f),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
+                imageVector = FluentIcons.ResizableIcons.shapes(UIKitColors.text.primary, true, 0.5f),
                 contentDescription = LocalStrings.current.designs.fluentIcons.thin,
-                tint = getUIKitColors().textFillColorPrimaryBrush,
+                tint = UIKitColors.text.primary,
             )
 
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             UIKitSlider(
                 modifier = Modifier
@@ -1115,14 +1119,14 @@ private open class AnimatableIconItem(
                 },
             )
 
-            Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+            Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
             Icon(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
-                imageVector = FluentIcons.ResizableIcons.shapes(getUIKitColors().textFillColorPrimaryBrush, true, 1.5f),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
+                imageVector = FluentIcons.ResizableIcons.shapes(UIKitColors.text.primary, true, 1.5f),
                 contentDescription = LocalStrings.current.designs.fluentIcons.thin,
-                tint = getUIKitColors().textFillColorPrimaryBrush,
+                tint = UIKitColors.text.primary,
             )
         }
     }
@@ -1134,7 +1138,7 @@ private open class AnimatableIconItem(
     ) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                .clip(UIKitShapes.card)
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
         ) {
@@ -1142,20 +1146,20 @@ private open class AnimatableIconItem(
                 Column(
                     modifier = Modifier
                         .padding(
-                            top = getUIKitLayout().basicSpacing,
-                            bottom = getUIKitLayout().basicSpacing,
-                            end = if (index == states.size - 1) 0.dp else getUIKitLayout().basicSpacing,
+                            top = UIKitSpacing.basicSpacing,
+                            bottom = UIKitSpacing.basicSpacing,
+                            end = if (index == states.size - 1) 0.dp else UIKitSpacing.basicSpacing,
                         )
-                        .clip(RoundedCornerShape(getUIKitShapes().regularRounded))
+                        .clip(UIKitShapes.regular)
                         .width(itemWidth)
-                        .background(getUIKitColors().contentFillColorSecondaryBrush)
+                        .background(UIKitSystemColors.cardSurfaceColor)
                         .uikitClickable(
                             onClick = {
                                 stateProperty.value = index
                             },
                             indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                         )
-                        .padding(getUIKitLayout().mediumSpacing),
+                        .padding(UIKitSpacing.mediumSpacing),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Box(
@@ -1166,12 +1170,12 @@ private open class AnimatableIconItem(
                         content = item.statePreview
                     )
 
-                    Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                     Text(
                         text = item.state,
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush,
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -1258,7 +1262,7 @@ private fun makeAnimatableIconList(
                     )
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 CommonSlider(
                     state = angle,
@@ -1267,9 +1271,9 @@ private fun makeAnimatableIconList(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .rotate(0f),
-                            imageVector = FluentIcons.arrowCircleDown(getUIKitColors().textFillColorPrimaryBrush, true),
+                            imageVector = FluentIcons.arrowCircleDown(UIKitColors.text.primary, true),
                             contentDescription = LocalStrings.current.designs.fluentIcons.angle,
-                            tint = getUIKitColors().textFillColorPrimaryBrush,
+                            tint = UIKitColors.text.primary,
                         )
                     },
                     iconEnd = {
@@ -1277,23 +1281,23 @@ private fun makeAnimatableIconList(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .rotate(225f),
-                            imageVector = FluentIcons.arrowCircleDown(getUIKitColors().textFillColorPrimaryBrush, true),
+                            imageVector = FluentIcons.arrowCircleDown(UIKitColors.text.primary, true),
                             contentDescription = LocalStrings.current.designs.fluentIcons.angle,
-                            tint = getUIKitColors().textFillColorPrimaryBrush,
+                            tint = UIKitColors.text.primary,
                         )
                     },
                     maxValue = 360f,
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 ProgressSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 LineWidthSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 UIKitGroupedCard {
                     SettingCard(
@@ -1301,7 +1305,7 @@ private fun makeAnimatableIconList(
                         onClick = {
                             resetProgressOnError.value = !resetProgressOnError.value
                         },
-                        icon = FluentIcons.dismissCircle(getUIKitColors().textFillColorPrimaryBrush, true)
+                        icon = FluentIcons.dismissCircle(UIKitColors.text.primary, true)
                     ) {
                         UIKitToggleSwitch(
                             checked = resetProgressOnError.value,
@@ -1403,15 +1407,15 @@ private fun makeAnimatableIconList(
                     )
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 ProgressSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 LineWidthSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 UIKitGroupedCard {
                     SettingCard(
@@ -1419,7 +1423,7 @@ private fun makeAnimatableIconList(
                         onClick = {
                             resetProgressOnError.value = !resetProgressOnError.value
                         },
-                        icon = FluentIcons.dismissCircle(getUIKitColors().textFillColorPrimaryBrush, true)
+                        icon = FluentIcons.dismissCircle(UIKitColors.text.primary, true)
                     ) {
                         UIKitToggleSwitch(
                             checked = resetProgressOnError.value,
@@ -1520,15 +1524,15 @@ private fun makeAnimatableIconList(
                     )
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 ProgressSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 LineWidthSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 UIKitGroupedCard {
                     SettingCard(
@@ -1536,7 +1540,7 @@ private fun makeAnimatableIconList(
                         onClick = {
                             resetProgressOnError.value = !resetProgressOnError.value
                         },
-                        icon = FluentIcons.dismissCircle(getUIKitColors().textFillColorPrimaryBrush, true)
+                        icon = FluentIcons.dismissCircle(UIKitColors.text.primary, true)
                     ) {
                         UIKitToggleSwitch(
                             checked = resetProgressOnError.value,
@@ -1618,11 +1622,11 @@ private fun makeAnimatableIconList(
                     )
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 LineWidthSlider()
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 UIKitSettingCard(
                     title = LocalStrings.current.designs.fluentIcons.options.autoTint,

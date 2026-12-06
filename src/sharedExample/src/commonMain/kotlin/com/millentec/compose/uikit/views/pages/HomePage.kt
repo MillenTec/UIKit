@@ -12,9 +12,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.millentec.compose.uikit.additionsymbols.GitHubSymbol
 import com.millentec.compose.uikit.component.layout.UIKitGroupedCard
 import com.millentec.compose.uikit.theme.LocalStrings
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
-import com.millentec.compose.uikit.theme.getUIKitTypography
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
@@ -24,14 +25,14 @@ fun HomePage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush),
+            .background(UIKitSystemColors.applicationBackgroundColor),
         contentPadding = PaddingValues(
-            start = getUIKitLayout().screenSideSpacing,
-            top = getUIKitLayout().screenSideSpacing,
-            end = getUIKitLayout().screenSideSpacing,
+            start = UIKitSpacing.screenSideSpacing,
+            top = UIKitSpacing.screenSideSpacing,
+            end = UIKitSpacing.screenSideSpacing,
             bottom = maxOf(
-                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                getUIKitLayout().screenSideSpacing
+                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                UIKitSpacing.screenSideSpacing
             )
         ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
     ) {
@@ -40,33 +41,33 @@ fun HomePage() {
         item {
             Text(
                 text = LocalStrings.current.home.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(Modifier.height(UIKitSpacing.titleSpacing))
         }
 
         item {
             Text(
                 text = LocalStrings.current.home.description,
-                style = getUIKitTypography().body,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.body,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+            Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
         }
-        
+
         item {
             val uriHandler = LocalUriHandler.current
             UIKitGroupedCard {
                 SettingCard(
                     title = LocalStrings.current.home.viewOnGitHub,
-                    icon = GitHubSymbol.toComposeVector(getUIKitColors().textFillColorPrimaryBrush),
+                    icon = GitHubSymbol.toComposeVector(UIKitColors.text.primary),
                     description = LocalStrings.current.home.viewOnGitHubDescription,
                     onClick = {
                         uriHandler.openUri("https://github.com/MillenTec/UIKit")

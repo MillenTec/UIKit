@@ -3,7 +3,6 @@ package com.millentec.compose.uikit.views.pages
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -18,7 +17,13 @@ import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.i18n.SupportedLanguages
 import com.millentec.compose.uikit.i18n.SupportedLanguages.*
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.AppSettings
+import com.millentec.compose.uikit.theme.LocalStrings
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
 @Composable
@@ -27,53 +32,53 @@ fun LanguagesPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush),
+            .background(UIKitSystemColors.applicationBackgroundColor),
         contentPadding = PaddingValues(
-            start = getUIKitLayout().screenSideSpacing,
-            top = getUIKitLayout().screenSideSpacing,
-            end = getUIKitLayout().screenSideSpacing,
+            start = UIKitSpacing.screenSideSpacing,
+            top = UIKitSpacing.screenSideSpacing,
+            end = UIKitSpacing.screenSideSpacing,
             bottom = maxOf(
-                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                getUIKitLayout().screenSideSpacing
+                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                UIKitSpacing.screenSideSpacing
             )
         ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
     ) {
         item {
             Text(
                 text = LocalStrings.current.settings.language.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(Modifier.height(UIKitSpacing.titleSpacing))
         }
 
         item {
             Text(
                 text = LocalStrings.current.settings.language.description,
-                style = getUIKitTypography().body,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.body,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+            Spacer(Modifier.height(UIKitSpacing.itemSpacing))
         }
 
         items(SupportedLanguages.entries.size) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                    .clip(UIKitShapes.card)
                     .uikitClickable(
                         onClick = {
                             AppSettings.switchLanguage(SupportedLanguages.entries[it])
                         },
                         indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                     )
-                    .padding(getUIKitLayout().mediumSpacing),
+                    .padding(UIKitSpacing.mediumSpacing),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 UIKitRadioButton(
@@ -83,13 +88,13 @@ fun LanguagesPage() {
                     }
                 )
 
-                Spacer(Modifier.width(getUIKitLayout().mediumSpacing))
+                Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                 Column {
                     Text(
                         text = SupportedLanguages.entries[it].displayName,
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
 
                     Text(
@@ -99,8 +104,8 @@ fun LanguagesPage() {
                             ZhTW -> LocalStrings.current.settings.language.zhTW
                             JaJP -> LocalStrings.current.settings.language.jaJP
                         },
-                        style = getUIKitTypography().footnote,
-                        color = getUIKitColors().textFillColorSecondaryBrush
+                        style = UIKitTypography.footnote,
+                        color = UIKitColors.text.secondary
                     )
                 }
             }

@@ -25,6 +25,8 @@ import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
 import com.millentec.compose.uikit.theme.*
 import com.millentec.compose.uikit.theme.ThemeType.*
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
@@ -34,14 +36,14 @@ fun SettingsPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush),
+            .background(UIKitSystemColors.applicationBackgroundColor),
         contentPadding = PaddingValues(
-            start = getUIKitLayout().screenSideSpacing,
-            top = getUIKitLayout().screenSideSpacing,
-            end = getUIKitLayout().screenSideSpacing,
+            start = UIKitSpacing.screenSideSpacing,
+            top = UIKitSpacing.screenSideSpacing,
+            end = UIKitSpacing.screenSideSpacing,
             bottom = maxOf(
-                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                getUIKitLayout().screenSideSpacing
+                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                UIKitSpacing.screenSideSpacing
             )
         ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
     ) {
@@ -50,13 +52,13 @@ fun SettingsPage() {
         item {
             Text(
                 text = LocalStrings.current.settings.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(Modifier.height(UIKitSpacing.titleSpacing))
         }
 
         item {
@@ -78,7 +80,7 @@ fun SettingsPage() {
                         acrylicMaterialState = LocalAcrylicMaterialState.current,
                         acrylicEffectEnabled = AppTheme.useAcrylic.collectAsState().value,
                         offset = DpOffset(
-                            x = getUIKitLayout().mediumSpacing,
+                            x = UIKitSpacing.mediumSpacing,
                             y = 0.dp
                         ),
                         expanded = themeOptionsExpanded.value,
@@ -92,18 +94,18 @@ fun SettingsPage() {
                                         Light -> LocalStrings.current.settings.themeLight
                                         Dark -> LocalStrings.current.settings.themeDark
                                     },
-                                    style = getUIKitTypography().footnote,
-                                    color = getUIKitColors().textFillColorPrimaryBrush
+                                    style = UIKitTypography.footnote,
+                                    color = UIKitColors.text.primary
                                 )
 
-                                Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+                                Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
                                 Icon(
                                     modifier = Modifier
-                                        .size(getUIKitTypography().footnote.lineHeight.value.dp),
+                                        .size(UIKitTypography.footnote.lineHeight.value.dp),
                                     imageVector = FluentIcons.ChevronArrowDown,
                                     contentDescription = "Expand Dropdown Menu of Theme",
-                                    tint = getUIKitColors().textFillColorPrimaryBrush
+                                    tint = UIKitColors.text.primary
                                 )
                             }
                         }
@@ -156,7 +158,7 @@ fun SettingsPage() {
                     title = LocalStrings.current.settings.languageSettingTitle,
                     icon = FluentIcons.Globe,
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Settings_Language, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Settings_Language, type = UIKitNavigationType.Forward)
                     }
                 )
             }

@@ -34,7 +34,7 @@ fun main() = application {
             Column(
                 Modifier
                     .fillMaxSize()
-                    .background(getUIKitColors().contentFillColorPrimaryBrush)
+                    .background(UIKitColors.contentFillColorPrimaryBrush)
             ) {
                 val helper = remember { UIKitClientAreaHelper() }
 

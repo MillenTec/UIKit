@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -22,7 +21,12 @@ import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
 import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.views.pages.StateSelectorItem
 
 @Composable
@@ -33,29 +37,29 @@ fun StateSelector(
 ) {
     LazyRow(
         modifier = Modifier
-            .clip(RoundedCornerShape(getUIKitShapes().regularRounded))
+            .clip(UIKitShapes.regular)
             .fillMaxWidth()
     ) {
         items(states.size) { index ->
             val borderColor by animateColorAsState(
-                targetValue = if (index == state.value) getUIKitColors().highlightColorPrimaryBrush else Color.Transparent,
-                animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+                targetValue = if (index == state.value) UIKitColors.semantics.accent.primary else Color.Transparent,
+                animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
             )
 
             Column(
                 modifier = Modifier
                     .padding(
-                        top = getUIKitLayout().basicSpacing,
-                        bottom = getUIKitLayout().basicSpacing,
-                        end = if (index == states.size - 1) 0.dp else getUIKitLayout().basicSpacing,
+                        top = UIKitSpacing.basicSpacing,
+                        bottom = UIKitSpacing.basicSpacing,
+                        end = if (index == states.size - 1) 0.dp else UIKitSpacing.basicSpacing,
                     )
-                    .clip(RoundedCornerShape(getUIKitShapes().regularRounded))
+                    .clip(UIKitShapes.regular)
                     .width(itemWidth)
-                    .background(getUIKitColors().contentFillColorSecondaryBrush)
+                    .background(UIKitSystemColors.cardSurfaceColor)
                     .border(
                         width = 1.dp,
                         color = borderColor,
-                        shape = RoundedCornerShape(getUIKitShapes().regularRounded),
+                        shape = UIKitShapes.regular,
                     )
                     .uikitClickable(
                         onClick = {
@@ -63,7 +67,7 @@ fun StateSelector(
                         },
                         indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                     )
-                    .padding(getUIKitLayout().mediumSpacing),
+                    .padding(UIKitSpacing.mediumSpacing),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
@@ -74,12 +78,12 @@ fun StateSelector(
                     content = states[index].statePreview
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 Text(
                     text = states[index].state,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush,
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -6,7 +6,6 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,7 +13,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.component.input.UIKitSlider
 import com.millentec.compose.uikit.component.input.UIKitSliderChangeType
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.UIKitTheme
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 fun CommonSlider(
@@ -23,7 +24,8 @@ fun CommonSlider(
     iconEnd: @Composable BoxScope.() -> Unit = {},
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
 ) {
-    val uikitTheme = getUIKitTheme()
+    val uikitTheme = UIKitTheme
+    val uikitMotion = UIKitMotions
     val isAnimatedChange = remember { mutableStateOf(false) }
     val value = remember { mutableStateOf(state.value) }
     val valueAnimated = remember { Animatable(
@@ -36,7 +38,7 @@ fun CommonSlider(
             valueAnimated.animateTo(
                 targetValue = value.value,
                 animationSpec = tween(
-                    uikitTheme.animate.motionRegularDurationMillis,
+                    uikitMotion.motionRegular,
                     easing = FastOutSlowInEasing
                 )
             )
@@ -51,21 +53,21 @@ fun CommonSlider(
 
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+            .clip(UIKitShapes.card)
             .fillMaxWidth()
-            .height(getUIKitLayout().interactiveHotspot)
-            .background(getUIKitColors().contentFillColorSecondaryBrush)
-            .padding(horizontal = getUIKitLayout().cardPadding, vertical = getUIKitLayout().basicSpacing),
+            .height(UIKitDefaultSize.interactiveHotspot)
+            .background(UIKitSystemColors.cardSurfaceColor)
+            .padding(horizontal = UIKitSpacing.cardPadding, vertical = UIKitSpacing.basicSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(getUIKitTypography().body.lineHeight.value.dp),
+                .size(UIKitTypography.body.lineHeight.value.dp),
             contentAlignment = Alignment.Center,
             content = iconStart
         )
 
-        Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+        Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
         UIKitSlider(
             modifier = Modifier
@@ -78,11 +80,11 @@ fun CommonSlider(
             },
         )
 
-        Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+        Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
         Box(
             modifier = Modifier
-                .size(getUIKitTypography().body.lineHeight.value.dp),
+                .size(UIKitTypography.body.lineHeight.value.dp),
             contentAlignment = Alignment.Center,
             content = iconEnd
         )

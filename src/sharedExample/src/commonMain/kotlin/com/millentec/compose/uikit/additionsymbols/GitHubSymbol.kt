@@ -9,7 +9,8 @@ import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbolAbility
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
+
 
 val GitHubSymbol: UIKitSymbol
     get() {
@@ -81,15 +82,15 @@ val GitHubSymbol: UIKitSymbol
                     ))
                     UIKitSymbolStyle.MultiColor -> mapOf(Pair(
                         UIKitSymbolSelector(this, null, null),
-                        UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                        UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                     ))
                     is UIKitSymbolStyle.Palette -> mapOf(Pair(
                         UIKitSymbolSelector(this, null, null),
-                        UIKitSymbolColor(style.brushes.getOrElse(0) { UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush) }, 1f)
+                        UIKitSymbolColor(style.brushes.getOrElse(0) { UIKitBrush.solid(UIKitColors.text.primary) }, 1f)
                     ))
                     is UIKitSymbolStyle.PaletteWithId -> mapOf(Pair(
                         UIKitSymbolSelector(this, null, null),
-                        UIKitSymbolColor(style.brushes.getOrNull(0)?.second ?: UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                        UIKitSymbolColor(style.brushes.getOrNull(0)?.second ?: UIKitBrush.solid(UIKitColors.text.primary), 1f)
                     ))
                 }
             }

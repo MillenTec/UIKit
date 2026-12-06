@@ -9,13 +9,11 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -34,7 +32,9 @@ import com.millentec.compose.uikit.component.input.UIKitToggleSwitch
 import com.millentec.compose.uikit.component.layout.*
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
+import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
 import com.millentec.compose.uikit.foundation.helper.toHsv
 import com.millentec.compose.uikit.foundation.helper.uikitClickable
@@ -51,6 +51,10 @@ import com.millentec.compose.uikit.symbols.builtin.media.Play
 import com.millentec.compose.uikit.symbols.builtin.systemui.Battery
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 import com.millentec.compose.uikit.views.component.CommonSlider
@@ -94,12 +98,12 @@ fun UIKitSymbolsGalleryPage(
 ) {
     val lazyGridState = rememberLazyGridState()
     val symbolPool = remember { UIKitSymbolPool() }
-    val uikitTheme by rememberUpdatedState(getUIKitTheme())
+    val uikitTheme by rememberUpdatedState(UIKitTheme)
     val acrylicMaterialState = rememberAcrylicMaterialState()
     val commonConfig = remember { CommonConfig(
         style = Monochrome,
-        tint = uikitTheme.colors.textFillColorPrimaryBrush,
-        backgroundColor = uikitTheme.colors.contentFillColorSecondaryBrush
+        tint = uikitTheme.colors.text.primary,
+        backgroundColor = uikitTheme.colors.surface.surface
     ) }
     val symbolFilter = remember { mutableStateOf<(String, UIKitSymbol) -> Boolean>({ _, _ -> true }) }
     val symbolsFiltered = remember { mutableStateOf(symbols.filter(symbolPool, symbolFilter.value).toList()) }
@@ -130,7 +134,7 @@ fun UIKitSymbolsGalleryPage(
                         .fillMaxSize()
                         .acrylicMaterialSource(acrylicMaterialState),
                     targetState = selectedSymbol.value,
-                    transitionSpec = { UIKitNavigationAnimate.jump }
+                    transitionSpec = { UIKitNavigationAnimate.Default.jump }
                 ) { state ->
                     if (state != null && this@BoxWithConstraints.maxWidth <= 1024.dp) {
                         BackHandler { selectedSymbol.value = null }
@@ -139,18 +143,18 @@ fun UIKitSymbolsGalleryPage(
                             Box(
                                 modifier = Modifier
                                     .padding(PaddingValues(
-                                        top = getUIKitLayout().screenSideSpacing,
-                                        start = getUIKitLayout().interactiveHotspot + getUIKitLayout().mediumSpacing + getUIKitLayout().screenSideSpacing,
-                                        end = getUIKitLayout().screenSideSpacing
+                                        top = UIKitSpacing.screenSideSpacing,
+                                        start = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.mediumSpacing + UIKitSpacing.screenSideSpacing,
+                                        end = UIKitSpacing.screenSideSpacing
                                     ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current))
                                     .fillMaxWidth()
-                                    .height(getUIKitLayout().interactiveHotspot),
+                                    .height(UIKitDefaultSize.interactiveHotspot),
                                 contentAlignment = Alignment.CenterStart
                             ) {
                                 Text(
                                     text = state.name,
-                                    style = getUIKitTypography().headline,
-                                    color = getUIKitColors().textFillColorPrimaryBrush
+                                    style = UIKitTypography.headline,
+                                    color = UIKitColors.text.primary
                                 )
                             }
 
@@ -158,11 +162,11 @@ fun UIKitSymbolsGalleryPage(
                                 symbol = state,
                                 commonConfig = commonConfig,
                                 paddingValues = PaddingValues(
-                                    start = getUIKitLayout().screenSideSpacing,
-                                    end = getUIKitLayout().screenSideSpacing,
+                                    start = UIKitSpacing.screenSideSpacing,
+                                    end = UIKitSpacing.screenSideSpacing,
                                     bottom = maxOf(
-                                        LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                                        getUIKitLayout().screenSideSpacing
+                                        LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                                        UIKitSpacing.screenSideSpacing
                                     )
                                 ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
                             )
@@ -194,7 +198,7 @@ fun UIKitSymbolsGalleryPage(
                             Column (
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .background(getUIKitColors().contentFillColorPrimaryBrush),
+                                    .background(UIKitSystemColors.applicationBackgroundColor),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
@@ -208,23 +212,23 @@ fun UIKitSymbolsGalleryPage(
                                         ),
                                     symbol = UIKitImageVectorSymbol(
                                         FluentIcons.dismissCircle(
-                                            getUIKitColors().errorRedColorPrimaryBrush,
+                                            UIKitColors.semantics.negative.primary,
                                             true
                                         )
                                     ),
-                                    symbolStyle = UIKitSymbolStyle.Monochrome(getUIKitColors().errorRedColorPrimaryBrush),
+                                    symbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.semantics.negative.primary),
                                     contentDescription = "No Symbol Found"
                                 )
 
-                                Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+                                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
 
                                 Text(
                                     text = "No matching symbols found.",
-                                    style = getUIKitTypography().subtitle,
-                                    color = getUIKitColors().textFillColorPrimaryBrush
+                                    style = UIKitTypography.subtitle,
+                                    color = UIKitColors.text.primary
                                 )
 
-                                Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+                                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
 
                                 Text(
                                     text = buildAnnotatedString {
@@ -241,7 +245,7 @@ fun UIKitSymbolsGalleryPage(
                                                     tag = "Reset keywords",
                                                     styles = TextLinkStyles(
                                                         style = SpanStyle(
-                                                            color = getUIKitColors().highlightColorSecondaryBrush
+                                                            color = UIKitColors.semantics.accent.secondary
                                                         )
                                                     ),
                                                     linkInteractionListener = {
@@ -251,22 +255,22 @@ fun UIKitSymbolsGalleryPage(
                                             )
                                         }
                                     },
-                                    style = getUIKitTypography().body,
-                                    color = getUIKitColors().textFillColorSecondaryBrush
+                                    style = UIKitTypography.body,
+                                    color = UIKitColors.text.secondary
                                 )
                             }
                         } else {
                             LazyVerticalGrid(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .background(getUIKitColors().contentFillColorPrimaryBrush),
+                                    .background(UIKitSystemColors.applicationBackgroundColor),
                                 contentPadding = PaddingValues(
-                                    start = getUIKitLayout().screenSideSpacing,
-                                    top = getUIKitLayout().interactiveHotspot + getUIKitLayout().screenSideSpacing + getUIKitLayout().mediumSpacing,
-                                    end = getUIKitLayout().screenSideSpacing,
+                                    start = UIKitSpacing.screenSideSpacing,
+                                    top = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.screenSideSpacing + UIKitSpacing.mediumSpacing,
+                                    end = UIKitSpacing.screenSideSpacing,
                                     bottom = maxOf(
-                                        LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                                        getUIKitLayout().screenSideSpacing
+                                        LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                                        UIKitSpacing.screenSideSpacing
                                     )
                                 ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
                                 state = lazyGridState,
@@ -275,20 +279,20 @@ fun UIKitSymbolsGalleryPage(
                                 item(span = { GridItemSpan(maxLineSpan) }) {
                                     Text(
                                         text = title,
-                                        style = getUIKitTypography().largeTitle,
-                                        color = getUIKitColors().textFillColorPrimaryBrush
+                                        style = UIKitTypography.largeTitle,
+                                        color = UIKitColors.text.primary
                                     )
                                 }
 
                                 item(span = { GridItemSpan(maxLineSpan) }) {
-                                    Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+                                    Spacer(Modifier.height(UIKitSpacing.titleSpacing))
                                 }
 
                                 items(symbolsFiltered.value.size) {
                                     Column(
                                         modifier = Modifier
-                                            .padding(getUIKitLayout().smallSpacing)
-                                            .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                            .padding(UIKitSpacing.smallSpacing)
+                                            .clip(UIKitShapes.card)
                                             .background(commonConfig.backgroundColor.value)
                                             .uikitClickable(
                                                 onClick = {
@@ -296,7 +300,7 @@ fun UIKitSymbolsGalleryPage(
                                                 },
                                                 indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                                             )
-                                            .padding(getUIKitLayout().mediumSpacing),
+                                            .padding(UIKitSpacing.mediumSpacing),
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                     ) {
                                         UIKitIcon(
@@ -308,12 +312,12 @@ fun UIKitSymbolsGalleryPage(
                                             symbolStyle = commonConfig.symbolStyle
                                         )
 
-                                        Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+                                        Spacer(Modifier.height(UIKitSpacing.itemSpacing))
 
                                         Text(
                                             text = symbolsFiltered.value[it].second.name,
-                                            style = getUIKitTypography().body,
-                                            color = getUIKitColors().textFillColorSecondaryBrush,
+                                            style = UIKitTypography.body,
+                                            color = UIKitColors.text.secondary,
                                             overflow = TextOverflow.Ellipsis,
                                             maxLines = 1
                                         )
@@ -328,9 +332,9 @@ fun UIKitSymbolsGalleryPage(
                     modifier = Modifier
                         .padding(
                             PaddingValues(
-                                top = getUIKitLayout().screenSideSpacing,
-                                start = getUIKitLayout().screenSideSpacing,
-                                end = getUIKitLayout().screenSideSpacing
+                                top = UIKitSpacing.screenSideSpacing,
+                                start = UIKitSpacing.screenSideSpacing,
+                                end = UIKitSpacing.screenSideSpacing
                             ) + WindowInsets.safeDrawing.asPaddingValues()
                         )
                 ) {
@@ -350,7 +354,7 @@ fun UIKitSymbolsGalleryPage(
                         )
                     }
 
-                    Spacer(Modifier.width(getUIKitLayout().mediumSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                     Row(
                         modifier = Modifier
@@ -387,7 +391,7 @@ fun UIKitSymbolsGalleryPage(
                 LazyColumn(
                     modifier = Modifier
                         .width(420.dp),
-                    contentPadding = PaddingValues(getUIKitLayout().cardPadding)
+                    contentPadding = PaddingValues(UIKitSpacing.cardPadding)
                 ) {
                     if (selectedSymbol.value != null) {
                         selectedSymbol.value?.let { symbol ->
@@ -417,7 +421,7 @@ fun UIKitSymbolsGalleryPage(
             }
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(getUIKitLayout().x2Spacing)
+                contentPadding = PaddingValues(UIKitSpacing.x2Spacing)
             ) {
                 CommonOptions(commonConfig)
             }
@@ -430,15 +434,15 @@ fun UIKitSymbolsGalleryPage(
 private fun CommonOptionsPreview() {
     Box(
         modifier = Modifier
-            .background(getUIKitColors().contentFillColorPrimaryBrush)
+            .background(UIKitSystemColors.applicationBackgroundColor)
     ) {
         val commonConfig = CommonConfig(
             style = Monochrome,
-            tint = getUIKitColors().highlightColorPrimaryBrush,
-            backgroundColor = getUIKitColors().contentFillColorSecondaryBrush,
+            tint = UIKitColors.semantics.accent.primary,
+            backgroundColor = UIKitSystemColors.cardSurfaceColor,
         )
         LazyColumn(
-            contentPadding = PaddingValues(getUIKitLayout().x2Spacing)
+            contentPadding = PaddingValues(UIKitSpacing.x2Spacing)
         ) {
             CommonOptions(
                 commonConfig
@@ -487,7 +491,7 @@ private fun LazyListScope.CommonOptions(
     }
 
     item {
-        Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+        Spacer(Modifier.height(UIKitSpacing.itemSpacing))
     }
 
     item {
@@ -519,19 +523,19 @@ private fun LazyListScope.CommonOptions(
                     val itemHeight = 48.dp
 
                     val optionalColor = listOf(
-                        OptionalColorInfo(getUIKitColors().textFillColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.primary),
-                        OptionalColorInfo(getUIKitColors().textFillColorPrimaryBrushReversed, LocalStrings.current.designs.fluentIcons.options.colors.reversed),
-                        OptionalColorInfo(getUIKitColors().highlightColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
-                        OptionalColorInfo(getUIKitColors().successGreenColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.success),
-                        OptionalColorInfo(getUIKitColors().warningYellowColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.warning),
-                        OptionalColorInfo(getUIKitColors().errorRedColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.error),
+                        OptionalColorInfo(UIKitColors.text.primary, LocalStrings.current.designs.fluentIcons.options.colors.primary),
+                        OptionalColorInfo(UIKitColors.text.reversed, LocalStrings.current.designs.fluentIcons.options.colors.reversed),
+                        OptionalColorInfo(UIKitColors.semantics.accent.primary, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
+                        OptionalColorInfo(UIKitColors.semantics.positive.primary, LocalStrings.current.designs.fluentIcons.options.colors.success),
+                        OptionalColorInfo(UIKitColors.semantics.warning.primary, LocalStrings.current.designs.fluentIcons.options.colors.warning),
+                        OptionalColorInfo(UIKitColors.semantics.negative.primary, LocalStrings.current.designs.fluentIcons.options.colors.error),
                     )
 
                     BoxWithConstraints {
                         LazyVerticalGrid(
                             modifier = Modifier
                                 .height(
-                                    (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + getUIKitLayout().smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
+                                    (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + UIKitSpacing.smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
                                 ),
                             columns = GridCells.Adaptive(128.dp),
                             userScrollEnabled = false
@@ -539,8 +543,8 @@ private fun LazyListScope.CommonOptions(
                             items(optionalColor.size) {
                                 Box(
                                     modifier = Modifier
-                                        .padding(getUIKitLayout().smallSpacing)
-                                        .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                        .padding(UIKitSpacing.smallSpacing)
+                                        .clip(UIKitShapes.card)
                                         .height(itemHeight)
                                         .background(optionalColor[it].color)
                                         .uikitClickable(
@@ -553,8 +557,8 @@ private fun LazyListScope.CommonOptions(
                                 ) {
                                     Text(
                                         text = optionalColor[it].name,
-                                        style = getUIKitTypography().body,
-                                        color = UIKitColors.contentColor(optionalColor[it].color),
+                                        style = UIKitTypography.body,
+                                        color = optionalColor[it].color.contentColor(),
                                     )
                                 }
                             }
@@ -587,24 +591,24 @@ private fun LazyListScope.CommonOptions(
                         }
                     )
 
-                    Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                     val itemHeight = 48.dp
 
                     val optionalColor = listOf(
-                        OptionalColorInfo(getUIKitColors().contentFillColorPrimaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.primary),
-                        OptionalColorInfo(getUIKitColors().contentFillColorSecondaryBrush, LocalStrings.current.designs.fluentIcons.options.colors.secondary),
-                        OptionalColorInfo(getUIKitColors().highlightColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
-                        OptionalColorInfo(getUIKitColors().successGreenColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.success),
-                        OptionalColorInfo(getUIKitColors().warningYellowColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.warning),
-                        OptionalColorInfo(getUIKitColors().errorRedColorFourthBrush, LocalStrings.current.designs.fluentIcons.options.colors.error),
+                        OptionalColorInfo(UIKitSystemColors.applicationBackgroundColor, LocalStrings.current.designs.fluentIcons.options.colors.primary),
+                        OptionalColorInfo(UIKitSystemColors.cardSurfaceColor, LocalStrings.current.designs.fluentIcons.options.colors.secondary),
+                        OptionalColorInfo(UIKitColors.semantics.accent.fourth, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
+                        OptionalColorInfo(UIKitColors.semantics.positive.fourth, LocalStrings.current.designs.fluentIcons.options.colors.success),
+                        OptionalColorInfo(UIKitColors.semantics.warning.fourth, LocalStrings.current.designs.fluentIcons.options.colors.warning),
+                        OptionalColorInfo(UIKitColors.semantics.negative.fourth, LocalStrings.current.designs.fluentIcons.options.colors.error),
                     )
 
                     BoxWithConstraints {
                         LazyVerticalGrid(
                             modifier = Modifier
                                 .height(
-                                    (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + getUIKitLayout().smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
+                                    (ceil(optionalColor.size / floor(maxWidth / 128.dp)) * itemHeight) + UIKitSpacing.smallSpacing * ceil(optionalColor.size / floor(maxWidth / 128.dp)) * 2
                                 ),
                             columns = GridCells.Adaptive(128.dp),
                             userScrollEnabled = false
@@ -612,8 +616,8 @@ private fun LazyListScope.CommonOptions(
                             items(optionalColor.size) {
                                 Box(
                                     modifier = Modifier
-                                        .padding(getUIKitLayout().smallSpacing)
-                                        .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                        .padding(UIKitSpacing.smallSpacing)
+                                        .clip(UIKitShapes.card)
                                         .height(itemHeight)
                                         .background(optionalColor[it].color)
                                         .uikitClickable(
@@ -626,8 +630,8 @@ private fun LazyListScope.CommonOptions(
                                 ) {
                                     Text(
                                         text = optionalColor[it].name,
-                                        style = getUIKitTypography().body,
-                                        color = UIKitColors.contentColor(optionalColor[it].color),
+                                        style = UIKitTypography.body,
+                                        color = optionalColor[it].color.contentColor(),
                                     )
                                 }
                             }
@@ -678,7 +682,7 @@ private fun LazyListScope.symbolOptions(
                         iconStart = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.graphic.Shapes,
                                 contentDescription = "Thin",
                                 weight = 0.5f
@@ -687,7 +691,7 @@ private fun LazyListScope.symbolOptions(
                         iconEnd = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.graphic.Shapes,
                                 contentDescription = "Bold",
                                 weight = 1.5f
@@ -745,9 +749,9 @@ private fun LazyListScope.symbolOptions(
                         iconStart = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.arrow.ArrowCircle,
-                                symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().textFillColorPrimaryBrush),
+                                symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.text.primary),
                                 contentDescription = "Low Progress",
                                 symbolEffect = UIKitSymbolEffect()
                                     .progressibleEffect(0.2f)
@@ -756,9 +760,9 @@ private fun LazyListScope.symbolOptions(
                         iconEnd = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.arrow.ArrowCircle,
-                                symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().textFillColorPrimaryBrush),
+                                symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.text.primary),
                                 contentDescription = "Height Progress",
                                 symbolEffect = UIKitSymbolEffect()
                                     .progressibleEffect(1f)
@@ -787,9 +791,9 @@ private fun LazyListScope.symbolOptions(
                         iconStart = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.arrow.ArrowCircle,
-                                symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().textFillColorPrimaryBrush),
+                                symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.text.primary),
                                 contentDescription = "Angle 0",
                                 symbolEffect = UIKitSymbolEffect()
                                     .rotateEffect(0f)
@@ -798,9 +802,9 @@ private fun LazyListScope.symbolOptions(
                         iconEnd = {
                             UIKitIcon(
                                 modifier = Modifier
-                                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                                    .size(UIKitTypography.body.lineHeight.value.dp),
                                 symbol = UIKitSymbols.arrow.ArrowCircle,
-                                symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().textFillColorPrimaryBrush),
+                                symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.text.primary),
                                 contentDescription = "Angle 135",
                                 symbolEffect = UIKitSymbolEffect()
                                     .rotateEffect(135f)
@@ -813,15 +817,15 @@ private fun LazyListScope.symbolOptions(
     }
 
     item {
-        Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+        Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
 
         Text(
             text = LocalStrings.current.designs.uikitSymbols.commonOptions,
-            style = getUIKitTypography().subtitle,
-            color = getUIKitColors().textFillColorPrimaryBrush
+            style = UIKitTypography.subtitle,
+            color = UIKitColors.text.primary
         )
 
-        Spacer(Modifier.height(getUIKitLayout().subheadSpacing))
+        Spacer(Modifier.height(UIKitSpacing.subheadSpacing))
     }
 
     CommonOptions(
@@ -835,13 +839,13 @@ private fun LazyListScope.symbolOptions(
 private fun SymbolViewPreview() {
     Box(
         modifier = Modifier
-            .background(getUIKitColors().contentFillColorPrimaryBrush)
+            .background(UIKitSystemColors.applicationBackgroundColor)
     ) {
         SymbolView(UIKitSymbols.systemUI.Battery, CommonConfig(
             style = Monochrome,
-            tint = getUIKitColors().highlightColorPrimaryBrush,
-            backgroundColor = getUIKitColors().contentFillColorSecondaryBrush
-        ), PaddingValues(getUIKitLayout().screenSideSpacing))
+            tint = UIKitColors.semantics.accent.primary,
+            backgroundColor = UIKitSystemColors.cardSurfaceColor
+        ), PaddingValues(UIKitSpacing.screenSideSpacing))
     }
 }
 
@@ -861,10 +865,10 @@ private fun SymbolView(
                     start = paddingValues.calculateStartPadding(LocalLayoutDirection.current),
                     end = paddingValues.calculateEndPadding(LocalLayoutDirection.current),
                 )
-                .dropShadow(shadow = UIKitShadowMaterial.getPrimary(), shape = RoundedCornerShape(getUIKitShapes().cardRounded))
-                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                .shadowUIKit(shadow = UIKitElevations.shadowL2, shape = UIKitShapes.card)
+                .clip(UIKitShapes.card)
                 .background(commonConfig.backgroundColor.value)
-                .padding(getUIKitLayout().cardPadding)
+                .padding(UIKitSpacing.cardPadding)
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
@@ -885,7 +889,7 @@ private fun SymbolView(
             )
         }
 
-        Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+        Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
 
         LazyColumn(
             contentPadding = PaddingValues(

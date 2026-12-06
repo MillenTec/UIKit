@@ -5,7 +5,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +16,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.LocalStrings
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -48,47 +52,47 @@ fun LicensePage() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush)
+            .background(UIKitSystemColors.applicationBackgroundColor)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
                     PaddingValues(
-                        getUIKitLayout().screenSideSpacing
+                        UIKitSpacing.screenSideSpacing
                     ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
                 )
         ) {
             Text(
                 text = LocalStrings.current.license.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
 
-            Spacer(modifier = Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(modifier = Modifier.height(UIKitSpacing.titleSpacing))
 
             Text(
                 text = LocalStrings.current.license.description,
-                style = getUIKitTypography().body,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.body,
+                color = UIKitColors.text.primary
             )
 
-            Spacer(modifier = Modifier.height(getUIKitLayout().sectionSpacing))
+            Spacer(modifier = Modifier.height(UIKitSpacing.sectionSpacing))
 
             SelectionContainer {
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(if (isDesktopOS()) getUIKitShapes().regularRounded else getUIKitShapes().largeRounded))
-                        .background(getUIKitColors().contentFillColorSecondaryBrush)
+                        .clip(if (isDesktopOS()) UIKitShapes.regular else UIKitShapes.large)
+                        .background(UIKitSystemColors.cardSurfaceColor)
                         .horizontalScroll(rememberScrollState()),
-                    contentPadding = PaddingValues(getUIKitLayout().x2Spacing),
+                    contentPadding = PaddingValues(UIKitSpacing.x2Spacing),
                 ) {
                     items(licenseContents.value.size) {
                         Text(
                             text = licenseContents.value[it],
-                            style = getUIKitTypography().body,
-                            color = getUIKitColors().textFillColorPrimaryBrush
+                            style = UIKitTypography.body,
+                            color = UIKitColors.text.primary
                         )
                     }
                 }

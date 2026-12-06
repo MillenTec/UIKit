@@ -43,6 +43,8 @@ import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbols
 import com.millentec.compose.uikit.symbols.entries
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.pages.*
 import com.millentec.compose.uikit.views.pages.controls.*
@@ -64,7 +66,7 @@ val LocalNavigationDockHeight = mutableStateOf(0.dp)
 @Composable
 fun MainView() {
     val nav = MainViewModel.navigation
-    val uiKitTheme = getUIKitTheme()
+    val uiKitTheme = UIKitTheme
     val strings by rememberUpdatedState(LocalStrings.current)
 
     val page by nav.page.collectAsState()
@@ -75,7 +77,7 @@ fun MainView() {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush)
+            .background(UIKitSystemColors.applicationBackgroundColor)
     ) {
         LaunchedEffect(maxWidth, maxHeight, page) {
             acrylicMaterialsState.invalidate()
@@ -135,15 +137,15 @@ fun MainView() {
                 visible = MainViewModel.navigationDockVisible.collectAsState().value,
                 enter = slideInVertically(
                     animationSpec = spring(
-                        stiffness = getUIKitAnimate().standardSpringStiffness,
-                        dampingRatio = getUIKitAnimate().standardSpringDampingRatio
+                        stiffness = UIKitMotions.regularSpringStiffness,
+                        dampingRatio = UIKitMotions.regularSpringDampingRatio
                     )
                 ) {
                     it
                 },
                 exit = slideOutVertically(
                     animationSpec = tween(
-                        durationMillis = getUIKitAnimate().motionRegularDurationMillis,
+                        durationMillis = UIKitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 ) {
@@ -213,7 +215,7 @@ fun MainView() {
                         }
                     }
 
-                    Spacer(Modifier.width(getUIKitLayout().mediumSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                     Box(
                         modifier = Modifier
@@ -244,9 +246,9 @@ fun MainView() {
                                             width = state.height,
                                             height = state.height,
                                         ),
-                                    color = getUIKitColors().contentFillColorSecondaryBrush,
+                                    color = UIKitSystemColors.cardSurfaceColor,
                                     shape = RoundedCornerShape(state.cornerRadius),
-                                    shadow = UIKitShadowMaterial.getMarginal(),
+                                    shadow = UIKitElevations.shadowL1,
                                     acrylicEffectEnabled = acrylicEnabled,
                                     acrylicMaterialState = acrylicMaterialsState,
                                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple(),
@@ -257,7 +259,7 @@ fun MainView() {
                                     val iconRotateAnimated = animateFloatAsState(
                                         targetValue = if (expanded.value) 45f else 0f,
                                         animationSpec = tween(
-                                            getUIKitAnimate().motionRegularDurationMillis,
+                                            UIKitMotions.motionRegular,
                                             easing = FastOutSlowInEasing
                                         )
                                     )
@@ -268,7 +270,7 @@ fun MainView() {
                                             .rotate(iconRotateAnimated.value),
                                         imageVector = FluentIcons.Add,
                                         contentDescription = strings.navigation.more,
-                                        tint = getUIKitColors().textFillColorPrimaryBrush
+                                        tint = UIKitColors.text.primary
                                     )
                                 }
                             }

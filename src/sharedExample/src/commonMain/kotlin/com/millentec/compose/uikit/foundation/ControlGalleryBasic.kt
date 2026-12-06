@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +25,9 @@ import com.millentec.compose.uikit.foundation.layout.UIKitCardScope
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Code
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
@@ -50,14 +52,14 @@ open class ControlGalleryBasic(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(getUIKitColors().contentFillColorPrimaryBrush),
+                .background(UIKitSystemColors.applicationBackgroundColor),
             contentPadding = PaddingValues(
-                start = getUIKitLayout().screenSideSpacing,
-                top = getUIKitLayout().screenSideSpacing,
-                end = getUIKitLayout().screenSideSpacing,
+                start = UIKitSpacing.screenSideSpacing,
+                top = UIKitSpacing.screenSideSpacing,
+                end = UIKitSpacing.screenSideSpacing,
                 bottom = maxOf(
-                    LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                    getUIKitLayout().screenSideSpacing
+                    LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                    UIKitSpacing.screenSideSpacing
                 )
             ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
         ) {
@@ -66,19 +68,19 @@ open class ControlGalleryBasic(
             item {
                 Text(
                     text = title,
-                    style = getUIKitTypography().largeTitle,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.largeTitle,
+                    color = UIKitColors.text.primary
                 )
             }
 
             item {
-                Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+                Spacer(Modifier.height(UIKitSpacing.titleSpacing))
             }
 
             description()
 
             item {
-                Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+                Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
             }
 
             item {
@@ -103,22 +105,22 @@ open class ControlGalleryBasic(
                             .height(if (maxWidth.value >= 768.dp)
                                 height.value
                             else Dp.Unspecified)
-                            .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
-                            .background(getUIKitColors().contentFillColorSecondaryBrush)
+                            .clip(UIKitShapes.card)
+                            .background(UIKitSystemColors.cardSurfaceColor)
                             .then(if (maxWidth.value >= 768.dp) {
                                 Modifier.verticalScroll(rememberScrollState())
                             } else Modifier)
-                            .padding(getUIKitLayout().mediumSpacing)
+                            .padding(UIKitSpacing.mediumSpacing)
                     ) {
                         ControlView()
                     }
 
                     if (maxWidth.value >= 768.dp) {
-                        Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                        Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                         Column(
                             Modifier
-                                .clip(RoundedCornerShape(getUIKitShapes().cardRounded))
+                                .clip(UIKitShapes.card)
                                 .width(360.dp)
                                 .onSizeChanged {
                                     height.value = (it.height / densityDpi).dp
@@ -134,7 +136,7 @@ open class ControlGalleryBasic(
             }
 
             item {
-                Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
             }
 
             item {
@@ -147,7 +149,7 @@ open class ControlGalleryBasic(
                     title = LocalStrings.current.controls.inputs.common.sourceCode,
                     icon = FluentIcons.Code,
                     contentPadding = PaddingValues(0.dp),
-                    headerPadding = PaddingValues(getUIKitLayout().basicSpacing)
+                    headerPadding = PaddingValues(UIKitSpacing.basicSpacing)
                 ) {
                     UIKitCodeViewer(
                         config = UIKitCodeBlockConfig.kotlin(
@@ -168,7 +170,7 @@ open class ControlGalleryBasic(
 
             if (maxWidth.value <= 768.dp && maxWidth.value != Dp.Unspecified) {
                 item {
-                    Spacer(Modifier.height(getUIKitLayout().sectionSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.sectionSpacing))
                 }
 
                 item {

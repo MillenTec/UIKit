@@ -26,9 +26,11 @@ import com.millentec.compose.uikit.foundation.layout.UIKitCardScope
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
 import com.millentec.compose.uikit.theme.LocalStrings
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
-import com.millentec.compose.uikit.theme.getUIKitTypography
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitComponentsTheme
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.views.component.CommonSlider
 
 val BasicInputControls = listOf(
@@ -42,8 +44,8 @@ val BasicInputControls = listOf(
             item {
                 Text(
                     text = LocalStrings.current.controls.inputs.button.description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
             }
         }
@@ -56,16 +58,16 @@ val BasicInputControls = listOf(
             ) {
                 Text(
                     text = LocalStrings.current.controls.inputs.button.button0Description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val uikitColors = getUIKitColors()
+                    val uikitColors = UIKitColors
                     val count = remember { mutableStateOf(0) }
 
                     UIKitButton(
@@ -79,31 +81,31 @@ val BasicInputControls = listOf(
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitButtonColors.default(
-                            background = buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush
+                            background = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
                         ),
                         onClick = {
                             count.value++
                         }
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                     Text(
                         text = LocalStrings.current.controls.inputs.button.buttonHint(count.value),
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
                 }
 
-                Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
                 Text(
                     text = LocalStrings.current.controls.inputs.button.button1Description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -122,7 +124,7 @@ val BasicInputControls = listOf(
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitButtonColors.default(
-                            background = buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush
+                            background = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
                         ),
                         icon = FluentIcons.Add,
                         onClick = {
@@ -130,12 +132,12 @@ val BasicInputControls = listOf(
                         }
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                     Text(
                         text = LocalStrings.current.controls.inputs.button.buttonHint(count.value),
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
                 }
             }
@@ -145,7 +147,7 @@ val BasicInputControls = listOf(
         override fun UIKitCardScope.ControlOption() {
             SettingCard(
                 title = LocalStrings.current.controls.inputs.common.enabled,
-                icon = FluentIcons.checkmarkCircle(getUIKitColors().textFillColorPrimaryBrush, true),
+                icon = FluentIcons.checkmarkCircle(UIKitColors.text.primary, true),
                 onClick = {
                     buttonEnabled.value = !buttonEnabled.value
                 }
@@ -163,18 +165,18 @@ val BasicInputControls = listOf(
                     state = buttonCornerRadius,
                     iconStart = {
                         Icon(
-                            modifier = Modifier.size(getUIKitTypography().body.lineHeight.value.dp),
+                            modifier = Modifier.size(UIKitTypography.body.lineHeight.value.dp),
                             imageVector = FluentIcons.Square,
                             contentDescription = LocalStrings.current.controls.inputs.common.rectangle,
-                            tint = getUIKitColors().textFillColorPrimaryBrush
+                            tint = UIKitColors.text.primary
                         )
                     },
                     iconEnd = {
                         Icon(
-                            modifier = Modifier.size(getUIKitTypography().body.lineHeight.value.dp),
+                            modifier = Modifier.size(UIKitTypography.body.lineHeight.value.dp),
                             imageVector = FluentIcons.Circle,
                             contentDescription = LocalStrings.current.controls.inputs.common.rounded,
-                            tint = getUIKitColors().textFillColorPrimaryBrush
+                            tint = UIKitColors.text.primary
                         )
                     }
                 )
@@ -191,8 +193,8 @@ val BasicInputControls = listOf(
                     icon = FluentIcons.Color,
                     cornerRadius = 0.dp
                 ) {
-                    val uikitColors = getUIKitColors()
-                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitColors.contentFillColorTertiaryBrush).toHsv()) }
+                    val uikitComponentColors = UIKitComponentsTheme
+                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitComponentColors.buttonControl.surface).toHsv()) }
                     LaunchedEffect(color.value) {
                         buttonBackground.value = color.value.getColor()
                     }
@@ -217,7 +219,7 @@ val BasicInputControls = listOf(
                     enabled = ${buttonEnabled.value},
                     shape = RoundedCornerShape(${buttonCornerRadius.value * buttonSize.value.height / LocalDensity.current.density / 2}.dp),
                     colors = UIKitButtonColors.default(
-                        background = Color(0x${(buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush).toArgb().toHexString(HexFormat.UpperCase)})
+                        background = Color(0x${(buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface).toArgb().toHexString(HexFormat.UpperCase)})
                     ),
                     onClick = {
                         count.value++
@@ -236,8 +238,8 @@ val BasicInputControls = listOf(
             item {
                 Text(
                     text = LocalStrings.current.controls.inputs.toggleButton.description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
             }
         }
@@ -250,16 +252,16 @@ val BasicInputControls = listOf(
             ) {
                 Text(
                     text = LocalStrings.current.controls.inputs.toggleButton.button0Description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val uikitColors = getUIKitColors()
+                    val uikitColors = UIKitColors
                     val checked = remember { mutableStateOf(false) }
 
                     UIKitToggleButton(
@@ -274,33 +276,33 @@ val BasicInputControls = listOf(
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleButtonColors.default(
-                            backgroundChecked = buttonBackground.value ?: getUIKitColors().highlightColorPrimaryBrush
+                            backgroundChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
                         ),
                         onCheckedChange = {
                             checked.value = it
                         }
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                     Text(
                         text = if (checked.value)
                             LocalStrings.current.controls.inputs.toggleButton.buttonHintChecked
                         else LocalStrings.current.controls.inputs.toggleButton.buttonHintUnchecked,
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
                 }
 
-                Spacer(Modifier.height(getUIKitLayout().itemSpacing))
+                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
 
                 Text(
                     text = LocalStrings.current.controls.inputs.toggleButton.button1Description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -320,7 +322,7 @@ val BasicInputControls = listOf(
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleButtonColors.default(
-                            backgroundChecked = buttonBackground.value ?: getUIKitColors().highlightColorPrimaryBrush
+                            backgroundChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
                         ),
                         icon = FluentIcons.Checkmark,
                         onCheckedChange = {
@@ -328,14 +330,14 @@ val BasicInputControls = listOf(
                         }
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                     Text(
                         text = if (checked.value)
                             LocalStrings.current.controls.inputs.toggleButton.buttonHintChecked
                         else LocalStrings.current.controls.inputs.toggleButton.buttonHintUnchecked,
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
                 }
             }
@@ -351,7 +353,7 @@ val BasicInputControls = listOf(
                     text = "Button",
                     shape = RoundedCornerShape(${buttonCornerRadius.value * buttonSize.value.height / LocalDensity.current.density / 2}.dp),
                     colors = UIKitToggleButtonColors.default(
-                        backgroundChecked = Color(0x${(buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush).toArgb().toHexString(HexFormat.UpperCase)})
+                        backgroundChecked = Color(0x${(buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface).toArgb().toHexString(HexFormat.UpperCase)})
                     ),
                     onCheckedChange = {
                         checked.value = it
@@ -364,7 +366,7 @@ val BasicInputControls = listOf(
         override fun UIKitCardScope.ControlOption() {
             SettingCard(
                 title = LocalStrings.current.controls.inputs.common.enabled,
-                icon = FluentIcons.checkmarkCircle(getUIKitColors().textFillColorPrimaryBrush, true),
+                icon = FluentIcons.checkmarkCircle(UIKitColors.text.primary, true),
                 onClick = {
                     buttonEnabled.value = !buttonEnabled.value
                 }
@@ -382,18 +384,18 @@ val BasicInputControls = listOf(
                     state = buttonCornerRadius,
                     iconStart = {
                         Icon(
-                            modifier = Modifier.size(getUIKitTypography().body.lineHeight.value.dp),
+                            modifier = Modifier.size(UIKitTypography.body.lineHeight.value.dp),
                             imageVector = FluentIcons.Square,
                             contentDescription = LocalStrings.current.controls.inputs.common.rectangle,
-                            tint = getUIKitColors().textFillColorPrimaryBrush
+                            tint = UIKitColors.text.primary
                         )
                     },
                     iconEnd = {
                         Icon(
-                            modifier = Modifier.size(getUIKitTypography().body.lineHeight.value.dp),
+                            modifier = Modifier.size(UIKitTypography.body.lineHeight.value.dp),
                             imageVector = FluentIcons.Circle,
                             contentDescription = LocalStrings.current.controls.inputs.common.rounded,
-                            tint = getUIKitColors().textFillColorPrimaryBrush
+                            tint = UIKitColors.text.primary
                         )
                     }
                 )
@@ -410,8 +412,8 @@ val BasicInputControls = listOf(
                     icon = FluentIcons.Color,
                     cornerRadius = 0.dp
                 ) {
-                    val uikitColors = getUIKitColors()
-                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitColors.highlightColorPrimaryBrush).toHsv()) }
+                    val uikitColors = UIKitSystemColors
+                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitColors.controlAccentColor).toHsv()) }
                     LaunchedEffect(color.value) {
                         buttonBackground.value = color.value.getColor()
                     }
@@ -434,8 +436,8 @@ val BasicInputControls = listOf(
             item {
                 Text(
                     text = LocalStrings.current.controls.inputs.toggleSwitch.description,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
             }
         }
@@ -448,11 +450,11 @@ val BasicInputControls = listOf(
             ) {
                 Text(
                     text = LocalStrings.current.controls.inputs.toggleSwitch.switchDescription,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitColors.text.primary
                 )
 
-                Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -463,22 +465,22 @@ val BasicInputControls = listOf(
                         checked = checked.value,
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleSwitchColors.default(
-                            backgroundChecked = buttonBackground.value ?: getUIKitColors().highlightColorPrimaryBrush,
-                            borderChecked = buttonBackground.value ?: getUIKitColors().highlightColorPrimaryBrush
+                            backgroundChecked = buttonBackground.value ?: UIKitColors.semantics.accent.primary,
+                            borderChecked = buttonBackground.value ?: UIKitColors.semantics.accent.primary
                         ),
                         onCheckedChange = {
                             checked.value = it
                         }
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                     Text(
                         text = if (checked.value)
                             LocalStrings.current.controls.inputs.toggleSwitch.switchHintChecked
                         else LocalStrings.current.controls.inputs.toggleSwitch.switchHintUnchecked,
-                        style = getUIKitTypography().body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        style = UIKitTypography.body,
+                        color = UIKitColors.text.primary
                     )
                 }
             }
@@ -492,8 +494,8 @@ val BasicInputControls = listOf(
                     enabled = ${buttonEnabled.value},
                     checked = checked.value,
                     colors = UIKitToggleSwitchColors.default(
-                        backgroundChecked = Color(0x${(buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush).toArgb().toHexString(HexFormat.UpperCase)}),
-                        borderChecked = Color(0x${(buttonBackground.value ?: getUIKitColors().contentFillColorTertiaryBrush).toArgb().toHexString(HexFormat.UpperCase)})
+                        backgroundChecked = Color(0x${(buttonBackground.value ?: UIKitSystemColors.controlSurfaceColor).toArgb().toHexString(HexFormat.UpperCase)}),
+                        borderChecked = Color(0x${(buttonBackground.value ?: UIKitSystemColors.controlSurfaceColor).toArgb().toHexString(HexFormat.UpperCase)})
                     ),
                     onCheckedChange = {
                         checked.value = it
@@ -506,7 +508,7 @@ val BasicInputControls = listOf(
         override fun UIKitCardScope.ControlOption() {
             SettingCard(
                 title = LocalStrings.current.controls.inputs.common.enabled,
-                icon = FluentIcons.checkmarkCircle(getUIKitColors().textFillColorPrimaryBrush, true),
+                icon = FluentIcons.checkmarkCircle(UIKitColors.text.primary, true),
                 onClick = {
                     buttonEnabled.value = !buttonEnabled.value
                 }
@@ -530,8 +532,8 @@ val BasicInputControls = listOf(
                     icon = FluentIcons.Color,
                     cornerRadius = 0.dp
                 ) {
-                    val uikitColors = getUIKitColors()
-                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitColors.highlightColorPrimaryBrush).toHsv()) }
+                    val uikitColors = UIKitColors
+                    val color = remember { mutableStateOf((buttonBackground.value ?: uikitColors.semantics.accent.primary).toHsv()) }
                     LaunchedEffect(color.value) {
                         buttonBackground.value = color.value.getColor()
                     }

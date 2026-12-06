@@ -17,9 +17,12 @@ import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.chatMultiple
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.layerDiagonal
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.toggleMultiple
 import com.millentec.compose.uikit.theme.LocalStrings
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
-import com.millentec.compose.uikit.theme.getUIKitTypography
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+
+
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.LocalNavigationDockHeight
 
@@ -29,14 +32,14 @@ fun ControlsPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(getUIKitColors().contentFillColorPrimaryBrush),
+            .background(UIKitSystemColors.applicationBackgroundColor),
         contentPadding = PaddingValues(
-            start = getUIKitLayout().screenSideSpacing,
-            top = getUIKitLayout().screenSideSpacing,
-            end = getUIKitLayout().screenSideSpacing,
+            start = UIKitSpacing.screenSideSpacing,
+            top = UIKitSpacing.screenSideSpacing,
+            end = UIKitSpacing.screenSideSpacing,
             bottom = maxOf(
-                LocalNavigationDockHeight.value + getUIKitLayout().screenSideSpacing,
-                getUIKitLayout().screenSideSpacing
+                LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                UIKitSpacing.screenSideSpacing
             )
         ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
     ) {
@@ -45,20 +48,20 @@ fun ControlsPage() {
         item {
             Text(
                 text = LocalStrings.current.controls.title,
-                style = getUIKitTypography().largeTitle,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.largeTitle,
+                color = UIKitColors.text.primary
             )
         }
 
         item {
-            Spacer(Modifier.height(getUIKitLayout().titleSpacing))
+            Spacer(Modifier.height(UIKitSpacing.titleSpacing))
         }
 
         item {
             UIKitGroupedCard {
                 SettingCard(
                     title = LocalStrings.current.controls.inputsEntrance,
-                    icon = FluentIcons.toggleMultiple(getUIKitColors().textFillColorPrimaryBrush, true),
+                    icon = FluentIcons.toggleMultiple(UIKitColors.text.primary, true),
                     onClick = {
                         MainViewModel.navigation.navTo(Pages.Controls_BasicInputs, type = UIKitNavigationType.Forward)
                     }
@@ -66,7 +69,7 @@ fun ControlsPage() {
                 Divider()
                 SettingCard(
                     title = LocalStrings.current.controls.statusAndInfosEntrance,
-                    icon = FluentIcons.chatMultiple(getUIKitColors().textFillColorPrimaryBrush, true),
+                    icon = FluentIcons.chatMultiple(UIKitColors.text.primary, true),
                     onClick = {
                         MainViewModel.navigation.navTo(Pages.Controls_StatusAndInfo, type = UIKitNavigationType.Forward)
                     }
@@ -74,7 +77,7 @@ fun ControlsPage() {
                 Divider()
                 SettingCard(
                     title = LocalStrings.current.controls.flyoutsEntrance,
-                    icon = FluentIcons.layerDiagonal(getUIKitColors().textFillColorPrimaryBrush, true),
+                    icon = FluentIcons.layerDiagonal(UIKitColors.text.primary, true),
                     onClick = {
                         MainViewModel.navigation.navTo(Pages.Controls_Flyouts, type = UIKitNavigationType.Forward)
                     }
