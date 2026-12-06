@@ -55,7 +55,7 @@ fun DesignsPage() {
                     icon = FluentIcons.Symbols,
                     title = LocalStrings.current.designs.fluentIconsEntrance,
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Designs_Icons, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Designs_Icons, type = UIKitNavigationType.Forward)
                     }
                 )
                 Divider()
@@ -63,7 +63,7 @@ fun DesignsPage() {
                     icon = FluentIcons.Symbols,
                     title = LocalStrings.current.designs.uikitSymbolsEntrance,
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Designs_UIKitSymbols, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Designs_UIKitSymbols, type = UIKitNavigationType.Forward)
                     }
                 )
             }

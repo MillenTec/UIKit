@@ -258,6 +258,7 @@ open class UIKitThemeDark : UIKitBasicTheme() {
 
             flyoutSurfaceColor = this.colors.surface.elevated,
             modalSurfaceColor = this.colors.surface.surfaceModal,
+            modalMaskColor = Color.Black.copy(0.2f),
 
             gridColor = this.colors.stroke.primary,
             separatorColor = this.colors.stroke.primary,

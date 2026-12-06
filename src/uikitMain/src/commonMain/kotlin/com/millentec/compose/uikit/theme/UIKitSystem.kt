@@ -28,6 +28,7 @@ data class UIKitThemeSystem(
 
     val flyoutSurfaceColor: Color,
     val modalSurfaceColor: Color,
+    val modalMaskColor: Color,
 
     val gridColor: Color,
     val separatorColor: Color,

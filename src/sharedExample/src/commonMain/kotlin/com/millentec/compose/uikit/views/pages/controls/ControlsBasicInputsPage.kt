@@ -60,7 +60,7 @@ fun ControlsBasicInputsPage() {
                             else -> LocalStrings.current.controls.inputs.unknown
                         },
                         onClick = {
-                            MainViewModel.navigation.switchPage(item.page, type = UIKitNavigationType.Forward)
+                            MainViewModel.navigation.navTo(item.page, type = UIKitNavigationType.Forward)
                         }
                     )
 

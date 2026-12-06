@@ -13,14 +13,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
 import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterial
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
 import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.theme.*
@@ -44,7 +43,7 @@ fun UIKitSurface(
     enabled: Boolean = true,
     shape: Shape = RectangleShape,
     color: Color = getUIKitColors().contentFillColorTertiaryBrush,
-    shadow: Shadow? = null,
+    shadow: List<UIKitShadowSchema>? = null,
     acrylicEffectEnabled: Boolean = false,
     acrylicMaterialState: AcrylicMaterialState? = null,
     acrylicMaterial: UIKitAcrylicMaterial = getUIKitMaterials().acrylicMaterial,
@@ -61,7 +60,7 @@ fun UIKitSurface(
         modifier = modifier
             .then(
                 if (shadow != null)
-                    Modifier.dropShadow(shape, shadow)
+                    Modifier.shadowUIKit(shape, shadow)
                 else Modifier
             )
             .uikitClickable(
@@ -102,7 +101,7 @@ fun UIKitSurface(
     modifier: Modifier = Modifier,
     shape: Shape = RectangleShape,
     color: Color = getUIKitColors().contentFillColorTertiaryBrush,
-    shadow: Shadow? = null,
+    shadow: List<UIKitShadowSchema>? = null,
     border: BorderStroke? = null,
     content: @Composable () -> Unit
 ) = UIKitSurface(
@@ -123,7 +122,7 @@ fun UIKitSurface(
     modifier: Modifier = Modifier,
     shape: Shape = RectangleShape,
     color: Color = getUIKitColors().contentFillColorTertiaryBrush,
-    shadow: Shadow? = null,
+    shadow: List<UIKitShadowSchema>? = null,
     border: BorderStroke? = null
 ) = UIKitSurface(
     modifier = modifier,

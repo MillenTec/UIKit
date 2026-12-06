@@ -1,12 +1,12 @@
 package com.millentec.compose.uikit.viewmodels
 
 import com.millentec.compose.uikit.foundation.Pages
-import com.millentec.compose.uikit.navigation.UIKitNavigation
+import com.millentec.compose.uikit.navigation.UIKitNavigationState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 object MainViewModel {
-    val navigation = UIKitNavigation(
+    val navigation = UIKitNavigationState(
         initialPage = Pages.Home,
         homePage = Pages.Home,
     )

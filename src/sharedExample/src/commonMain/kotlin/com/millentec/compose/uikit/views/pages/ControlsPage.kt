@@ -60,7 +60,7 @@ fun ControlsPage() {
                     title = LocalStrings.current.controls.inputsEntrance,
                     icon = FluentIcons.toggleMultiple(getUIKitColors().textFillColorPrimaryBrush, true),
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Controls_BasicInputs, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Controls_BasicInputs, type = UIKitNavigationType.Forward)
                     }
                 )
                 Divider()
@@ -68,7 +68,7 @@ fun ControlsPage() {
                     title = LocalStrings.current.controls.statusAndInfosEntrance,
                     icon = FluentIcons.chatMultiple(getUIKitColors().textFillColorPrimaryBrush, true),
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Controls_StatusAndInfo, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Controls_StatusAndInfo, type = UIKitNavigationType.Forward)
                     }
                 )
                 Divider()
@@ -76,7 +76,7 @@ fun ControlsPage() {
                     title = LocalStrings.current.controls.flyoutsEntrance,
                     icon = FluentIcons.layerDiagonal(getUIKitColors().textFillColorPrimaryBrush, true),
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Controls_Flyouts, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Controls_Flyouts, type = UIKitNavigationType.Forward)
                     }
                 )
                 Divider()
@@ -84,7 +84,7 @@ fun ControlsPage() {
                     title = LocalStrings.current.controls.layoutsEntrance,
                     icon = FluentIcons.LayoutDynamic,
                     onClick = {
-                        MainViewModel.navigation.switchPage(Pages.Controls_Layouts, type = UIKitNavigationType.Forward)
+                        MainViewModel.navigation.navTo(Pages.Controls_Layouts, type = UIKitNavigationType.Forward)
                     }
                 )
             }

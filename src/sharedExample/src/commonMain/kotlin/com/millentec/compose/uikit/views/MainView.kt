@@ -1,6 +1,5 @@
 package com.millentec.compose.uikit.views
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -24,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.App
-import com.millentec.compose.uikit.BackHandler
 import com.millentec.compose.uikit.LocalAcrylicMaterialState
 import com.millentec.compose.uikit.component.input.UIKitDropdown
 import com.millentec.compose.uikit.component.input.UIKitNavigationBar
@@ -40,6 +38,7 @@ import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.foundation.layout.UIKitAlignment
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
+import com.millentec.compose.uikit.navigation.UIKitNavigationView
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbols
 import com.millentec.compose.uikit.symbols.entries
@@ -69,8 +68,6 @@ fun MainView() {
     val strings by rememberUpdatedState(LocalStrings.current)
 
     val page by nav.page.collectAsState()
-    val navAnimate by nav.pageSwitchAnimate.collectAsState()
-    val hasHistoryPages by nav.hasHistoryPages.collectAsState()
     val acrylicEnabled by AppTheme.useAcrylic.collectAsState()
 
     val acrylicMaterialsState = rememberAcrylicMaterialState()
@@ -80,11 +77,6 @@ fun MainView() {
             .fillMaxSize()
             .background(getUIKitColors().contentFillColorPrimaryBrush)
     ) {
-
-        BackHandler(hasHistoryPages) {
-            nav.goBack()
-        }
-
         LaunchedEffect(maxWidth, maxHeight, page) {
             acrylicMaterialsState.invalidate()
         }
@@ -103,9 +95,8 @@ fun MainView() {
             modifier = Modifier
                 .acrylicMaterialSource(acrylicMaterialsState),
         ) {
-            AnimatedContent(
-                targetState = page,
-                transitionSpec = { navAnimate }
+            UIKitNavigationView(
+                state = nav
             ) {
                 when (it) {
                     Home -> HomePage()
@@ -201,7 +192,7 @@ fun MainView() {
                             shadowEnable = true,
                             checkedIndex = dockItems.value.ordinal,
                             onChecked = {
-                                nav.switchPage(Pages.entries[it])
+                                nav.navTo(Pages.entries[it])
                                 dockItems.value = NavDock.entries[it]
                             },
                         ) {
@@ -286,7 +277,7 @@ fun MainView() {
                                 icon = FluentIcons.Scales,
                                 text = strings.navigation.license,
                                 onClick = {
-                                    nav.switchPage(License, type = UIKitNavigationType.Forward)
+                                    nav.navTo(License, type = UIKitNavigationType.Forward)
                                     expanded.value = false
                                 }
                             )
@@ -295,7 +286,7 @@ fun MainView() {
                                 icon = FluentIcons.certificate(),
                                 text = strings.navigation.thirdPartyLicenses,
                                 onClick = {
-                                    nav.switchPage(ThirdParty, type = UIKitNavigationType.Forward)
+                                    nav.navTo(ThirdParty, type = UIKitNavigationType.Forward)
                                     expanded.value = false
                                 }
                             )
@@ -304,7 +295,7 @@ fun MainView() {
                                 icon = FluentIcons.Settings,
                                 text = strings.navigation.settings,
                                 onClick = {
-                                    nav.switchPage(Settings, type = UIKitNavigationType.Forward)
+                                    nav.navTo(Settings, type = UIKitNavigationType.Forward)
                                     expanded.value = false
                                 }
                             )

@@ -61,7 +61,7 @@ fun UIKitSymbolsPage() {
                     title = LocalStrings.current.designs.uikitSymbols.all,
                     icon = FluentIcons.Apps,
                     onClick = {
-                        nav.switchPage(Pages.Designs_UIKitSymbols_All, type = UIKitNavigationType.Forward)
+                        nav.navTo(Pages.Designs_UIKitSymbols_All, type = UIKitNavigationType.Forward)
                     }
                 )
                 Divider()
@@ -69,7 +69,7 @@ fun UIKitSymbolsPage() {
                     title = LocalStrings.current.designs.uikitSymbols.systemUi,
                     icon = FluentIcons.Apps,
                     onClick = {
-                        nav.switchPage(Pages.Designs_UIKitSymbols_SystemUI, type = UIKitNavigationType.Forward)
+                        nav.navTo(Pages.Designs_UIKitSymbols_SystemUI, type = UIKitNavigationType.Forward)
                     }
                 )
             }
