@@ -53,7 +53,6 @@ data class UIKitThemeComponents(
     @Immutable
     data class UIKitFlyoutTheme(
         val surface: Color,
-        val surfaceModal: Color,
         val border: Color
     )
 

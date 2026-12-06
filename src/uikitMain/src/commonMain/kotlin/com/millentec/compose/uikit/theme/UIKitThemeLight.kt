@@ -1,34 +1,13 @@
 package com.millentec.compose.uikit.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 
-open class UIKitThemeLight: IUIKitTheme {
-    override fun equals(other: Any?): Boolean {
-        return if (other is IUIKitTheme) {
-            this.colors == other.colors
-                    && this.materials == other.materials
-                    && this.elevations == other.elevations
-                    && this.system == other.system
-                    && this.components === other.components
-        } else false
-    }
-
-    override fun toString(): String {
-        return "UIKitTheme(colors=$colors, material=$materials, elevation=$elevations, system=$system, components=$components)"
-    }
-
-    override fun hashCode(): Int {
-        var result = colors.hashCode()
-        result = 31 * result + materials.hashCode()
-        result = 31 * result + elevations.hashCode()
-        result = 31 * result + system.hashCode()
-        result = 31 * result + components.hashCode()
-        return result
-    }
-
+open class UIKitThemeLight : UIKitBasicTheme() {
     override val colors: UIKitThemeColors by lazy {
         UIKitThemeColors(
             surface = UIKitThemeColors.UIKitSurfaceTheme(
@@ -56,111 +35,67 @@ open class UIKitThemeLight: IUIKitTheme {
             ),
             semantics = UIKitThemeColors.UIKitSemanticsTheme(
                 accent = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF0071E3),
-                    secondary = Color(0xFF5B99EC),
-                    tertiary = Color(0xFF8FB8F2),
-                    fourth = Color(0xFFD7E3F6)
+                    primary = Color(0xFF0071E3)
                 ),
                 positive = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF34C759),
-                    secondary = Color(0xFF7AD588),
-                    tertiary = Color(0xFFA6E1AE),
-                    fourth = Color(0xFFDFEFE2)
+                    primary = Color(0xFF34C759)
                 ),
                 warning = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFFCC00),
-                    secondary = Color(0xFFFCD974),
-                    tertiary = Color(0xFFFAE3A4),
-                    fourth = Color(0xFFF7F0E0)
+                    primary = Color(0xFFFFCC00)
                 ),
                 negative = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFF383C),
-                    secondary = Color(0xFFFF8077),
-                    tertiary = Color(0xFFFFAAA2),
-                    fourth = Color(0xFFFCDFDD)
+                    primary = Color(0xFFFF383C)
                 )
             ),
             basicColors = UIKitThemeColors.UIKitBasicColorsTheme(
-                white = Color(0xFFF5F5F7),
-                black = Color(0xFF1D1D1F),
+                white = UIKitThemeColors.UIKitMultiColorSchema(
+                    primary = Color(0xFFF5F5F7)
+                ),
+                black = UIKitThemeColors.UIKitMultiColorSchema(
+                    primary = Color(0xFF1D1D1F)
+                ),
                 blue = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF0088FF),
-                    secondary = Color(0xFF63A9FF),
-                    tertiary = Color(0xFF95C4FF),
-                    fourth = Color(0xFFD9E7FA)
+                    primary = Color(0xFF0088FF)
                 ),
                 green = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF34C759),
-                    secondary = Color(0xFF7AD588),
-                    tertiary = Color(0xFFA6E1AE),
-                    fourth = Color(0xFFDFEFE2)
+                    primary = Color(0xFF34C759)
                 ),
                 yellow = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFFCC00),
-                    secondary = Color(0xFFFCD974),
-                    tertiary = Color(0xFFFAE3A4),
-                    fourth = Color(0xFFF7F0E0)
+                    primary = Color(0xFFFFCC00)
                 ),
                 red = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFF383C),
-                    secondary = Color(0xFFFF8077),
-                    tertiary = Color(0xFFFFAAA2),
-                    fourth = Color(0xFFFCDFDD)
+                    primary = Color(0xFFFF383C)
                 ),
                 mint = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF00C8B3),
-                    secondary = Color(0xFF73D5C6),
-                    tertiary = Color(0xFFA3E0D6),
-                    fourth = Color(0xFFDEEFED)
+                    primary = Color(0xFF00C8B3)
                 ),
                 teal = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF00C3D0),
-                    secondary = Color(0xFF72D2DB),
-                    tertiary = Color(0xFFA2DEE4),
-                    fourth = Color(0xFFDEEEF2)
+                    primary = Color(0xFF00C3D0)
                 ),
                 cyan = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF00C0E8),
-                    secondary = Color(0xFF72D0ED),
-                    tertiary = Color(0xFFA2DDF1),
-                    fourth = Color(0xFFDEEEF5)
+                    primary = Color(0xFF00C0E8)
                 ),
                 indigo = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFF6155F5),
-                    secondary = Color(0xFF8388FA),
-                    tertiary = Color(0xFFA6AEFC),
-                    fourth = Color(0xFFDDE0FA)
+                    primary = Color(0xFF6155F5)
                 ),
                 purple = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFCB30E0),
-                    secondary = Color(0xFFDA76E9),
-                    tertiary = Color(0xFFE5A3EF),
-                    fourth = Color(0xFFF1DDF5)
+                    primary = Color(0xFFCB30E0)
                 ),
                 pink = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFF2D55),
-                    secondary = Color(0xFFFF7C85),
-                    tertiary = Color(0xFFFFA7AB),
-                    fourth = Color(0xFFFCDEE0)
+                    primary = Color(0xFFFF2D55)
                 ),
                 brown = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFAC7F5E),
-                    secondary = Color(0xFFC19F88),
-                    tertiary = Color(0xFFD3BBAC),
-                    fourth = Color(0xFFEBE4E1)
+                    primary = Color(0xFFAC7F5E)
                 ),
                 orange = UIKitThemeColors.UIKitMultiColorSchema(
-                    primary = Color(0xFFFF8D28),
-                    secondary = Color(0xFFFFAD72),
-                    tertiary = Color(0xFFFEC5A0),
-                    fourth = Color(0xFFF9E7DE)
+                    primary = Color(0xFFFF8D28)
                 ),
             )
         )
     }
 
-    override val materials: UIKitThemeMaterials by lazy {
-        UIKitThemeMaterials(
+    override val materials: UIKitThemeMaterials
+        @Composable @ReadOnlyComposable get() = UIKitThemeMaterials(
             ultraThin = UIKitAcrylicMaterial(
                 blurRadius = 20.dp,
                 tint = this.colors.surface.top,
@@ -205,10 +140,9 @@ open class UIKitThemeLight: IUIKitTheme {
                 disabled = Color(0x38C8C8CD)
             )
         )
-    }
 
-    override val elevations: UIKitThemeElevation by lazy {
-        UIKitThemeElevation(
+    override val elevations: UIKitThemeElevation
+        @Composable @ReadOnlyComposable get() = UIKitThemeElevation(
             shadowL0 = listOf(
                 UIKitShadowSchema(
                     radius = 0.dp,
@@ -292,16 +226,17 @@ open class UIKitThemeLight: IUIKitTheme {
                 )
             ),
         )
-    }
 
-    override val system: UIKitThemeSystem by lazy {
-        UIKitThemeSystem(
+    override val system: UIKitThemeSystem
+        @Composable @ReadOnlyComposable get() = UIKitThemeSystem(
+            applicationBackgroundColor = this.colors.surface.background,
+
             controlSurfaceColor = this.colors.surface.top,
             controlTextColor = this.colors.text.primary,
             controlBorderColor = this.colors.stroke.primary,
 
             controlAccentColor = this.colors.semantics.accent.primary,
-            controlAccentTextColor = this.colors.basicColors.white,
+            controlAccentTextColor = this.colors.basicColors.white.primary,
             controlAccentBorderColor = this.colors.semantics.accent.primary,
 
             controlDisabledColor = this.colors.surface.disabled,
@@ -311,6 +246,18 @@ open class UIKitThemeLight: IUIKitTheme {
             controlSelectedColor = this.colors.surface.overlay,
             controlSelectedTextColor = this.colors.semantics.accent.primary,
             controlSelectedBorderColor = this.colors.semantics.accent.primary,
+
+            cardSurfaceColor = when(LocalBackSurface.current) {
+                this.colors.surface.background -> this.colors.surface.surface
+                this.colors.surface.surfaceModal -> this.colors.surface.elevated
+                this.colors.surface.elevated -> this.colors.surface.overlay
+                this.colors.surface.overlay -> this.colors.surface.top
+                else -> this.colors.surface.surface
+            },
+            cardBorderColor = Color.Transparent,
+
+            flyoutSurfaceColor = this.colors.surface.elevated,
+            modalSurfaceColor = this.colors.surface.background,
 
             gridColor = this.colors.stroke.primary,
             separatorColor = this.colors.stroke.primary,
@@ -330,10 +277,9 @@ open class UIKitThemeLight: IUIKitTheme {
             hoverOverlay = Color(0x0D000000),
             pressOverlay = Color(0x17000000),
         )
-    }
 
-    override val components: UIKitThemeComponents by lazy {
-        UIKitThemeComponents(
+    override val components: UIKitThemeComponents
+        @Composable @ReadOnlyComposable get() = UIKitThemeComponents(
             buttonControl = UIKitThemeComponents.UIKitButtonControlTheme(
                 surface = this.system.controlSurfaceColor,
                 text = this.system.controlTextColor,
@@ -368,8 +314,7 @@ open class UIKitThemeLight: IUIKitTheme {
                 disabledBorder = this.system.controlDisabledBorderColor
             ),
             flyout = UIKitThemeComponents.UIKitFlyoutTheme(
-                surface = this.colors.surface.elevated,
-                surfaceModal = this.colors.surface.background,
+                surface = if (LocalIsModal.current) this.system.modalSurfaceColor else this.system.flyoutSurfaceColor,
                 border = this.system.controlBorderColor
             ),
             materialControl = UIKitThemeComponents.UIKitMaterialControlTheme(
@@ -379,5 +324,4 @@ open class UIKitThemeLight: IUIKitTheme {
                 overlayIndicator = Color(0x401D1D1F)
             )
         )
-    }
 }

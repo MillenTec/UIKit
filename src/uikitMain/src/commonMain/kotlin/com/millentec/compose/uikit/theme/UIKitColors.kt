@@ -1,7 +1,10 @@
 package com.millentec.compose.uikit.theme
 
+import androidx.annotation.FloatRange
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import com.millentec.compose.uikit.foundation.graphics.mixOf
 
 @Immutable
 data class UIKitThemeColors(
@@ -43,10 +46,17 @@ data class UIKitThemeColors(
     @Immutable
     data class UIKitMultiColorSchema(
         val primary: Color,
-        val secondary: Color,
-        val tertiary: Color,
+        @FloatRange(from = 0.0, to = 1.0) private val secondaryProp: Float = 0.72f,
+        @FloatRange(from = 0.0, to = 1.0) private val tertiaryProp: Float = 0.48f,
+        @FloatRange(from = 0.0, to = 1.0) private val fourthProp: Float = 0.14f
+    ) {
+        val secondary: Color
+            @Composable get() = LocalBackSurface.current.mixOf(primary, secondaryProp)
+        val tertiary: Color
+            @Composable get() = LocalBackSurface.current.mixOf(primary, tertiaryProp)
         val fourth: Color
-    )
+            @Composable get() = LocalBackSurface.current.mixOf(primary, fourthProp)
+    }
 
     @Immutable
     data class UIKitSemanticsTheme(
@@ -58,8 +68,8 @@ data class UIKitThemeColors(
 
     @Immutable
     data class UIKitBasicColorsTheme(
-        val white: Color,
-        val black: Color,
+        val white: UIKitMultiColorSchema,
+        val black: UIKitMultiColorSchema,
         val blue: UIKitMultiColorSchema,
         val green: UIKitMultiColorSchema,
         val yellow: UIKitMultiColorSchema,

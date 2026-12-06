@@ -18,7 +18,6 @@ import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.UIKitHost
-import com.millentec.compose.uikit.foundation.helper.toHsv
 import com.millentec.compose.uikit.i18n.SupportedLanguages
 import com.millentec.compose.uikit.i18n.strings.Japanese
 import com.millentec.compose.uikit.i18n.strings.SimplifiedChinese
@@ -43,15 +42,15 @@ fun App() {
         ) {
             UIKitHost(
                 when (AppTheme.theme.collectAsState().value) {
-                    ThemeType.System -> if (isSystemInDarkTheme()) IUIKitTheme.getDark() else IUIKitTheme.getLight()
-                    ThemeType.Light -> IUIKitTheme.getLight()
-                    ThemeType.Dark -> IUIKitTheme.getDark()
+                    ThemeType.System -> if (isSystemInDarkTheme()) IUIKitTheme.Dark else IUIKitTheme.Light
+                    ThemeType.Light -> IUIKitTheme.Light
+                    ThemeType.Dark -> IUIKitTheme.Dark
                 }
             ) {
-                val uikitTheme = getUIKitTheme()
+                val uikitTheme = UIKitTheme.colors
                 val statusBarHeight = WindowInsets.statusBars.getTop(LocalDensity.current)
 
-                IsStatusBarDarkMode(getUIKitColors().contentFillColorPrimaryBrush.toHsv().value <= 0.5f)
+                IsStatusBarDarkMode(LocalUIKitTheme.current is UIKitThemeDark)
 
                 Box(
                     modifier = Modifier
@@ -61,8 +60,8 @@ fun App() {
                             drawRect(
                                 brush = Brush.verticalGradient(
                                     colors = listOf(
-                                        uikitTheme.colors.contentFillColorPrimaryBrush.copy(0.8f),
-                                        uikitTheme.colors.contentFillColorSecondaryBrush.copy(0f),
+                                        uikitTheme.surface.background.copy(0.8f),
+                                        uikitTheme.surface.background.copy(0f),
                                     ),
                                     startY = 0f,
                                     endY = statusBarHeight.toFloat()

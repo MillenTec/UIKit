@@ -5,6 +5,8 @@ import androidx.compose.ui.graphics.Color
 
 @Immutable
 data class UIKitThemeSystem(
+    val applicationBackgroundColor: Color,
+
     val controlSurfaceColor: Color,
     val controlTextColor: Color,
     val controlBorderColor: Color,
@@ -20,6 +22,12 @@ data class UIKitThemeSystem(
     val controlSelectedColor: Color,
     val controlSelectedTextColor: Color,
     val controlSelectedBorderColor: Color,
+
+    val cardSurfaceColor: Color,
+    val cardBorderColor: Color,
+
+    val flyoutSurfaceColor: Color,
+    val modalSurfaceColor: Color,
 
     val gridColor: Color,
     val separatorColor: Color,

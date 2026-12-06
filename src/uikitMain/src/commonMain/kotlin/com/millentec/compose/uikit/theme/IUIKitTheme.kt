@@ -1,9 +1,8 @@
 package com.millentec.compose.uikit.theme
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
+import kotlin.uuid.Uuid
 
 /**
  * UIKit 主题接口, 包含 UIKit 所有可主题化 DesignTokens
@@ -18,10 +17,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
  */
 sealed interface IUIKitTheme {
     val colors: UIKitThemeColors
-    val materials: UIKitThemeMaterials
-    val elevations: UIKitThemeElevation
-    val system: UIKitThemeSystem
-    val components: UIKitThemeComponents
+    val materials: UIKitThemeMaterials @Composable @ReadOnlyComposable get
+    val elevations: UIKitThemeElevation @Composable @ReadOnlyComposable get
+    val system: UIKitThemeSystem @Composable @ReadOnlyComposable get
+    val components: UIKitThemeComponents @Composable @ReadOnlyComposable get
 
     companion object {
         val Default: IUIKitTheme
@@ -33,7 +32,26 @@ sealed interface IUIKitTheme {
     }
 }
 
+sealed class UIKitBasicTheme: IUIKitTheme {
+    protected val uuid = Uuid.random().toString()
+
+    override fun equals(other: Any?): Boolean {
+        return other is UIKitBasicTheme && other.uuid == uuid
+    }
+
+    override fun hashCode(): Int {
+        return uuid.hashCode()
+    }
+
+    override fun toString(): String {
+        return "UIKitTheme(uuid=$uuid)"
+    }
+}
+
 val LocalUIKitTheme = staticCompositionLocalOf { IUIKitTheme.Default }
+
+val LocalBackSurface = compositionLocalOf<Color> { error("Back surface not initialized.") }
+val LocalIsModal = compositionLocalOf { false }
 
 val UIKitTheme: IUIKitTheme
     @Composable @ReadOnlyComposable get() = LocalUIKitTheme.current
