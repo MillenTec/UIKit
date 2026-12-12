@@ -14,7 +14,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,7 +53,7 @@ private fun Preview() {
                 text = "Designs"
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitButton(
                 enabled = false,
@@ -101,7 +100,7 @@ data class UIKitButtonColors(
 
 data class UIKitButtonStyle(
     val colors: UIKitButtonColors,
-    val shape: Shape,
+    val shape: UIKitShape,
     val border: Dp?,
     val textStyle: TextStyle,
     val contentPadding: PaddingValues,
@@ -114,10 +113,10 @@ data class UIKitButtonStyle(
         @Composable
         fun default(
             colors: UIKitButtonColors = UIKitButtonColors.default(),
-            shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+            shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
             border: Dp? = null,
-            textStyle: TextStyle = getUIKitTypography().body,
-            contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+            textStyle: TextStyle = UIKitTypography.body,
+            contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
             animateEnabled: Boolean = true,
             interactionSource: MutableInteractionSource? = null,
             indication: Indication? = if (isDesktopOS()) null else UIKitInteraction.ripple(),
@@ -201,7 +200,7 @@ fun UIKitButton(
         modifier = modifier
             .defaultMinSize(
                 minWidth = 120.dp,
-                minHeight = getUIKitLayout().interactiveHotspot
+                minHeight = UIKitDefaultSize.interactiveHotspot
             )
             .then(if (style.border != null)
                 Modifier.border(
@@ -337,7 +336,7 @@ fun UIKitButton(
             options = symbolOption
         )
 
-        Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+        Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
         Text(
             text = text,
@@ -348,16 +347,16 @@ fun UIKitButton(
 }
 
 @Deprecated("替换为使用 UIKitButtonStyle 的重载", ReplaceWith(
-    "UIKitButton( modifier = modifier, enabled = enabled, style = UIKitButtonStyle( colors = colors, shape = shape, border = border, contentPadding = contentPadding, textStyle = getUIKitTypography().body, interactionSource = interactionSource, indication = indication, interaction = interaction, ), onClick = onClick, content = content )",
+    "UIKitButton( modifier = modifier, enabled = enabled, style = UIKitButtonStyle( colors = colors, shape = shape, border = border, contentPadding = contentPadding, textStyle = UIKitTypography.body, interactionSource = interactionSource, indication = indication, interaction = interaction, ), onClick = onClick, content = content )",
     "com.millentec.compose.uikit.theme.getUIKitTypography"
 ))
 @Composable
 fun UIKitButton(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onClick: () -> Unit,
     interactionSource: MutableInteractionSource? = null,
@@ -372,7 +371,7 @@ fun UIKitButton(
         shape = shape,
         border = border,
         contentPadding = contentPadding,
-        textStyle = getUIKitTypography().body,
+        textStyle = UIKitTypography.body,
         interactionSource = interactionSource,
         indication = indication,
         interaction = interaction,
@@ -388,16 +387,16 @@ fun UIKitButton(
 fun UIKitButton(
     text: String,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onClick: () -> Unit,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = if (isDesktopOS()) null else UIKitInteraction.ripple(),
     interaction: UIKitInteraction? = null,
-    textStyle: TextStyle = getUIKitTypography().body,
+    textStyle: TextStyle = UIKitTypography.body,
 ) = UIKitButton(
     text = text,
     modifier = modifier,
@@ -416,7 +415,7 @@ fun UIKitButton(
 )
 
 @Deprecated("替换为使用全新 UIKitSymbol 和 UIKitButtonStyle 的重载", ReplaceWith(
-    "UIKitButton( symbol = UIKitImageVectorSymbol(icon), contentDescription = contentDescription, modifier = modifier, enabled = enabled, style = UIKitButtonStyle( colors = colors, shape = shape, border = border, contentPadding = contentPadding, textStyle = getUIKitTypography().body.copy(lineHeight = maxOf(iconSize.height, iconSize.width).value.sp), interactionSource = interactionSource, indication = indication, interaction = interaction, ), onClick = onClick )",
+    "UIKitButton( symbol = UIKitImageVectorSymbol(icon), contentDescription = contentDescription, modifier = modifier, enabled = enabled, style = UIKitButtonStyle( colors = colors, shape = shape, border = border, contentPadding = contentPadding, textStyle = UIKitTypography.body.copy(lineHeight = maxOf(iconSize.height, iconSize.width).value.sp), interactionSource = interactionSource, indication = indication, interaction = interaction, ), onClick = onClick )",
     "com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol",
     "com.millentec.compose.uikit.theme.getUIKitTypography",
     "androidx.compose.ui.unit.sp"
@@ -426,10 +425,10 @@ fun UIKitButton(
     modifier: Modifier = Modifier,
     icon: ImageVector,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onClick: () -> Unit,
     interactionSource: MutableInteractionSource? = null,
@@ -446,7 +445,7 @@ fun UIKitButton(
         shape = shape,
         border = border,
         contentPadding = contentPadding,
-        textStyle = getUIKitTypography().body.copy(lineHeight = maxOf(iconSize.height, iconSize.width).value.sp),
+        textStyle = UIKitTypography.body.copy(lineHeight = maxOf(iconSize.height, iconSize.width).value.sp),
         interactionSource = interactionSource,
         indication = indication,
         interaction = interaction,
@@ -464,16 +463,16 @@ fun UIKitButton(
     icon: ImageVector,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
     text: String,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onClick: () -> Unit,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = if (isDesktopOS()) null else UIKitInteraction.ripple(),
     interaction: UIKitInteraction? = null,
-    textStyle: TextStyle = getUIKitTypography().body
+    textStyle: TextStyle = UIKitTypography.body
 ) = UIKitButton(
     modifier = modifier,
     enabled = enabled,

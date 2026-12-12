@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 @Composable
 fun Modifier.darken(
     degree: Float,
-    shape: Shape = RectangleShape,
+    shape: UIKitShape = RectangleShape,
 ): Modifier {
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current

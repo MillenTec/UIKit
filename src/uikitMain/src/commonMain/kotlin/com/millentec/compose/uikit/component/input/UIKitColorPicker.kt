@@ -79,7 +79,7 @@ fun UIKitHueSlider(
         val thumbPressed = remember { mutableStateOf(false) }
         val thumbScaleAnimated by animateFloatAsState(
             targetValue = if (thumbPressed.value) 1.2f else 1f,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
         )
 
         val thumbOffsetAnimated = remember {
@@ -91,12 +91,12 @@ fun UIKitHueSlider(
 
         val valueAnimated by animateFloatAsState(
             targetValue = if (enabled) 1f else 0.8f,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val saturationAnimated by animateFloatAsState(
             targetValue = if (enabled) 1f else 0f,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         LaunchedEffect(value) {
@@ -266,13 +266,13 @@ fun UIKitAlphaSlider(
 
         val colorAnimated by animateColorAsState(
             targetValue = if (enabled) color else getUIKitColors().lineFillColorDisabled,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val thumbPressed = remember { mutableStateOf(false) }
         val thumbScaleAnimated by animateFloatAsState(
             targetValue = if (thumbPressed.value) 1.2f else 1f,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
         )
 
         val thumbOffsetAnimated = remember {
@@ -664,7 +664,7 @@ fun UIKitHSVColorPicker(
             )
 
             if (hasColorPreviewBox) {
-                Spacer(Modifier.width(getUIKitLayout().mediumSpacing))
+                Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                 val colorPreviewSaturationAnimated = remember {
                     Animatable(
@@ -712,7 +712,7 @@ fun UIKitHSVColorPicker(
             }
         }
 
-        Spacer(modifier = Modifier.height(getUIKitLayout().mediumSpacing))
+        Spacer(modifier = Modifier.height(UIKitSpacing.mediumSpacing))
 
         UIKitHueSlider(
             value = hue.value,
@@ -723,7 +723,7 @@ fun UIKitHSVColorPicker(
         )
 
         if (hasAlphaSlider) {
-            Spacer(modifier = Modifier.height(getUIKitLayout().mediumSpacing))
+            Spacer(modifier = Modifier.height(UIKitSpacing.mediumSpacing))
 
             UIKitAlphaSlider(
                 enabled = enabled,

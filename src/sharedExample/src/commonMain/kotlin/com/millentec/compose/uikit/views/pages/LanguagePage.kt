@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import com.millentec.compose.uikit.component.input.UIKitRadioButton
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.i18n.SupportedLanguages
 import com.millentec.compose.uikit.i18n.SupportedLanguages.*
@@ -72,7 +72,7 @@ fun LanguagesPage() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(UIKitShapes.card)
-                    .uikitClickable(
+                    .clickableUIKit(
                         onClick = {
                             AppSettings.switchLanguage(SupportedLanguages.entries[it])
                         },

@@ -62,7 +62,7 @@ fun FrameWindowScope.UIKitTitleBar(
     windowState: WindowState,
     areaHelper: UIKitClientAreaHelper,
     onCloseRequest: () -> Unit,
-    height: Dp = getUIKitLayout().interactiveHotspot,
+    height: Dp = UIKitDefaultSize.interactiveHotspot,
     content: (@Composable RowScope.() -> Unit)? = null,
 ) = UIKitTitleBar(windowState, areaHelper = areaHelper) {
     Row(
@@ -76,24 +76,24 @@ fun FrameWindowScope.UIKitTitleBar(
         if (title != null || icon != null) {
             Row(
                 modifier = Modifier
-                    .padding(getUIKitLayout().basicSpacing)
+                    .padding(UIKitSpacing.basicSpacing)
             ) {
                 icon?.let {
                     Image(
                         modifier = Modifier
-                            .height(getUIKitTypography().body.lineHeight.value.dp),
+                            .height(UIKitTypography.body.lineHeight.value.dp),
                         bitmap = it,
                         contentDescription = null,
                         contentScale = ContentScale.Fit
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.itemSpacing))
                 }
 
                 title?.let {
                     Text(
                         text = it,
-                        style = getUIKitTypography().body,
+                        style = UIKitTypography.body,
                         color = getUIKitColors().textFillColorPrimaryBrush
                     )
                 }
@@ -115,7 +115,7 @@ fun FrameWindowScope.UIKitTitleBar(
             Box(Modifier.windowMinimizeButton(helper)) {
                 UIKitButton(
                     modifier = Modifier
-                        .size(maxOf(height, getUIKitLayout().interactiveHotspot), height),
+                        .size(maxOf(height, UIKitDefaultSize.interactiveHotspot), height),
                     symbol = UIKitSymbols.graphic.HorizontalLine,
                     contentDescription = "Minimize",
                     style = UIKitButtonStyle.Ghost.copy(
@@ -128,7 +128,7 @@ fun FrameWindowScope.UIKitTitleBar(
             Box(Modifier.windowMaximizeButton(helper)) {
                 UIKitButton(
                     modifier = Modifier
-                        .size(maxOf(height, getUIKitLayout().interactiveHotspot), height),
+                        .size(maxOf(height, UIKitDefaultSize.interactiveHotspot), height),
                     symbol = if (isMaximized)
                         UIKitSymbols.systemUI.Windowize
                     else
@@ -159,7 +159,7 @@ fun FrameWindowScope.UIKitTitleBar(
                 else getUIKitColors().errorRedColorPrimaryBrush.copy(0f),
                 animationSpec = tween(
                     if (isClosePressed) getUIKitAnimate().transformFastDurationMillis
-                    else getUIKitAnimate().transformRegularDurationMillis,
+                    else UIKitMotions.transformRegular,
                     easing = LinearEasing
                 )
             )
@@ -167,7 +167,7 @@ fun FrameWindowScope.UIKitTitleBar(
             Box(Modifier.windowCloseButton(helper)) {
                 UIKitButton(
                     modifier = Modifier
-                        .size(maxOf(height, getUIKitLayout().interactiveHotspot), height),
+                        .size(maxOf(height, UIKitDefaultSize.interactiveHotspot), height),
                     symbol = UIKitSymbols.systemUI.Dismiss,
                     symbolOption = UIKitSymbolOptions.default(
                         symbolStyle = UIKitSymbolStyle.Monochrome(buttonContentColor)

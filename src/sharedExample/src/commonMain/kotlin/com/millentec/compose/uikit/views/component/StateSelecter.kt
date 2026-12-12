@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.theme.UIKitColors
 import com.millentec.compose.uikit.theme.UIKitSystemColors
@@ -61,7 +61,7 @@ fun StateSelector(
                         color = borderColor,
                         shape = UIKitShapes.regular,
                     )
-                    .uikitClickable(
+                    .clickableUIKit(
                         onClick = {
                             state.value = index
                         },

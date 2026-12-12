@@ -381,29 +381,29 @@ fun UIKitSlider(
 
         val thumbColorAnimated by animateColorAsState(
             targetValue = if (enabled) colors.thumb else colors.thumbDisabled,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val activeTrackColorAnimated by animateColorAsState(
             targetValue = if (enabled) colors.activeTrack else colors.activeTrackDisabled,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val inactiveTrackColorAnimated by animateColorAsState(
             targetValue = if (enabled) colors.inactiveTrack else colors.inactiveTrackDisabled,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val tickColorAnimated by animateColorAsState(
             targetValue = if (enabled) colors.tick else colors.tickDisabled,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val thumbPressed = remember { mutableStateOf(false) }
         val dragging = remember { mutableStateOf(false) }
         val thumbScaleAnimated by animateFloatAsState(
             targetValue = if (thumbPressed.value) 1.2f else 1f,
-            animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+            animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
         )
 
         val thumbOffsetAnimated = remember {

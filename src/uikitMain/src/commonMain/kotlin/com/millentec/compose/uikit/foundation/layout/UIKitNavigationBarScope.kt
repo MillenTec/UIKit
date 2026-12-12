@@ -20,9 +20,7 @@ import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolEffect
 import com.millentec.compose.uikit.symbols.animate.bounceEffect
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.getUIKitAnimate
 import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitTypography
 
 class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     @Composable
@@ -40,14 +38,14 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
                     else
                         color,
                     animationSpec = tween(
-                        getUIKitAnimate().transformRegularDurationMillis,
+                        UIKitMotions.transformRegular,
                         easing = LinearEasing
                     )
                 )
 
                 Text(
                     text = text,
-                    style = getUIKitTypography().body,
+                    style = UIKitTypography.body,
                     color = colorAnimated,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -71,7 +69,7 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
                     else
                         color,
                     animationSpec = tween(
-                        getUIKitAnimate().transformRegularDurationMillis,
+                        UIKitMotions.transformRegular,
                         easing = LinearEasing
                     )
                 )
@@ -135,7 +133,7 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
                     else
                         color,
                     animationSpec = tween(
-                        getUIKitAnimate().transformRegularDurationMillis,
+                        UIKitMotions.transformRegular,
                         easing = LinearEasing
                     )
                 )
@@ -164,7 +162,7 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
 
                     Text(
                         text = text,
-                        style = getUIKitTypography().footnote,
+                        style = UIKitTypography.footnote,
                         color = colorAnimated,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

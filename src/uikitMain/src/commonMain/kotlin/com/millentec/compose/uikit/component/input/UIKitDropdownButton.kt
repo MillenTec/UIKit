@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.component.flyout.UIKitDropdownMenu
 import com.millentec.compose.uikit.component.flyout.UIKitFlyouter
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.LocalUIKitClientAreaHelper
 import com.millentec.compose.uikit.foundation.helper.positionInClient
 import com.millentec.compose.uikit.foundation.layout.UIKitMenuScope
@@ -88,7 +88,7 @@ fun UIKitDropdown(
     colors: UIKitDropdownColors = UIKitDropdownColors.default(),
     appearPosition: Alignment? = null,
     acrylicEffectEnabled: Boolean = false,
-    acrylicMaterialState: AcrylicMaterialState? = null,
+    acrylicMaterialState: UIKitAcrylicMaterialState? = null,
     acrylicMaterial: UIKitAcrylicMaterial = getUIKitMaterials().acrylicMaterial.copy(
         tint = getUIKitMaterials().acrylicMaterial.tint.copy(0.6f)
     ),

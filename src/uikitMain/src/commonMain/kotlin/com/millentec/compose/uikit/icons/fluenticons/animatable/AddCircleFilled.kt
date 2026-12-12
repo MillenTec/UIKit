@@ -277,7 +277,7 @@ fun FluentIcons.AnimatableIcons.AddCircleFilled(
             UIKitAddCircleAnimateState.Success -> getUIKitColors().successGreenColorPrimaryBrush
         } else primaryTint,
         animationSpec = tween(
-            getUIKitAnimate().transformRegularDurationMillis,
+            UIKitMotions.transformRegular,
             easing = LinearEasing,
             delayMillis = if (state == UIKitAddCircleAnimateState.Success) (getUIKitAnimate().motionFastDurationMillis / 1.5f).toInt() else 0
         )

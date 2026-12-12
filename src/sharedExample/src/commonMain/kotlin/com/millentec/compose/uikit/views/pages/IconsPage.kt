@@ -46,8 +46,8 @@ import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.helper.toHsv
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.foundation.layout.UIKitAlignment
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
@@ -390,7 +390,7 @@ private fun OptionsWindow(
                                     .clip(UIKitShapes.card)
                                     .height(itemHeight)
                                     .background(optionalColor[it].color)
-                                    .uikitClickable(
+                                    .clickableUIKit(
                                         onClick = {
                                             state.tintColor.value = optionalColor[it].color.toHsv()
                                         },
@@ -457,7 +457,7 @@ private fun OptionsWindow(
                                     .clip(UIKitShapes.card)
                                     .height(itemHeight)
                                     .background(optionalColor[it].color)
-                                    .uikitClickable(
+                                    .clickableUIKit(
                                         onClick = {
                                             state.backgroundColor.value = optionalColor[it].color.toHsv()
                                         },
@@ -517,7 +517,7 @@ private fun IconItem(
             .padding(UIKitSpacing.smallSpacing)
             .clip(UIKitShapes.card)
             .background(background)
-            .uikitClickable(
+            .clickableUIKit(
                 onClick = onClick,
                 indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
             )
@@ -1153,7 +1153,7 @@ private open class AnimatableIconItem(
                         .clip(UIKitShapes.regular)
                         .width(itemWidth)
                         .background(UIKitSystemColors.cardSurfaceColor)
-                        .uikitClickable(
+                        .clickableUIKit(
                             onClick = {
                                 stateProperty.value = index
                             },

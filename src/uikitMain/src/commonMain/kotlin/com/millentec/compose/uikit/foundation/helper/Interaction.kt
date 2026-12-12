@@ -20,15 +20,17 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import com.millentec.compose.uikit.theme.getUIKitAnimate
 import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.token.UIKitRectangleShape
+import com.millentec.compose.uikit.theme.token.UIKitShape
 
 @Composable
-fun Modifier.uikitClickable(
+fun Modifier.clickableUIKit(
     enabled: Boolean = true,
     onClick: () -> Unit,
     indicationEnabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = UIKitInteraction.ripple(),
-    shape: Shape = RectangleShape,
+    shape: UIKitShape = UIKitRectangleShape,
     interaction: UIKitInteraction? = null
 ): Modifier {
     val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
@@ -43,7 +45,7 @@ fun Modifier.uikitClickable(
     if (indicationEnabled) {
         if (interaction == null) {
             return clip(shape)
-                .uikitClickable(
+                .clickableUIKit(
                     enabled = enabled,
                     onClick = onClick,
                     indicationEnabled = indicationEnabled,
@@ -78,13 +80,13 @@ fun Modifier.uikitClickable(
 }
 
 @Composable
-fun Modifier.uikitClickable(
+fun Modifier.clickableUIKit(
     enabled: Boolean = true,
     onClick: () -> Unit,
     indicationEnabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = UIKitInteraction.ripple(),
-    shape: Shape = RectangleShape,
+    shape: UIKitShape = UIKitRectangleShape,
 ): Modifier {
     if (indicationEnabled) {
         if (indication != null) {
@@ -114,7 +116,7 @@ fun Modifier.uikitClickable(
             targetValue = targetColor,
             animationSpec = tween(
                 durationMillis = if (isHovered && !isPressed)
-                    getUIKitAnimate().transformRegularDurationMillis
+                    UIKitMotions.transformRegular
                 else getUIKitAnimate().transformMomentaryDurationMillis
             )
         )
@@ -163,14 +165,14 @@ data class UIKitInteraction(
         val DarkenWithScale = UIKitInteraction { isHover, isPress, shape ->
             val degreeAnimated by animateFloatAsState(
                 targetValue = if (isHover.value) 0.05f else 0f,
-                animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+                animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
             )
 
             val scaleAnimated by animateFloatAsState(
                 targetValue = if (isPress.value) 0.9f else 1f,
                 animationSpec = spring(
-                    dampingRatio = getUIKitAnimate().standardSpringDampingRatio,
-                    stiffness = getUIKitAnimate().standardSpringStiffness
+                    dampingRatio = UIKitMotions.regularSpringDampingRatio,
+                    stiffness = UIKitMotions.regularSpringStiffness
                 )
             )
 

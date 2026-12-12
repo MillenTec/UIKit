@@ -27,7 +27,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -46,9 +45,9 @@ import com.millentec.compose.uikit.BackHandler
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.foundation.graphics.UIKitBrush
 import com.millentec.compose.uikit.foundation.helper.LocalUIKitClientAreaHelper
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.helper.onClickOutside
 import com.millentec.compose.uikit.foundation.helper.positionInClient
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.dismissCircle
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
@@ -159,10 +158,10 @@ fun UIKitTextField(
     symbol: UIKitSymbol? = null,
     onSymbolClick: ((String) -> Unit)? = null,
     mask: UIKitTextFieldMask = UIKitTextFieldMask.None,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     border: Dp? = 1.dp,
     colors: UIKitTextFieldColors = UIKitTextFieldColors.default(),
-    textStyle: TextStyle = getUIKitTypography().body,
+    textStyle: TextStyle = UIKitTypography.body,
     maxLines: Int = 1,
     minLines: Int = 1,
     isFocus: Boolean = false,
@@ -206,10 +205,10 @@ fun UIKitTextField(
     symbol: UIKitSymbol? = null,
     onSymbolClick: ((String) -> Unit)? = null,
     mask: UIKitTextFieldMask = UIKitTextFieldMask.None,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     border: Dp? = 1.dp,
     colors: UIKitTextFieldColors = UIKitTextFieldColors.default(),
-    textStyle: TextStyle = getUIKitTypography().body,
+    textStyle: TextStyle = UIKitTypography.body,
     maxLines: Int = 1,
     minLines: Int = 1,
     isFocus: Boolean = false,
@@ -225,21 +224,21 @@ fun UIKitTextField(
         targetValue = if (!enabled) colors.backgroundDisabled
         else if (isFocused.value) colors.backgroundActive
         else colors.background,
-        animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     val borderAnimated by animateColorAsState(
         targetValue = if (!enabled) colors.borderDisabled
         else if (isFocused.value) colors.borderActive
         else colors.border,
-        animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     val contentAnimated by animateColorAsState(
         targetValue = if (!enabled) colors.contentDisabled
         else if (isFocused.value) colors.contentActive
         else colors.content,
-        animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     val densityDpi = LocalDensity.current.density
@@ -287,7 +286,7 @@ fun UIKitTextField(
         ) {
             Row(
                 modifier = modifier
-                    .defaultMinSize(minHeight = getUIKitLayout().interactiveHotspot)
+                    .defaultMinSize(minHeight = UIKitDefaultSize.interactiveHotspot)
                     .fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -295,7 +294,7 @@ fun UIKitTextField(
                     Spacer(
                         Modifier.width(
                             ((rootSize.value.height - textStyle.lineHeight.value.dp) / 2).coerceIn(
-                                getUIKitLayout().basicSpacing..getUIKitLayout().mediumSpacing
+                                UIKitSpacing.basicSpacing..UIKitSpacing.mediumSpacing
                             )
                         )
                     )
@@ -304,7 +303,7 @@ fun UIKitTextField(
                         modifier = Modifier
                             .then(
                                 if (onSymbolClick != null) {
-                                    Modifier.uikitClickable(
+                                    Modifier.clickableUIKit(
                                         onClick = {
                                             onSymbolClick(value)
                                         },
@@ -314,14 +313,14 @@ fun UIKitTextField(
                             )
                             .padding(run {
                                 val padding = ((rootSize.value.height - textStyle.lineHeight.value.dp) / 2).coerceIn(
-                                    getUIKitLayout().basicSpacing..getUIKitLayout().mediumSpacing
+                                    UIKitSpacing.basicSpacing..UIKitSpacing.mediumSpacing
                                 )
 
                                 PaddingValues(
                                     start = padding,
                                     top = padding,
                                     bottom = padding,
-                                    end = getUIKitLayout().smallSpacing,
+                                    end = UIKitSpacing.smallSpacing,
                                 )
                             })
                             .size(textStyle.lineHeight.value.dp),
@@ -406,7 +405,7 @@ fun UIKitTextField(
                 }
 
                 if (options == UIKitTextFieldOptions.Default) {
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
                 } else {
                     if (options.clear) {
                         val interactionSource = remember { MutableInteractionSource() }
@@ -414,12 +413,12 @@ fun UIKitTextField(
                         val isPressed by interactionSource.collectIsPressedAsState()
                         val alphaAnimated by animateFloatAsState(
                             targetValue = if (isPressed) 0.15f else if (isHovered) 0.3f else 0.15f,
-                            tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+                            tween(UIKitMotions.transformRegular, easing = LinearEasing)
                         )
 
                         UIKitIcon(
                             modifier = Modifier
-                                .uikitClickable(
+                                .clickableUIKit(
                                     onClick = {
                                         if (actions.onClear == null) {
                                             onValueChange("")
@@ -434,11 +433,11 @@ fun UIKitTextField(
                                 )
                                 .padding(run {
                                     val padding = ((rootSize.value.height - textStyle.lineHeight.value.dp) / 2).coerceIn(
-                                        getUIKitLayout().basicSpacing..getUIKitLayout().mediumSpacing
+                                        UIKitSpacing.basicSpacing..UIKitSpacing.mediumSpacing
                                     )
 
                                     PaddingValues(
-                                        start = getUIKitLayout().smallSpacing,
+                                        start = UIKitSpacing.smallSpacing,
                                         top = padding,
                                         bottom = padding,
                                         end = padding,

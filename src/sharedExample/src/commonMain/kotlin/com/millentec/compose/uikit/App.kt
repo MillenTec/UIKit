@@ -14,7 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.UIKitHost
@@ -26,12 +26,12 @@ import com.millentec.compose.uikit.i18n.strings.UnitedStatesEnglish
 import com.millentec.compose.uikit.theme.*
 import com.millentec.compose.uikit.views.MainView
 
-val LocalAcrylicMaterialState = compositionLocalOf<AcrylicMaterialState> { error("not provided") }
+val LocalUIKitAcrylicMaterialState = compositionLocalOf<UIKitAcrylicMaterialState> { error("not provided") }
 
 @Composable
 @Preview
 fun App() {
-    CompositionLocalProvider(LocalAcrylicMaterialState provides rememberAcrylicMaterialState()) {
+    CompositionLocalProvider(LocalUIKitAcrylicMaterialState provides rememberAcrylicMaterialState()) {
         CompositionLocalProvider(
             LocalStrings provides when (AppSettings.languages.collectAsState().value) {
                 SupportedLanguages.EnUS -> UnitedStatesEnglish()
@@ -54,7 +54,7 @@ fun App() {
 
                 Box(
                     modifier = Modifier
-                        .acrylicMaterialSource(LocalAcrylicMaterialState.current)
+                        .acrylicMaterialSource(LocalUIKitAcrylicMaterialState.current)
                         .drawWithContent {
                             drawContent()
                             drawRect(

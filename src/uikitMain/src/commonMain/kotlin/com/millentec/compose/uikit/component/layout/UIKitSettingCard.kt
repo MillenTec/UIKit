@@ -6,23 +6,29 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Apps
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.ChevronArrowRight
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Tools
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.LocalBackSurface
+import com.millentec.compose.uikit.theme.UIKitElevations
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 
 @Composable
 @Preview
@@ -35,7 +41,7 @@ private fun Preview() {
             icon = FluentIcons.Apps
         )
 
-        Spacer(modifier = Modifier.size(getUIKitLayout().basicSpacing))
+        Spacer(modifier = Modifier.size(UIKitSpacing.basicSpacing))
 
         UIKitSettingCard(
             title = "Title",
@@ -43,8 +49,8 @@ private fun Preview() {
         ) {
             Text(
                 text = "This is a content.",
-                style = getUIKitTypography().body,
-                color = getUIKitColors().textFillColorPrimaryBrush
+                style = UIKitTypography.body,
+                color = UIKitSystemColors.labelColor
             )
         }
     }
@@ -57,40 +63,40 @@ fun UIKitSettingCard(
     onClick: () -> Unit,
     enabled: Boolean = true,
     icon: ImageVector? = null,
-    iconColor: Color = getUIKitColors().textFillColorPrimaryBrush,
+    iconColor: Color = UIKitSystemColors.labelColor,
     title: String,
     description: String? = null,
-    cornerRadius: Dp = getUIKitShapes().cardRounded,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    cornerRadius: Dp = 16.dp,
+    background: Color = UIKitSystemColors.cardSurfaceColor,
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     shadowEnabled: Boolean = false,
     content: @Composable BoxScope.() -> Unit = {
         Icon(
             modifier = Modifier
-                .size(getUIKitTypography().body.lineHeight.value.dp),
+                .size(UIKitTypography.body.lineHeight.value.dp),
             imageVector = FluentIcons.ChevronArrowRight,
             contentDescription = null,
-            tint = getUIKitColors().textFillColorPrimaryBrush
+            tint = UIKitSystemColors.labelColor
         )
     }
 ) {
     Box(
         modifier = modifier
-            .defaultMinSize(minHeight = getUIKitLayout().interactiveHotspot),
+            .defaultMinSize(minHeight = UIKitDefaultSize.interactiveHotspot),
         propagateMinConstraints = true
     ) {
         Row(
             modifier = Modifier
                 .then(if (shadowEnabled) {
-                    Modifier.dropShadow(
+                    Modifier.shadowUIKit(
                         shape = RoundedCornerShape(cornerRadius),
-                        shadow = UIKitShadowMaterial.getPrimary()
+                        shadow = UIKitElevations.shadowL1
                     )
                 } else Modifier)
                 .clip(RoundedCornerShape(cornerRadius))
                 .fillMaxWidth()
                 .background(background)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     enabled = enabled,
                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
@@ -101,13 +107,13 @@ fun UIKitSettingCard(
             if (icon != null) {
                 Icon(
                     modifier = Modifier
-                        .size(getUIKitTypography().body.lineHeight.value.dp),
+                        .size(UIKitTypography.body.lineHeight.value.dp),
                     imageVector = icon,
                     contentDescription = icon.name,
                     tint = iconColor
                 )
 
-                Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                Spacer(Modifier.width(UIKitSpacing.basicSpacing))
             }
 
             Column(
@@ -116,15 +122,15 @@ fun UIKitSettingCard(
             ) {
                 Text(
                     text = title,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitSystemColors.labelColor
                 )
 
                 if (description != null) {
                     Text(
                         text = description,
-                        style = getUIKitTypography().footnote,
-                        color = getUIKitColors().textFillColorSecondaryBrush
+                        style = UIKitTypography.footnote,
+                        color = UIKitSystemColors.secondaryLabelColor
                     )
                 }
             }
@@ -141,11 +147,11 @@ fun UIKitSettingCard(
 fun UIKitSettingCard(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    iconColor: Color = getUIKitColors().textFillColorPrimaryBrush,
+    iconColor: Color = UIKitSystemColors.labelColor,
     title: String,
-    cornerRadius: Dp = getUIKitShapes().cardRounded,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    cornerRadius: Dp = 16.dp,
+    background: Color = UIKitSystemColors.cardSurfaceColor,
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     shadowEnabled: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -156,9 +162,9 @@ fun UIKitSettingCard(
         Column(
             modifier = Modifier
                 .then(if (shadowEnabled) {
-                    Modifier.dropShadow(
+                    Modifier.shadowUIKit(
                         shape = RoundedCornerShape(cornerRadius),
-                        shadow = UIKitShadowMaterial.getPrimary()
+                        shadow = UIKitElevations.shadowL1
                     )
                 } else Modifier)
                 .clip(RoundedCornerShape(cornerRadius))
@@ -172,27 +178,29 @@ fun UIKitSettingCard(
                 if (icon != null) {
                     Icon(
                         modifier = Modifier
-                            .size(getUIKitTypography().body.lineHeight.value.dp),
+                            .size(UIKitTypography.body.lineHeight.value.dp),
                         imageVector = icon,
                         contentDescription = icon.name,
                         tint = iconColor
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
                 }
 
                 Text(
                     text = title,
-                    style = getUIKitTypography().body,
-                    color = getUIKitColors().textFillColorPrimaryBrush
+                    style = UIKitTypography.body,
+                    color = UIKitSystemColors.labelColor
                 )
             }
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
-            Column(
-                content = content
-            )
+            CompositionLocalProvider(LocalBackSurface provides background) {
+                Column(
+                    content = content
+                )
+            }
         }
     }
 }

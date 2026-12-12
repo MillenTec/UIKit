@@ -36,8 +36,8 @@ import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.helper.toHsv
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
@@ -294,7 +294,7 @@ fun UIKitSymbolsGalleryPage(
                                             .padding(UIKitSpacing.smallSpacing)
                                             .clip(UIKitShapes.card)
                                             .background(commonConfig.backgroundColor.value)
-                                            .uikitClickable(
+                                            .clickableUIKit(
                                                 onClick = {
                                                     selectedSymbol.value = symbolsFiltered.value[it].second
                                                 },
@@ -547,7 +547,7 @@ private fun LazyListScope.CommonOptions(
                                         .clip(UIKitShapes.card)
                                         .height(itemHeight)
                                         .background(optionalColor[it].color)
-                                        .uikitClickable(
+                                        .clickableUIKit(
                                             onClick = {
                                                 tint.value = optionalColor[it].color.toHsv()
                                             },
@@ -620,7 +620,7 @@ private fun LazyListScope.CommonOptions(
                                         .clip(UIKitShapes.card)
                                         .height(itemHeight)
                                         .background(optionalColor[it].color)
-                                        .uikitClickable(
+                                        .clickableUIKit(
                                             onClick = {
                                                 background.value = optionalColor[it].color.toHsv()
                                             },

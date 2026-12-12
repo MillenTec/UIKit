@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.component.layout.UIKitVerticalMenu
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterial
 import com.millentec.compose.uikit.foundation.helper.LocalUIKitClientAreaHelper
 import com.millentec.compose.uikit.foundation.helper.positionInClient
@@ -49,7 +49,7 @@ private fun Preview() {
                 onDismissRequest = {}
             ) {
                 TextWithIcon(FluentIcons.Accessibility, "Option 1", onClick = {})
-                Text("Option 2", onClick = {}, background = getUIKitColors().successGreenColorFourthBrush)
+                Text("Option 2", onClick = {}, background = UIKitColors.semantics.positive.fourth)
                 Icon(FluentIcons.Text, onClick = {}, contentDescription = null)
             }
         }
@@ -64,13 +64,13 @@ fun UIKitDropdownMenu(
     minWidth: Dp = 200.dp,
     background: Color = getUIKitColors().contentFillColorSecondaryBrush,
     cornerRadius: Dp = getUIKitShapes().cardRounded,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().smallSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.smallSpacing),
     alignment: Alignment = Alignment.Center,
     offset: (IntSize, IntSize) -> DpOffset = { _, _ -> DpOffset.Zero },
     onDismissRequest: (() -> Unit)? = null,
     appearPosition: Alignment = Alignment.BottomEnd,
     acrylicEffectEnabled: Boolean = false,
-    acrylicMaterialState: AcrylicMaterialState? = null,
+    acrylicMaterialState: UIKitAcrylicMaterialState? = null,
     acrylicMaterial: UIKitAcrylicMaterial = getUIKitMaterials().acrylicMaterial,
     shadowEnabled: Boolean = true,
     content: @Composable UIKitMenuScope.() -> Unit
@@ -102,7 +102,7 @@ fun UIKitDropdownMenu(
         enter = expandIn(
             expandFrom = appearPosition,
             animationSpec = spring(
-                stiffness = getUIKitAnimate().standardSpringStiffness * 2,
+                stiffness = UIKitMotions.regularSpringStiffness * 2,
                 visibilityThreshold = IntSize.VisibilityThreshold
             ),
             initialSize = {
@@ -122,7 +122,7 @@ fun UIKitDropdownMenu(
         exit = shrinkOut(
             shrinkTowards = appearPosition,
             animationSpec = spring(
-                stiffness = getUIKitAnimate().standardSpringStiffness * 2,
+                stiffness = UIKitMotions.regularSpringStiffness * 2,
                 visibilityThreshold = IntSize.VisibilityThreshold
             ),
             targetSize = {

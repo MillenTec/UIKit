@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.*
 import com.millentec.compose.uikit.component.layout.UIKitAdaptiveCornerContainer
 import com.millentec.compose.uikit.component.layout.UIKitAdaptiveCornerContainerState
 import com.millentec.compose.uikit.component.layout.rememberUIKitAdaptiveCornerContainerState
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.layout.UIKitAlignment
 import com.millentec.compose.uikit.foundation.layout.UIKitNavigationBarScope
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
@@ -34,7 +34,6 @@ import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Text
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.theme.getUIKitAnimate
 import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
 import com.millentec.compose.uikit.theme.getUIKitShapes
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -87,14 +86,14 @@ private fun Preview(){
 fun UIKitNavigationBar(
     modifier: Modifier = Modifier,
     minHeight: Dp = 56.dp,
-    minMargin: Dp = getUIKitLayout().mediumSpacing,
+    minMargin: Dp = UIKitSpacing.mediumSpacing,
     checkedIndex: Int,
     onChecked: (Int) -> Unit,
     position: UIKitAlignment = UIKitAlignment.BottomCenter,
     background: Color = getUIKitColors().contentFillColorSecondaryBrush,
     indicatorBackground: Color = getUIKitColors().textFillColorPrimaryBrush.copy(0.2f),
     acrylicEffectEnabled: Boolean = false,
-    acrylicState: AcrylicMaterialState? = null,
+    acrylicState: UIKitAcrylicMaterialState? = null,
     shadowEnable: Boolean = true,
     maxWidth: Dp = (-1).dp,
     content: @Composable UIKitNavigationBarScope.() -> Unit,
@@ -133,7 +132,7 @@ fun UIKitNavigationBar(
     indicatorBackground: Color = getUIKitColors().textFillColorPrimaryBrush.copy(0.2f),
     state: UIKitAdaptiveCornerContainerState,
     acrylicEffectEnabled: Boolean = false,
-    acrylicState: AcrylicMaterialState? = null,
+    acrylicState: UIKitAcrylicMaterialState? = null,
     shadowEnable: Boolean = true,
     maxWidth: Dp = (-1).dp,
     content: @Composable UIKitNavigationBarScope.() -> Unit
@@ -166,7 +165,7 @@ fun UIKitNavigationBar(
                 BoxWithConstraints {
                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     val isRtlCurrent by rememberUpdatedState(isRtl)
-                    val itemWidth = (this.maxWidth - getUIKitLayout().smallSpacing * 2) / items.size
+                    val itemWidth = (this.maxWidth - UIKitSpacing.smallSpacing * 2) / items.size
                     val targetOffset = itemWidth * checkedIndex
                     val draggingOffset = remember { mutableStateOf(0.dp) }
                     val isDragging = remember { mutableStateOf(false) }
@@ -224,7 +223,7 @@ fun UIKitNavigationBar(
                     Box(
                         modifier = Modifier
                             .offset { IntOffset(offsetAnimated.value.roundToPx(), 0) }
-                            .padding(getUIKitLayout().smallSpacing)
+                            .padding(UIKitSpacing.smallSpacing)
                             .graphicsLayer {
                                 scaleX = indicatorScaleAnimated.value
                                 // RTL 下条目顺序镜像, 指示器缩放时的边缘锚定方向需随之镜像
@@ -234,7 +233,7 @@ fun UIKitNavigationBar(
                                     if (checkedIndex == itemCount - 1) halfShrink * directionSign
                                     else -halfShrink * directionSign
                             }
-                            .clip(RoundedCornerShape(state.cornerRadius - getUIKitLayout().smallSpacing))
+                            .clip(RoundedCornerShape(state.cornerRadius - UIKitSpacing.smallSpacing))
                             .fillMaxHeight()
                             .width(itemWidth)
                             .drawBehind {
@@ -344,7 +343,7 @@ fun UIKitNavigationBar(
                     Row(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(getUIKitLayout().smallSpacing)
+                            .padding(UIKitSpacing.smallSpacing)
                     ) {
                         items.forEachIndexed { index, item ->
                             val checked = index == checkedIndex
@@ -355,13 +354,13 @@ fun UIKitNavigationBar(
                                     .weight(1f)
                                     .background(Color.Transparent)
                                     .then(if (checked) Modifier else
-                                        Modifier.uikitClickable(
+                                        Modifier.clickableUIKit(
                                             onClick = {
                                                 onChecked(index)
                                             },
                                             indicationEnabled = false
                                         ))  // 将 padding 置于 checkable 之后可以最大化可交互面积
-                                    .padding(getUIKitLayout().smallSpacing),
+                                    .padding(UIKitSpacing.smallSpacing),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {

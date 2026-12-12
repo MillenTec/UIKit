@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.component.media.UIKitSymbolOptions
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.ChevronArrowRight
@@ -23,8 +23,6 @@ import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
 import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
-import com.millentec.compose.uikit.theme.getUIKitTypography
 
 class UIKitCardScope {
     @Deprecated("使用适用于 UIKitSymbols 的重载替换")
@@ -38,11 +36,11 @@ class UIKitCardScope {
         iconColor: Color = getUIKitColors().textFillColorPrimaryBrush,
         description: String? = null,
         background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-        contentPadding: PaddingValues = PaddingValues(getUIKitLayout().cardPadding),
+        contentPadding: PaddingValues = PaddingValues(UIKitSpacing.cardPadding),
         content: @Composable BoxScope.() -> Unit = {
             Icon(
                 modifier = Modifier
-                    .size(getUIKitTypography().footnote.lineHeight.value.dp),
+                    .size(UIKitTypography.footnote.lineHeight.value.dp),
                 imageVector = FluentIcons.ChevronArrowRight,
                 contentDescription = null,
                 tint = getUIKitColors().textFillColorPrimaryBrush
@@ -74,7 +72,7 @@ class UIKitCardScope {
         symbolOptions: UIKitSymbolOptions = UIKitSymbolOptions.default(),
         description: String? = null,
         background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-        contentPadding: PaddingValues = PaddingValues(getUIKitLayout().cardPadding),
+        contentPadding: PaddingValues = PaddingValues(UIKitSpacing.cardPadding),
         actionSymbol: UIKitSymbol? = null,
         actionSymbolOptions: UIKitSymbolOptions? = UIKitSymbolOptions.default(),
         actionDescription: String? = null,
@@ -82,7 +80,7 @@ class UIKitCardScope {
     ) {
         Box(
             modifier = modifier
-                .defaultMinSize(minHeight = getUIKitLayout().interactiveHotspot),
+                .defaultMinSize(minHeight = UIKitDefaultSize.interactiveHotspot),
             propagateMinConstraints = true
         ) {
             Row(
@@ -90,7 +88,7 @@ class UIKitCardScope {
                     .fillMaxWidth()
                     .background(background)
                     .then(if (clickable && onClick != null) {
-                        Modifier.uikitClickable(
+                        Modifier.clickableUIKit(
                             onClick = onClick,
                             enabled = enabled && clickable,
                             indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
@@ -103,15 +101,15 @@ class UIKitCardScope {
                     UIKitIcon(
                         modifier = Modifier
                             .size(
-                                if (description == null) getUIKitTypography().body.lineHeight.value.dp
-                                else getUIKitTypography().title.lineHeight.value.dp
+                                if (description == null) UIKitTypography.body.lineHeight.value.dp
+                                else UIKitTypography.title.lineHeight.value.dp
                             ),
                         symbol = symbol,
                         options = symbolOptions,
                         contentDescription = title
                     )
 
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
                 }
 
                 Column(
@@ -120,20 +118,20 @@ class UIKitCardScope {
                 ) {
                     Text(
                         text = title,
-                        style = getUIKitTypography().body,
+                        style = UIKitTypography.body,
                         color = getUIKitColors().textFillColorPrimaryBrush
                     )
 
                     if (description != null) {
                         Text(
                             text = description,
-                            style = getUIKitTypography().footnote,
+                            style = UIKitTypography.footnote,
                             color = getUIKitColors().textFillColorSecondaryBrush
                         )
                     }
                 }
 
-                Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                 content?.let {
                     Box(
@@ -142,12 +140,12 @@ class UIKitCardScope {
                     )
                 }
 
-                Spacer(Modifier.width(getUIKitLayout().itemSpacing))
+                Spacer(Modifier.width(UIKitSpacing.itemSpacing))
 
                 if (actionSymbol != null && actionSymbolOptions != null) {
                     UIKitIcon(
                         modifier = Modifier
-                            .size(getUIKitTypography().body.lineHeight.value.dp),
+                            .size(UIKitTypography.body.lineHeight.value.dp),
                         symbol = actionSymbol,
                         contentDescription = actionDescription,
                         options = actionSymbolOptions

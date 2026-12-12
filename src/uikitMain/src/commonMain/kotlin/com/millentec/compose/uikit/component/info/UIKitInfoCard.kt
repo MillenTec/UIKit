@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.component.info.UIKitInfoCardType.*
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.filled.dp20.checkmarkCircle
@@ -38,7 +38,7 @@ private fun Preview() {
         Column(
             modifier = Modifier
                 .background(getUIKitColors().contentFillColorPrimaryBrush)
-                .padding(getUIKitLayout().mediumSpacing)
+                .padding(UIKitSpacing.mediumSpacing)
         ) {
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -47,7 +47,7 @@ private fun Preview() {
                 body = "This the body."
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -56,7 +56,7 @@ private fun Preview() {
                 body = "This the body."
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -65,7 +65,7 @@ private fun Preview() {
                 body = "This the body."
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -74,7 +74,7 @@ private fun Preview() {
                 body = "This the body."
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -102,7 +102,7 @@ fun UIKitInfoCard(
         Info -> getUIKitColors().contentFillColorSecondaryBrush
         HighlightInfo -> getUIKitColors().highlightColorFourthBrush
         Warning -> getUIKitColors().warningYellowColorFourthBrush
-        Success -> getUIKitColors().successGreenColorFourthBrush
+        Success -> getUIKitColors().semantics.positive.fourth
         Error -> getUIKitColors().errorRedColorFourthBrush
     },
     contentColor: Color = when(type) {
@@ -134,7 +134,7 @@ fun UIKitInfoCard(
     closeable: Boolean = true,
     onClose: () -> Unit = {},
     cornerRadius: Dp = getUIKitShapes().cardRounded,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().mediumSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.mediumSpacing),
     body: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     AnimatedVisibility(
@@ -153,7 +153,7 @@ fun UIKitInfoCard(
                         } else Modifier
                     )
                     .background(background)
-                    .uikitClickable(
+                    .clickableUIKit(
                         enabled = clickable,
                         onClick = onClick,
                         indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
@@ -166,27 +166,27 @@ fun UIKitInfoCard(
                     if (icon != null) {
                         Icon(
                             modifier = Modifier
-                                .size(getUIKitTypography().body.lineHeight.value.dp),
+                                .size(UIKitTypography.body.lineHeight.value.dp),
                             imageVector = icon,
                             contentDescription = type.name,
                             tint = iconColor
                         )
                     }
 
-                    Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+                    Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                     Text(
                         text = title,
-                        style = getUIKitTypography().body,
+                        style = UIKitTypography.body,
                         color = contentColor
                     )
                 }
 
                 if (body != null) {
-                    Spacer(Modifier.height(getUIKitLayout().smallSpacing))
+                    Spacer(Modifier.height(UIKitSpacing.smallSpacing))
 
                     Row {
-                        Spacer(Modifier.width(getUIKitTypography().body.lineHeight.value.dp + getUIKitLayout().basicSpacing))
+                        Spacer(Modifier.width(UIKitTypography.body.lineHeight.value.dp + UIKitSpacing.basicSpacing))
                         Box(
                             content = body
                         )
@@ -200,16 +200,16 @@ fun UIKitInfoCard(
 
                     Box(
                         modifier = Modifier
-                            .padding(getUIKitLayout().basicSpacing)
+                            .padding(UIKitSpacing.basicSpacing)
                             .clip(
                                 RoundedCornerShape(
-                                    maxOf(cornerRadius - getUIKitLayout().basicSpacing, getUIKitShapes().basicRounded)
+                                    maxOf(cornerRadius - UIKitSpacing.basicSpacing, getUIKitShapes().basicRounded)
                                 )
                             )
                             .size(
-                                (contentPadding.calculateTopPadding() - getUIKitLayout().basicSpacing) * 2 + getUIKitTypography().body.lineHeight.value.dp
+                                (contentPadding.calculateTopPadding() - UIKitSpacing.basicSpacing) * 2 + UIKitTypography.body.lineHeight.value.dp
                             )
-                            .uikitClickable(
+                            .clickableUIKit(
                                 onClick = onClose,
                                 indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                             ),
@@ -237,7 +237,7 @@ fun UIKitInfoCard(
         Info -> getUIKitColors().contentFillColorSecondaryBrush
         HighlightInfo -> getUIKitColors().highlightColorFourthBrush
         Warning -> getUIKitColors().warningYellowColorFourthBrush
-        Success -> getUIKitColors().successGreenColorFourthBrush
+        Success -> getUIKitColors().semantics.positive.fourth
         Error -> getUIKitColors().errorRedColorFourthBrush
     },
     titleColor: Color = when(type) {
@@ -269,7 +269,7 @@ fun UIKitInfoCard(
     closeable: Boolean = true,
     onClose: () -> Unit = {},
     cornerRadius: Dp = getUIKitShapes().cardRounded,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().mediumSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.mediumSpacing),
     body: String,
     bodyColor: Color = getUIKitColors().textFillColorPrimaryBrush
 ) = UIKitInfoCard(
@@ -291,7 +291,7 @@ fun UIKitInfoCard(
 ) {
     Text(
         text = body,
-        style = getUIKitTypography().footnote,
+        style = UIKitTypography.footnote,
         color = bodyColor,
     )
 }

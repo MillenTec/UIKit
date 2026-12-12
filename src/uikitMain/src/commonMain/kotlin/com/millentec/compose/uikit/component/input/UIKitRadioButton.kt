@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.theme.*
 
@@ -39,14 +39,14 @@ private fun Preview() {
                 onClick = {}
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitRadioButton(
                 selected = true,
                 onClick = {}
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitRadioButton(
                 selected = true,
@@ -54,7 +54,7 @@ private fun Preview() {
                 onClick = {}
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitRadioButton(
                 selected = false,
@@ -105,7 +105,7 @@ fun UIKitRadioButton(
            } else {
                if (selected) colors.selected else colors.unselected
            },
-           animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+           animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
        )
 
         Box(
@@ -117,7 +117,7 @@ fun UIKitRadioButton(
                     color = colorAnimated,
                     shape = RoundedCornerShape(getUIKitShapes().circular)
                 )
-                .uikitClickable(
+                .clickableUIKit(
                     enabled = enabled && !selected,
                     onClick = onClick,
                     indicationEnabled = isDesktopOS(),
@@ -128,21 +128,21 @@ fun UIKitRadioButton(
                 visible = selected,
                 enter = scaleIn(
                     initialScale = 0f,
-                    animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+                    animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
                 ),
                 exit = scaleOut(
                     targetScale = 0f,
-                    animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+                    animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
                 )
             ) {
                 val colorAnimated by animateColorAsState(
                     targetValue = if (enabled) colors.selected else colors.selectedDisabled,
-                    animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+                    animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
                 )
 
                 Box(
                     modifier = Modifier
-                        .padding(getUIKitLayout().smallSpacing)
+                        .padding(UIKitSpacing.smallSpacing)
                         .fillMaxSize()
                         .clip(RoundedCornerShape(getUIKitShapes().circular))
                         .background(colorAnimated)

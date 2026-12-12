@@ -9,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -26,16 +25,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.UIKitCodeBlockColors
 import com.millentec.compose.uikit.foundation.UIKitCodeBlockConfig
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.IUIKitTheme
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.UIKitTheme
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(IUIKitTheme.getDark()) {
+    UIKitTheme(IUIKitTheme.Dark) {
         UIKitCodeViewer(
             config = UIKitCodeBlockConfig.kotlin(UIKitCodeBlockColors.IntelliJ),
         ) {
@@ -61,7 +62,7 @@ private fun Preview() {
 fun UIKitCodeBlock(
     modifier: Modifier = Modifier,
     config: UIKitCodeBlockConfig = UIKitCodeBlockConfig.text(),
-    style: TextStyle = getUIKitTypography().body,
+    style: TextStyle = UIKitTypography.body,
     fontFamily: FontFamily = FontFamily.Monospace,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
     content: @Composable () -> String
@@ -104,32 +105,32 @@ fun UIKitCodeBlock(
 @Composable
 fun UIKitCodeViewer(
     modifier: Modifier = Modifier,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    divider: Color? = getUIKitColors().lineFillColorPrimaryBrush,
-    cornerRadius: Dp = getUIKitShapes().cardRounded,
+    background: Color = UIKitSystemColors.cardSurfaceColor,
+    divider: Color? = UIKitSystemColors.separatorColor,
+    shape: UIKitShape = UIKitShapes.card,
     lineNumberEnabled: Boolean = true,
     warpEnabled: Boolean = false,
     config: UIKitCodeBlockConfig = UIKitCodeBlockConfig.text(),
-    textStyle: TextStyle = getUIKitTypography().footnote,
+    textStyle: TextStyle = UIKitTypography.footnote,
     fontFamily: FontFamily = FontFamily.Monospace,
     selectable: Boolean = true,
     content: @Composable () -> String
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(cornerRadius))
+            .clip(shape)
             .background(background)
     ) {
         Row(
             modifier = Modifier
-                .padding(getUIKitLayout().basicSpacing)
+                .padding(UIKitSpacing.basicSpacing)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = config.name,
-                style = getUIKitTypography().body,
-                color = getUIKitColors().textFillColorSecondaryBrush
+                style = UIKitTypography.body,
+                color = UIKitSystemColors.secondaryLabelColor
             )
         }
 
@@ -151,7 +152,7 @@ fun UIKitCodeViewer(
                 visible = lineNumberEnabled,
                 enter = slideInHorizontally(
                     animationSpec = tween(
-                        getUIKitAnimate().motionRegularDurationMillis,
+                        UIKitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 ) {
@@ -159,7 +160,7 @@ fun UIKitCodeViewer(
                 },
                 exit = slideOutHorizontally(
                     animationSpec = tween(
-                        getUIKitAnimate().motionRegularDurationMillis,
+                        UIKitMotions.motionRegular,
                         easing = FastOutSlowInEasing
                     )
                 ) {
@@ -170,7 +171,7 @@ fun UIKitCodeViewer(
                     Column(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .padding(getUIKitLayout().basicSpacing)
+                            .padding(UIKitSpacing.basicSpacing)
                     ) {
                         repeat(lineCount.value) {
                             Box(
@@ -180,8 +181,8 @@ fun UIKitCodeViewer(
                             ) {
                                 Text(
                                     text = (it + 1).toString(),
-                                    style = getUIKitTypography().footnote,
-                                    color = getUIKitColors().textFillColorSecondaryBrush
+                                    style = UIKitTypography.footnote,
+                                    color = UIKitSystemColors.cardSurfaceColor
                                 )
                             }
                         }
@@ -210,7 +211,7 @@ fun UIKitCodeViewer(
                                     Modifier.horizontalScroll(rememberScrollState())
                                 } else Modifier
                             )
-                            .padding(PaddingValues(getUIKitLayout().basicSpacing)),
+                            .padding(PaddingValues(UIKitSpacing.basicSpacing)),
                         config = config,
                         style = textStyle,
                         fontFamily = fontFamily,
@@ -234,7 +235,7 @@ fun UIKitCodeViewer(
                                     Modifier.horizontalScroll(rememberScrollState())
                                 } else Modifier
                             )
-                            .padding(PaddingValues(getUIKitLayout().basicSpacing)),
+                            .padding(PaddingValues(UIKitSpacing.basicSpacing)),
                         config = config,
                         style = textStyle,
                         fontFamily = fontFamily,

@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -14,18 +13,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterial
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.layout.UIKitHActionButtonsScope
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitAcrylicMaterial
+import com.millentec.compose.uikit.theme.UIKitElevations
+import com.millentec.compose.uikit.theme.UIKitShadowSchema
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitShape
 
 @Composable
 @Preview
@@ -49,11 +54,12 @@ private fun Preview() {
 @Composable
 fun UIKitHActionButtons(
     modifier: Modifier = Modifier,
-    minWidth: Dp = getUIKitLayout().interactiveHotspot,
+    minWidth: Dp = UIKitDefaultSize.interactiveHotspot,
     acrylicEnabled: Boolean = false,
-    acrylicState: AcrylicMaterialState? = null,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
-    shadowEnabled: Boolean = true,
+    acrylicMaterial: UIKitAcrylicMaterial? = null,
+    acrylicState: UIKitAcrylicMaterialState? = null,
+    shape: UIKitShape = UIKitCircleShape,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL2,
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
     content: @Composable UIKitHActionButtonsScope.() -> Unit
 ) {
@@ -66,16 +72,21 @@ fun UIKitHActionButtons(
     Row(
         modifier = modifier
             .defaultMinSize(minHeight = minWidth)
-            .then(if (shadowEnabled) {
-                Modifier.dropShadow(
+            .then(if (shadow != null) {
+                Modifier.shadowUIKit(
                     shape = shape,
-                    shadow = UIKitShadowMaterial.getMarginal()
+                    shadow = shadow
                 )
             } else Modifier)
             .clip(shape)
-            .background(getUIKitColors().contentFillColorSecondaryBrush, shape)
-            .then(if (acrylicEnabled && acrylicState != null) {
-                Modifier.acrylicMaterial(acrylicState, shape = shape)
+            .background(UIKitSystemColors.flyoutSurfaceColor, shape)
+            .then(if (acrylicMaterial != null && acrylicState != null) {
+                Modifier.acrylicMaterial(
+                    state = acrylicState,
+                    acrylicMaterial = acrylicMaterial,
+                    shape = shape,
+                    enabled = acrylicEnabled
+                )
             } else Modifier)
             .onSizeChanged {
                 rootSize.value = DpSize(
@@ -85,8 +96,8 @@ fun UIKitHActionButtons(
             }
             .animateContentSize(
                 animationSpec = spring(
-                    dampingRatio = getUIKitAnimate().standardSpringDampingRatio,
-                    stiffness = getUIKitAnimate().standardSpringStiffness
+                    dampingRatio = UIKitMotions.regularSpringDampingRatio,
+                    stiffness = UIKitMotions.regularSpringStiffness
                 )
             ),
         verticalAlignment = Alignment.CenterVertically,

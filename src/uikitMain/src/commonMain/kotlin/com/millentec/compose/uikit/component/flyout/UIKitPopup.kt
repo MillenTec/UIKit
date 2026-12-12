@@ -25,7 +25,6 @@ import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.onClickOutside
 import com.millentec.compose.uikit.theme.UIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
 
 @Composable
 @Preview
@@ -46,7 +45,7 @@ private fun Preview() {
                 Box(
                     modifier = Modifier
                         .acrylicMaterial(acrylicMaterialsState)
-                        .padding(getUIKitLayout().mediumSpacing)
+                        .padding(UIKitSpacing.mediumSpacing)
                 ) {
                     Text("Hello World!")
                 }

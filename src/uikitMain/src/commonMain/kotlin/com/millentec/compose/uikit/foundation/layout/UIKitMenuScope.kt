@@ -16,12 +16,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitLayout
 import com.millentec.compose.uikit.theme.getUIKitShapes
-import com.millentec.compose.uikit.theme.getUIKitTypography
 
 class UIKitMenuScope {
     @Composable
@@ -30,9 +28,9 @@ class UIKitMenuScope {
         onClick: () -> Unit,
         minHeight: Dp = if (isDesktopOS()) 24.dp else 32.dp,
         color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+        contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
         background: Color = Color.Transparent,
-        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - getUIKitLayout().smallSpacing, getUIKitShapes().smallRounded),
+        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - UIKitSpacing.smallSpacing, getUIKitShapes().smallRounded),
     ) {
         Column(
             modifier = Modifier
@@ -40,7 +38,7 @@ class UIKitMenuScope {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(cornerRadius))
                 .background(background)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple(),
                 )
@@ -49,7 +47,7 @@ class UIKitMenuScope {
         ) {
             Text(
                 text = text,
-                style = getUIKitTypography().body,
+                style = UIKitTypography.body,
                 color = color,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -63,9 +61,9 @@ class UIKitMenuScope {
         minHeight: Dp = if (isDesktopOS()) 24.dp else 32.dp,
         contentDescription: String?,
         color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+        contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
         background: Color = Color.Transparent,
-        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - getUIKitLayout().smallSpacing, getUIKitShapes().smallRounded),
+        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - UIKitSpacing.smallSpacing, getUIKitShapes().smallRounded),
     ) {
         Column(
             modifier = Modifier
@@ -73,7 +71,7 @@ class UIKitMenuScope {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(cornerRadius))
                 .background(background)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple(),
                     shape = RoundedCornerShape(cornerRadius)
@@ -83,7 +81,7 @@ class UIKitMenuScope {
         ) {
             Icon(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
                 imageVector = icon,
                 contentDescription = contentDescription,
                 tint = color
@@ -100,9 +98,9 @@ class UIKitMenuScope {
         minHeight: Dp = if (isDesktopOS()) 24.dp else 32.dp,
         textColor: Color = getUIKitColors().textFillColorPrimaryBrush,
         iconColor: Color = getUIKitColors().textFillColorPrimaryBrush,
-        contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+        contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
         background: Color = Color.Transparent,
-        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - getUIKitLayout().smallSpacing, getUIKitShapes().smallRounded),
+        cornerRadius: Dp = maxOf(getUIKitShapes().cardRounded - UIKitSpacing.smallSpacing, getUIKitShapes().smallRounded),
     ) {
         Row(
             modifier = Modifier
@@ -110,7 +108,7 @@ class UIKitMenuScope {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(cornerRadius))
                 .background(background)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple(),
                     shape = RoundedCornerShape(cornerRadius)
@@ -120,17 +118,17 @@ class UIKitMenuScope {
         ) {
             Icon(
                 modifier = Modifier
-                    .size(getUIKitTypography().body.lineHeight.value.dp),
+                    .size(UIKitTypography.body.lineHeight.value.dp),
                 imageVector = icon,
                 contentDescription = contentDescription,
                 tint = iconColor
             )
 
-            Spacer(Modifier.width(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
             Text(
                 text = text,
-                style = getUIKitTypography().body,
+                style = UIKitTypography.body,
                 color = textColor,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -146,7 +144,7 @@ class UIKitMenuScope {
         Row(
             modifier = Modifier
                 .height(spacing)
-                .padding(horizontal = getUIKitLayout().basicSpacing),
+                .padding(horizontal = UIKitSpacing.basicSpacing),
             verticalAlignment = Alignment.CenterVertically
         ) {
             HorizontalDivider(

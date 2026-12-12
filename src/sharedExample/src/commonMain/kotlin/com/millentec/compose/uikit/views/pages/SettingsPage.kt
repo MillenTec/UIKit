@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.LocalAcrylicMaterialState
+import com.millentec.compose.uikit.LocalUIKitAcrylicMaterialState
 import com.millentec.compose.uikit.component.input.UIKitDropdown
 import com.millentec.compose.uikit.component.input.UIKitToggleSwitch
 import com.millentec.compose.uikit.component.layout.UIKitGroupedCard
@@ -77,7 +77,7 @@ fun SettingsPage() {
                         onDismissRequest = {
                             themeOptionsExpanded.value = false
                         },
-                        acrylicMaterialState = LocalAcrylicMaterialState.current,
+                        acrylicMaterialState = LocalUIKitAcrylicMaterialState.current,
                         acrylicEffectEnabled = AppTheme.useAcrylic.collectAsState().value,
                         offset = DpOffset(
                             x = UIKitSpacing.mediumSpacing,

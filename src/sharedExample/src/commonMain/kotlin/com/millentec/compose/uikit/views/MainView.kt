@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.App
-import com.millentec.compose.uikit.LocalAcrylicMaterialState
+import com.millentec.compose.uikit.LocalUIKitAcrylicMaterialState
 import com.millentec.compose.uikit.component.input.UIKitDropdown
 import com.millentec.compose.uikit.component.input.UIKitNavigationBar
 import com.millentec.compose.uikit.component.layout.UIKitSurface
@@ -237,7 +237,7 @@ fun MainView() {
                             expanded = expanded.value,
                             onDismissRequest = { expanded.value = false },
                             appearPosition = Alignment.BottomEnd,
-                            acrylicMaterialState = LocalAcrylicMaterialState.current,
+                            acrylicMaterialState = LocalUIKitAcrylicMaterialState.current,
                             acrylicEffectEnabled = AppTheme.useAcrylic.collectAsState().value,
                             clickableContent = {
                                 UIKitSurface(

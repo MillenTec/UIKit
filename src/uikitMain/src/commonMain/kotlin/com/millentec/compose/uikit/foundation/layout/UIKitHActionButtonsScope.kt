@@ -24,7 +24,7 @@ import com.millentec.compose.uikit.component.input.UIKitTextFieldColors
 import com.millentec.compose.uikit.component.input.UIKitTextFieldOptions
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.foundation.state.UIKitInputControlState
 import com.millentec.compose.uikit.foundation.state.rememberUIKitInputControlState
@@ -49,7 +49,7 @@ class UIKitHActionButtonsScope {
         Box(
             Modifier
                 .size(rootHeight)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                 ),
@@ -103,7 +103,7 @@ class UIKitHActionButtonsScope {
                 Box(
                     Modifier
                         .size(rootHeight)
-                        .uikitClickable(
+                        .clickableUIKit(
                             onClick = onButtonClick,
                             indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                         ),

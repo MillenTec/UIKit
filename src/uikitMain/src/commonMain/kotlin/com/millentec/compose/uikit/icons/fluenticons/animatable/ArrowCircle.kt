@@ -428,7 +428,7 @@ fun FluentIcons.AnimatableIcons.ArrowCircle(
             Error -> getUIKitColors().errorRedColorPrimaryBrush
         } else primaryTint,
         animationSpec = tween(
-            getUIKitAnimate().transformRegularDurationMillis,
+            UIKitMotions.transformRegular,
             easing = LinearEasing,
             delayMillis = when(state) {
                 Running -> 0

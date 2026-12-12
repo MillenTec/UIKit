@@ -7,29 +7,33 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterial
 import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
+import com.millentec.compose.uikit.theme.UIKitAcrylicMaterial
+import com.millentec.compose.uikit.theme.UIKitMaterials
+import com.millentec.compose.uikit.theme.UIKitShadowSchema
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitRectangleShape
+import com.millentec.compose.uikit.theme.token.UIKitShape
 
 @Composable
 @Preview
 private fun Preview() {
     UIKitSurface(
-        modifier = Modifier.size(getUIKitLayout().interactiveHotspot),
-        shape = RoundedCornerShape(getUIKitShapes().circular),
+        modifier = Modifier.size(UIKitDefaultSize.interactiveHotspot),
+        shape = UIKitCircleShape,
         onClick = {}
     ) {
 
@@ -41,12 +45,12 @@ fun UIKitSurface(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = RectangleShape,
-    color: Color = getUIKitColors().contentFillColorTertiaryBrush,
+    shape: UIKitShape = UIKitRectangleShape,
+    color: Color = UIKitSystemColors.controlSurfaceColor,
     shadow: List<UIKitShadowSchema>? = null,
     acrylicEffectEnabled: Boolean = false,
-    acrylicMaterialState: AcrylicMaterialState? = null,
-    acrylicMaterial: UIKitAcrylicMaterial = getUIKitMaterials().acrylicMaterial,
+    acrylicMaterialState: UIKitAcrylicMaterialState? = null,
+    acrylicMaterial: UIKitAcrylicMaterial = UIKitMaterials.regular,
     border: BorderStroke? = null,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = UIKitInteraction.ripple(),
@@ -63,7 +67,7 @@ fun UIKitSurface(
                     Modifier.shadowUIKit(shape, shadow)
                 else Modifier
             )
-            .uikitClickable(
+            .clickableUIKit(
                 enabled = enabled,
                 onClick = onClick,
                 interactionSource = interactionSource,
@@ -99,8 +103,8 @@ fun UIKitSurface(
 @Composable
 fun UIKitSurface(
     modifier: Modifier = Modifier,
-    shape: Shape = RectangleShape,
-    color: Color = getUIKitColors().contentFillColorTertiaryBrush,
+    shape: UIKitShape = UIKitRectangleShape,
+    color: Color = UIKitSystemColors.controlSurfaceColor,
     shadow: List<UIKitShadowSchema>? = null,
     border: BorderStroke? = null,
     content: @Composable () -> Unit
@@ -120,8 +124,8 @@ fun UIKitSurface(
 @Composable
 fun UIKitSurface(
     modifier: Modifier = Modifier,
-    shape: Shape = RectangleShape,
-    color: Color = getUIKitColors().contentFillColorTertiaryBrush,
+    shape: UIKitShape = UIKitRectangleShape,
+    color: Color = UIKitSystemColors.controlSurfaceColor,
     shadow: List<UIKitShadowSchema>? = null,
     border: BorderStroke? = null
 ) = UIKitSurface(

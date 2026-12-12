@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.foundation.helper.uikitClickable
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.theme.*
 
@@ -35,18 +35,18 @@ private fun Preview() {
                 checked = false,
                 onCheckedChange = {},
             )
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
             UIKitToggleSwitch(
                 checked = true,
                 onCheckedChange = {},
             )
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
             UIKitToggleSwitch(
                 checked = false,
                 enabled = false,
                 onCheckedChange = {},
             )
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
             UIKitToggleSwitch(
                 checked = true,
                 enabled = false,
@@ -108,29 +108,29 @@ fun UIKitToggleSwitch(
     ) {
         val backgroundColorAnimated by animateColorAsState(
             targetValue = if (!enabled) colors.backgroundDisabled else if (checked) colors.backgroundChecked else colors.background,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val thumbColorAnimated by animateColorAsState(
             targetValue = if (!enabled) colors.thumbDisabled else if (checked) colors.thumbChecked else colors.thumb,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformFastDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(if (enabled) getUIKitAnimate().transformFastDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val borderColorAnimated by animateColorAsState(
             targetValue = if (!enabled) colors.borderDisabled else if (checked) colors.borderChecked else colors.border,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
-        val thumbSizeUnchecked = size.height - getUIKitLayout().basicSpacing
-        val thumbSizeChecked = size.height - getUIKitLayout().smallSpacing
+        val thumbSizeUnchecked = size.height - UIKitSpacing.basicSpacing
+        val thumbSizeChecked = size.height - UIKitSpacing.smallSpacing
 
         val thumbSizeAnimated by animateDpAsState(
             targetValue = if (checked) thumbSizeChecked else thumbSizeUnchecked,
             animationSpec = tween(getUIKitAnimate().motionFastDurationMillis, easing = FastOutSlowInEasing)
         )
 
-        val thumbOffsetUnchecked = getUIKitLayout().basicSpacing / 2
-        val thumbOffsetChecked = size.width - getUIKitLayout().smallSpacing / 2 - (size.height - getUIKitLayout().smallSpacing)
+        val thumbOffsetUnchecked = UIKitSpacing.basicSpacing / 2
+        val thumbOffsetChecked = size.width - UIKitSpacing.smallSpacing / 2 - (size.height - UIKitSpacing.smallSpacing)
 
         val thumbOffsetAnimated = remember { Animatable(
             initialValue = thumbOffsetUnchecked,
@@ -155,7 +155,7 @@ fun UIKitToggleSwitch(
                     color = borderColorAnimated,
                     shape = RoundedCornerShape(getUIKitShapes().circular)
                 )
-                .uikitClickable(
+                .clickableUIKit(
                     enabled = enabled,
                     onClick = { onCheckedChange(!checked) },
                     indicationEnabled = isDesktopOS(),

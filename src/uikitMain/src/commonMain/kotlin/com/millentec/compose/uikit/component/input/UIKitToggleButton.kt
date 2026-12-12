@@ -14,7 +14,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,7 +49,7 @@ private fun Preview() {
                 text = "Designs"
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitToggleButton(
                 enabled = true,
@@ -63,7 +62,7 @@ private fun Preview() {
                 text = "Designs"
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitToggleButton(
                 enabled = false,
@@ -76,7 +75,7 @@ private fun Preview() {
                 text = "Designs"
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
             UIKitToggleButton(
                 enabled = false,
@@ -89,7 +88,7 @@ private fun Preview() {
                 text = "Designs"
             )
 
-            Spacer(Modifier.height(getUIKitLayout().basicSpacing))
+            Spacer(Modifier.height(UIKitSpacing.basicSpacing))
         }
     }
 }
@@ -136,29 +135,29 @@ fun UIKitToggleButton(
     modifier: Modifier = Modifier,
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit),
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
     val backgroundColorAnimated = animateColorAsState(
         targetValue = if (!enabled) colors.backgroundDisabled else if (checked) colors.backgroundChecked else colors.background,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     val borderColorAnimated = animateColorAsState(
         targetValue = if (!enabled) colors.borderDisabled else if (checked) colors.borderChecked else colors.border,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     UIKitSurface(
         modifier = modifier
             .defaultMinSize(
                 minWidth = 120.dp,
-                minHeight = getUIKitLayout().interactiveHotspot
+                minHeight = UIKitDefaultSize.interactiveHotspot
             )
             .then(if (hasBorder)
                 Modifier.border(
@@ -186,14 +185,14 @@ fun UIKitToggleButton(
     text: String,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
-    textStyle: TextStyle = getUIKitTypography().body,
+    textStyle: TextStyle = UIKitTypography.body,
 ) = UIKitToggleButton(
     modifier = modifier,
     checked = checked,
@@ -207,7 +206,7 @@ fun UIKitToggleButton(
 ) {
     val contentColorAnimated by animateColorAsState(
         targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Text(
@@ -222,11 +221,11 @@ fun UIKitToggleButton(
     icon: ImageVector,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
@@ -243,7 +242,7 @@ fun UIKitToggleButton(
 ) {
     val contentColorAnimated by animateColorAsState(
         targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Icon(
@@ -261,15 +260,15 @@ fun UIKitToggleButton(
     text: String,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
-    contentPadding: PaddingValues = PaddingValues(getUIKitLayout().basicSpacing),
+    contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
-    textStyle: TextStyle = getUIKitTypography().body
+    textStyle: TextStyle = UIKitTypography.body
 ) = UIKitToggleButton(
     modifier = modifier,
     checked = checked,
@@ -283,7 +282,7 @@ fun UIKitToggleButton(
 ) {
     val contentColorAnimated by animateColorAsState(
         targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Row(
@@ -297,7 +296,7 @@ fun UIKitToggleButton(
             tint = contentColorAnimated,
         )
 
-        Spacer(Modifier.width(getUIKitLayout().smallSpacing))
+        Spacer(Modifier.width(UIKitSpacing.smallSpacing))
 
         Text(
             text = text,

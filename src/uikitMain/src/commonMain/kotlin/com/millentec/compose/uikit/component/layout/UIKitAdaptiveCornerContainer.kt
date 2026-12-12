@@ -14,7 +14,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -22,13 +21,18 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.foundation.graphics.AcrylicMaterialState
+import com.millentec.compose.uikit.foundation.graphics.UIKitAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterial
-import com.millentec.compose.uikit.foundation.helper.*
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
+import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
+import com.millentec.compose.uikit.foundation.helper.clickableUIKit
+import com.millentec.compose.uikit.foundation.helper.darken
+import com.millentec.compose.uikit.foundation.helper.lighten
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.foundation.layout.UIKitAlignment
 import com.millentec.compose.uikit.getScreenCornerRadius
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
@@ -45,17 +49,17 @@ private fun Preview() {
             interaction = UIKitInteraction { isHover, isPress, shape ->
                 val degreeAnimated by animateFloatAsState(
                     targetValue = if (isHover.value) 0.05f else 0f,
-                    animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = LinearEasing)
+                    animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
                 )
 
                 val scaleAnimated by animateFloatAsState(
                     targetValue = if (isPress.value) 0.9f else 1f,
-                    animationSpec = tween(getUIKitAnimate().transformRegularDurationMillis, easing = FastOutSlowInEasing)
+                    animationSpec = tween(UIKitMotions.transformRegular, easing = FastOutSlowInEasing)
                 )
 
                 this
                     .clip(shape.value)
-                    .then(if (getUIKitColors().contentFillColorPrimaryBrush.toHsv().value <= 0.5f) {
+                    .then(if (UIKitTheme is UIKitThemeLight) {
                         Modifier.lighten(degreeAnimated)
                     } else {
                         Modifier.darken(degreeAnimated)
@@ -68,6 +72,7 @@ private fun Preview() {
             state = rememberUIKitAdaptiveCornerContainerState(
                 position = UIKitAlignment.BottomEnd,
                 fillWidth = false,
+                expectCornerRadius = UIKitShapes.regular.topStart,
             )
         ) {
             Text(text = "Hello World")
@@ -109,14 +114,14 @@ data class UIKitAdaptiveCornerContainerState(
  */
 @Composable
 fun rememberUIKitAdaptiveCornerContainerState(
-    position: UIKitAlignment = UIKitAlignment.BottomCenter,
-    expectCornerRadius: Dp = getUIKitShapes().basicRounded,
-    fallbackCornerRadius: Dp = getUIKitShapes().circular,
-    expectHeight: Dp = getUIKitLayout().interactiveHotspot,
-    expectWidth: Dp = getUIKitLayout().interactiveHotspot,
-    minMargin: Dp = getUIKitLayout().screenSideSpacing,
-    maxMargin: Dp = getUIKitLayout().x4Spacing,
-    fillWidth: Boolean = true,
+    position: UIKitAlignment,
+    expectCornerRadius: Dp,
+    fallbackCornerRadius: Dp = UIKitCircleShape.topStart,
+    expectHeight: Dp = UIKitDefaultSize.interactiveHotspot,
+    expectWidth: Dp = UIKitDefaultSize.interactiveHotspot,
+    minMargin: Dp = UIKitSpacing.screenSideSpacing,
+    maxMargin: Dp = UIKitSpacing.x4Spacing,
+    fillWidth: Boolean = false,
     fillHeight: Boolean = false,
     providedScreenCornerRadius: Dp = (getScreenCornerRadius() / LocalDensity.current.density).dp,
 ): UIKitAdaptiveCornerContainerState {
@@ -200,10 +205,11 @@ fun UIKitAdaptiveCornerContainer(
     onClick: () -> Unit,
     indication: Indication? = if (isDesktopOS()) null else UIKitInteraction.ripple(),
     interaction: UIKitInteraction? = null,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    acrylicEffectEnabled: Boolean = false,
-    acrylicState: AcrylicMaterialState? = null,
-    shadowEnable: Boolean = true,
+    background: Color = UIKitSystemColors.flyoutSurfaceColor,
+    acrylicEnabled: Boolean = false,
+    acrylicMaterial: UIKitAcrylicMaterial? = null,
+    acrylicState: UIKitAcrylicMaterialState? = null,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL2,
     content: @Composable BoxScope.() -> Unit
 ) {
     Box(
@@ -212,12 +218,12 @@ fun UIKitAdaptiveCornerContainer(
         Box(
             modifier = Modifier
                 .padding(state.margins)
-                .then(if (shadowEnable && getUIKitMaterials().shadowMaterial.shadowEnable)
-                    Modifier.dropShadow(
+                .then(if (shadow != null)
+                    Modifier.shadowUIKit(
                         shape = RoundedCornerShape(state.cornerRadius),
-                        shadow = UIKitShadowMaterial.getMarginal()
+                        shadow = shadow
                     ) else Modifier)
-                .uikitClickable(
+                .clickableUIKit(
                     onClick = onClick,
                     enabled = clickable,
                     indication = indication,
@@ -228,10 +234,14 @@ fun UIKitAdaptiveCornerContainer(
                 .then(if (state.fillHeight) Modifier.fillMaxHeight() else Modifier.height(state.height))
                 .clip(RoundedCornerShape(state.cornerRadius))
                 .background(background)
-                .then(if (acrylicEffectEnabled && acrylicState != null) Modifier.acrylicMaterial(
-                    state = acrylicState,
-                    shape = RoundedCornerShape(state.cornerRadius)
-                ) else Modifier)
+                .then(if (acrylicMaterial != null && acrylicState != null) {
+                    Modifier.acrylicMaterial(
+                        state = acrylicState,
+                        acrylicMaterial = acrylicMaterial,
+                        shape = RoundedCornerShape(state.cornerRadius),
+                        enabled = acrylicEnabled
+                    )
+                } else Modifier)
                 .then(modifier),
             contentAlignment = Alignment.Center,
             content = content
@@ -243,10 +253,11 @@ fun UIKitAdaptiveCornerContainer(
 fun UIKitAdaptiveCornerContainer(
     modifier: Modifier = Modifier,
     state: UIKitAdaptiveCornerContainerState,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    acrylicEffectEnabled: Boolean = false,
-    acrylicState: AcrylicMaterialState? = null,
-    shadowEnable: Boolean = true,
+    background: Color = UIKitSystemColors.flyoutSurfaceColor,
+    acrylicEnabled: Boolean = false,
+    acrylicMaterial: UIKitAcrylicMaterial? = null,
+    acrylicState: UIKitAcrylicMaterialState? = null,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL2,
     content: @Composable BoxScope.() -> Unit
 ) = UIKitAdaptiveCornerContainer(
     modifier = modifier,
@@ -254,8 +265,9 @@ fun UIKitAdaptiveCornerContainer(
     clickable = false,
     onClick = {},
     background = background,
-    acrylicEffectEnabled = acrylicEffectEnabled,
+    acrylicEnabled = acrylicEnabled,
+    acrylicMaterial = acrylicMaterial,
     acrylicState = acrylicState,
-    shadowEnable = shadowEnable,
+    shadow = shadow,
     content = content
 )
