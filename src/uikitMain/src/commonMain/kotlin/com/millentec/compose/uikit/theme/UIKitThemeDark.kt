@@ -229,8 +229,6 @@ open class UIKitThemeDark : UIKitBasicTheme() {
 
     override val system: UIKitThemeSystem
         @Composable @ReadOnlyComposable get() = UIKitThemeSystem(
-            applicationBackgroundColor = this.colors.surface.background,
-
             controlSurfaceColor = this.colors.surface.top,
             controlTextColor = this.colors.text.primary,
             controlBorderColor = this.colors.stroke.primary,

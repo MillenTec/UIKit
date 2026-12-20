@@ -11,7 +11,7 @@ import com.millentec.compose.uikit.symbols.UIKitSymbolAbility
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitObjectsSymbols.Tag: UIKitSymbol
     get() {
@@ -78,7 +78,7 @@ val UIKitObjectsSymbols.Tag: UIKitSymbol
                     multiColor = mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "tag", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         )
                     )
                 )

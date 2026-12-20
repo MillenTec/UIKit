@@ -34,7 +34,7 @@ private fun Preview() {
     UIKitTheme(UIKitLight) {
         Column(
             modifier = Modifier
-                .background(UIKitSystemColors.applicationBackgroundColor)
+                .background(UIKitColors.surface.background)
                 .padding(UIKitSpacing.mediumSpacing)
         ) {
             UIKitInfoCard(

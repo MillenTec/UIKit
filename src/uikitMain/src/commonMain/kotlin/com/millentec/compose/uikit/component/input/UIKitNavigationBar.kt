@@ -179,87 +179,77 @@ fun UIKitNavigationBar(
     maxWidth: Dp = (-1).dp,
     content: @Composable UIKitNavigationBarScope.() -> Unit
 ) {
-    val scope = UIKitNavigationBarScope()
-    scope.content()
+    CompositionLocalProvider(LocalUIKitNavigationBarColors provides colors) {
+        val scope = UIKitNavigationBarScope()
+        scope.content()
 
-    val items by rememberUpdatedState(scope.items)
+        val items by rememberUpdatedState(scope.items)
 
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.BottomCenter
-    ) {
-        Row(
-            modifier = Modifier
-                .then(
-                    if (maxWidth == (-1).dp)
-                        Modifier.fillMaxWidth()
-                    else Modifier.width(maxWidth)
-                ),
-            horizontalArrangement = Arrangement.Center
+        Box(
+            modifier = modifier,
+            contentAlignment = Alignment.BottomCenter
         ) {
-            UIKitAdaptiveCornerContainer(
-                state = state,
-                background = colors.fallbackSurface,
-                acrylicEnabled = acrylicEnabled,
-                acrylicMaterial = acrylicMaterial?.copy(
-                    tint = colors.materialTint
-                ),
-                acrylicState = acrylicState,
-                shadow = shadow
+            Row(
+                modifier = Modifier
+                    .then(
+                        if (maxWidth == (-1).dp)
+                            Modifier.fillMaxWidth()
+                        else Modifier.width(maxWidth)
+                    ),
+                horizontalArrangement = Arrangement.Center
             ) {
-                BoxWithConstraints(
-                    modifier = Modifier
-                        .then(run {
-                            val target = if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
-                                colors.materialBorder
-                            else colors.fallbackBorder
-
-                            if (border != null && target.alpha > 0f)
-                                Modifier.border(border, target)
-                            else Modifier
-                        })
+                UIKitAdaptiveCornerContainer(
+                    state = state,
+                    background = colors.fallbackSurface,
+                    acrylicEnabled = acrylicEnabled,
+                    acrylicMaterial = acrylicMaterial?.copy(
+                        tint = colors.materialTint
+                    ),
+                    acrylicState = acrylicState,
+                    shadow = shadow
                 ) {
-                    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    val isRtlCurrent by rememberUpdatedState(isRtl)
-                    val itemWidth = (this.maxWidth - UIKitSpacing.smallSpacing * 2) / items.size
-                    val targetOffset = itemWidth * checkedIndex
-                    val draggingOffset = remember { mutableStateOf(0.dp) }
-                    val isDragging = remember { mutableStateOf(false) }
-                    val currentOffset = targetOffset + draggingOffset.value
-                    val densityDpi = LocalDensity.current.density
-                    val targetIndicatorScale = remember { mutableStateOf(1f) }
-                    val scope = rememberCoroutineScope()
-                    val overDragOffset = remember { mutableStateOf(0.dp) }
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .then(run {
+                                val target = if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
+                                    colors.materialBorder
+                                else colors.fallbackBorder
 
-                    val currentCheckedIndex by rememberUpdatedState(checkedIndex)
-                    val itemCount by rememberUpdatedState(items.size)
-                    val currentItemWidth by rememberUpdatedState(itemWidth)
-                    val currentOverDragOffset by rememberUpdatedState(overDragOffset)
+                                if (border != null && target.alpha > 0f)
+                                    Modifier.border(border, target)
+                                else Modifier
+                            })
+                    ) {
+                        val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                        val isRtlCurrent by rememberUpdatedState(isRtl)
+                        val itemWidth = (this.maxWidth - UIKitSpacing.smallSpacing * 2) / items.size
+                        val targetOffset = itemWidth * checkedIndex
+                        val draggingOffset = remember { mutableStateOf(0.dp) }
+                        val isDragging = remember { mutableStateOf(false) }
+                        val currentOffset = targetOffset + draggingOffset.value
+                        val densityDpi = LocalDensity.current.density
+                        val targetIndicatorScale = remember { mutableStateOf(1f) }
+                        val scope = rememberCoroutineScope()
+                        val overDragOffset = remember { mutableStateOf(0.dp) }
 
-                    val offsetAnimated = remember { Animatable(currentOffset, Dp.VectorConverter) }
-                    val indicatorScaleAnimated = remember { Animatable(1f, Float.VectorConverter) }
+                        val currentCheckedIndex by rememberUpdatedState(checkedIndex)
+                        val itemCount by rememberUpdatedState(items.size)
+                        val currentItemWidth by rememberUpdatedState(itemWidth)
+                        val currentOverDragOffset by rememberUpdatedState(overDragOffset)
 
-                    LaunchedEffect(targetIndicatorScale.value) {
-                        indicatorScaleAnimated.snapTo(targetIndicatorScale.value)
-                    }
+                        val offsetAnimated = remember { Animatable(currentOffset, Dp.VectorConverter) }
+                        val indicatorScaleAnimated = remember { Animatable(1f, Float.VectorConverter) }
 
-                    val uiKitMotions = UIKitMotions
-                    LaunchedEffect(checkedIndex) {
-                        if (isDragging.value) {
-                            offsetAnimated.snapTo(currentOffset)
-                            return@LaunchedEffect
+                        LaunchedEffect(targetIndicatorScale.value) {
+                            indicatorScaleAnimated.snapTo(targetIndicatorScale.value)
                         }
-                        offsetAnimated.animateTo(
-                            currentOffset,
-                            animationSpec = spring(
-                                dampingRatio = uiKitMotions.regularSpringDampingRatio,
-                                stiffness = uiKitMotions.regularSpringStiffness
-                            )
-                        )
-                    }
 
-                    LaunchedEffect(draggingOffset.value) {
-                        if (draggingOffset.value == 0.dp && !isDragging.value) {
+                        val uiKitMotions = UIKitMotions
+                        LaunchedEffect(checkedIndex) {
+                            if (isDragging.value) {
+                                offsetAnimated.snapTo(currentOffset)
+                                return@LaunchedEffect
+                            }
                             offsetAnimated.animateTo(
                                 currentOffset,
                                 animationSpec = spring(
@@ -267,142 +257,155 @@ fun UIKitNavigationBar(
                                     stiffness = uiKitMotions.regularSpringStiffness
                                 )
                             )
-                            return@LaunchedEffect
                         }
-                        offsetAnimated.snapTo(currentOffset)
-                    }
 
-                    LaunchedEffect(this.maxWidth) {
-                        offsetAnimated.snapTo(currentOffset)
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .offset { IntOffset(offsetAnimated.value.roundToPx(), 0) }
-                            .padding(UIKitSpacing.smallSpacing)
-                            .graphicsLayer {
-                                scaleX = indicatorScaleAnimated.value
-                                // RTL 下条目顺序镜像, 指示器缩放时的边缘锚定方向需随之镜像
-                                val directionSign = if (isRtl) -1f else 1f
-                                val halfShrink = ((itemWidth * (1f - indicatorScaleAnimated.value)).value * densityDpi) / 2
-                                translationX =
-                                    if (checkedIndex == itemCount - 1) halfShrink * directionSign
-                                    else -halfShrink * directionSign
+                        LaunchedEffect(draggingOffset.value) {
+                            if (draggingOffset.value == 0.dp && !isDragging.value) {
+                                offsetAnimated.animateTo(
+                                    currentOffset,
+                                    animationSpec = spring(
+                                        dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                        stiffness = uiKitMotions.regularSpringStiffness
+                                    )
+                                )
+                                return@LaunchedEffect
                             }
-                            .clip(RoundedCornerShape(state.cornerRadius - UIKitSpacing.smallSpacing))
-                            .fillMaxHeight()
-                            .width(itemWidth)
-                            .drawBehind {
-                                drawRect(if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
-                                    colors.materialIndicator else colors.fallbackIndicator)
-                            }
-                            .pointerInput(Unit) {
-                                detectDragGestures(
-                                    onDragStart = {
-                                        isDragging.value = true
-                                    },
-                                    onDrag = { _, offset ->
-                                        // RTL 下条目顺序镜像, 拖拽增量需沿行程轴 (序号增大方向) 反向
-                                        val dragDelta = if (isRtlCurrent) -offset.x else offset.x
-                                        val newOffset = draggingOffset.value + (dragDelta / densityDpi).dp
-                                        val maxOverDragScale = 0.8f
-                                        val maxOverDragOffset = 100.dp
+                            offsetAnimated.snapTo(currentOffset)
+                        }
 
-                                        if (currentCheckedIndex == 0 && newOffset < 0.dp) {
-                                            overDragOffset.value = currentOverDragOffset.value + newOffset
-                                            val offset = overDragOffset.value.coerceAtLeast(-maxOverDragOffset)
-                                            val scaleDiff =
-                                                (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
-                                            val resultScale = 1f - scaleDiff
-                                            targetIndicatorScale.value = resultScale
-                                        } else if (currentCheckedIndex == itemCount - 1 && newOffset > 0.dp) {
-                                            overDragOffset.value = currentOverDragOffset.value + newOffset
-                                            val offset = overDragOffset.value.coerceAtMost(maxOverDragOffset)
-                                            val scaleDiff =
-                                                (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
-                                            val resultScale = 1f - scaleDiff
-                                            targetIndicatorScale.value = resultScale
-                                        } else {
-                                            if (currentOverDragOffset.value != 0.dp) {
-                                                // 这两者本身不可能出现(除非 overDrag 计算有 Bug), 但仍需防御性编程
-                                                if (newOffset < 0.dp && currentOverDragOffset.value < 0.dp) overDragOffset.value =
-                                                    0.dp
-                                                else if (newOffset > 0.dp && currentOverDragOffset.value > 0.dp) overDragOffset.value =
-                                                    0.dp
-                                                else {
-                                                    overDragOffset.value = currentOverDragOffset.value + newOffset
-                                                    val offset = if (overDragOffset.value > 0.dp)
-                                                        overDragOffset.value.coerceAtMost(maxOverDragOffset)
-                                                    else
-                                                        overDragOffset.value.coerceAtLeast(-maxOverDragOffset)
-                                                    val scaleDiff =
-                                                        (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
-                                                    val resultScale = 1f - scaleDiff
-                                                    targetIndicatorScale.value = resultScale
-                                                }
+                        LaunchedEffect(this.maxWidth) {
+                            offsetAnimated.snapTo(currentOffset)
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .offset { IntOffset(offsetAnimated.value.roundToPx(), 0) }
+                                .padding(UIKitSpacing.smallSpacing)
+                                .graphicsLayer {
+                                    scaleX = indicatorScaleAnimated.value
+                                    // RTL 下条目顺序镜像, 指示器缩放时的边缘锚定方向需随之镜像
+                                    val directionSign = if (isRtl) -1f else 1f
+                                    val halfShrink =
+                                        ((itemWidth * (1f - indicatorScaleAnimated.value)).value * densityDpi) / 2
+                                    translationX =
+                                        if (checkedIndex == itemCount - 1) halfShrink * directionSign
+                                        else -halfShrink * directionSign
+                                }
+                                .clip(RoundedCornerShape(state.cornerRadius - UIKitSpacing.smallSpacing))
+                                .fillMaxHeight()
+                                .width(itemWidth)
+                                .drawBehind {
+                                    drawRect(
+                                        if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
+                                            colors.materialIndicator else colors.fallbackIndicator
+                                    )
+                                }
+                                .pointerInput(Unit) {
+                                    detectDragGestures(
+                                        onDragStart = {
+                                            isDragging.value = true
+                                        },
+                                        onDrag = { _, offset ->
+                                            // RTL 下条目顺序镜像, 拖拽增量需沿行程轴 (序号增大方向) 反向
+                                            val dragDelta = if (isRtlCurrent) -offset.x else offset.x
+                                            val newOffset = draggingOffset.value + (dragDelta / densityDpi).dp
+                                            val maxOverDragScale = 0.8f
+                                            val maxOverDragOffset = 100.dp
+
+                                            if (currentCheckedIndex == 0 && newOffset < 0.dp) {
+                                                overDragOffset.value = currentOverDragOffset.value + newOffset
+                                                val offset = overDragOffset.value.coerceAtLeast(-maxOverDragOffset)
+                                                val scaleDiff =
+                                                    (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
+                                                val resultScale = 1f - scaleDiff
+                                                targetIndicatorScale.value = resultScale
+                                            } else if (currentCheckedIndex == itemCount - 1 && newOffset > 0.dp) {
+                                                overDragOffset.value = currentOverDragOffset.value + newOffset
+                                                val offset = overDragOffset.value.coerceAtMost(maxOverDragOffset)
+                                                val scaleDiff =
+                                                    (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
+                                                val resultScale = 1f - scaleDiff
+                                                targetIndicatorScale.value = resultScale
                                             } else {
-                                                draggingOffset.value = newOffset
-                                                if (indicatorScaleAnimated.value != 1f) {
-                                                    scope.launch {
-                                                        indicatorScaleAnimated.snapTo(1f)
+                                                if (currentOverDragOffset.value != 0.dp) {
+                                                    // 这两者本身不可能出现(除非 overDrag 计算有 Bug), 但仍需防御性编程
+                                                    if (newOffset < 0.dp && currentOverDragOffset.value < 0.dp) overDragOffset.value =
+                                                        0.dp
+                                                    else if (newOffset > 0.dp && currentOverDragOffset.value > 0.dp) overDragOffset.value =
+                                                        0.dp
+                                                    else {
+                                                        overDragOffset.value = currentOverDragOffset.value + newOffset
+                                                        val offset = if (overDragOffset.value > 0.dp)
+                                                            overDragOffset.value.coerceAtMost(maxOverDragOffset)
+                                                        else
+                                                            overDragOffset.value.coerceAtLeast(-maxOverDragOffset)
+                                                        val scaleDiff =
+                                                            (1f - maxOverDragScale) * sqrt(abs(offset.value) / maxOverDragOffset.value)
+                                                        val resultScale = 1f - scaleDiff
+                                                        targetIndicatorScale.value = resultScale
+                                                    }
+                                                } else {
+                                                    draggingOffset.value = newOffset
+                                                    if (indicatorScaleAnimated.value != 1f) {
+                                                        scope.launch {
+                                                            indicatorScaleAnimated.snapTo(1f)
+                                                        }
                                                     }
                                                 }
                                             }
-                                        }
 
-                                        if (draggingOffset.value > currentItemWidth / 2) {
-                                            if (currentCheckedIndex < itemCount - 1) {
-                                                onChecked(currentCheckedIndex + 1)
-                                                draggingOffset.value -= currentItemWidth
-                                            } else {
-                                                draggingOffset.value = currentItemWidth / 2
+                                            if (draggingOffset.value > currentItemWidth / 2) {
+                                                if (currentCheckedIndex < itemCount - 1) {
+                                                    onChecked(currentCheckedIndex + 1)
+                                                    draggingOffset.value -= currentItemWidth
+                                                } else {
+                                                    draggingOffset.value = currentItemWidth / 2
+                                                }
+                                            } else if (draggingOffset.value < -(currentItemWidth / 2)) {
+                                                if (currentCheckedIndex > 0) {
+                                                    onChecked(currentCheckedIndex - 1)
+                                                    draggingOffset.value += currentItemWidth
+                                                } else {
+                                                    draggingOffset.value = -(currentItemWidth / 2)
+                                                }
                                             }
-                                        } else if (draggingOffset.value < -(currentItemWidth / 2)) {
-                                            if (currentCheckedIndex > 0) {
-                                                onChecked(currentCheckedIndex - 1)
-                                                draggingOffset.value += currentItemWidth
-                                            } else {
-                                                draggingOffset.value = -(currentItemWidth / 2)
+                                        },
+                                        onDragEnd = {
+                                            draggingOffset.value = 0.dp
+                                            overDragOffset.value = 0.dp
+                                            isDragging.value = false
+                                            scope.launch {
+                                                indicatorScaleAnimated.animateTo(
+                                                    1f, animationSpec = spring(
+                                                        dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                                        stiffness = uiKitMotions.regularSpringStiffness
+                                                    )
+                                                )
+                                            }
+                                        },
+                                        onDragCancel = {
+                                            draggingOffset.value = 0.dp
+                                            overDragOffset.value = 0.dp
+                                            isDragging.value = false
+                                            scope.launch {
+                                                indicatorScaleAnimated.animateTo(
+                                                    1f, animationSpec = spring(
+                                                        dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                                        stiffness = uiKitMotions.regularSpringStiffness
+                                                    )
+                                                )
                                             }
                                         }
-                                    },
-                                    onDragEnd = {
-                                        draggingOffset.value = 0.dp
-                                        overDragOffset.value = 0.dp
-                                        isDragging.value = false
-                                        scope.launch {
-                                            indicatorScaleAnimated.animateTo(
-                                                1f, animationSpec = spring(
-                                                    dampingRatio = uiKitMotions.regularSpringDampingRatio,
-                                                    stiffness = uiKitMotions.regularSpringStiffness
-                                                )
-                                            )
-                                        }
-                                    },
-                                    onDragCancel = {
-                                        draggingOffset.value = 0.dp
-                                        overDragOffset.value = 0.dp
-                                        isDragging.value = false
-                                        scope.launch {
-                                            indicatorScaleAnimated.animateTo(
-                                                1f, animationSpec = spring(
-                                                    dampingRatio = uiKitMotions.regularSpringDampingRatio,
-                                                    stiffness = uiKitMotions.regularSpringStiffness
-                                                )
-                                            )
-                                        }
-                                    }
-                                )
-                            }
-                    )
+                                    )
+                                }
+                        )
 
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(UIKitSpacing.smallSpacing)
-                    ) {
-                        CompositionLocalProvider(LocalUIKitNavigationBarColors provides colors) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(UIKitSpacing.smallSpacing)
+                        ) {
                             items.forEachIndexed { index, item ->
                                 val checked = index == checkedIndex
 

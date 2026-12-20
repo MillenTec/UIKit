@@ -31,7 +31,10 @@ import com.millentec.compose.uikit.foundation.layout.UIKitMenuScope
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Accessibility
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Text
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitAcrylicMaterial
+import com.millentec.compose.uikit.theme.UIKitElevations
+import com.millentec.compose.uikit.theme.UIKitMaterials
+import com.millentec.compose.uikit.theme.UIKitShadowSchema
 import com.millentec.compose.uikit.theme.token.UIKitMotions
 import com.millentec.compose.uikit.theme.token.UIKitShape
 import com.millentec.compose.uikit.theme.token.UIKitShapes
@@ -51,7 +54,7 @@ private fun Preview() {
                 onDismissRequest = {}
             ) {
                 TextWithIcon(FluentIcons.Accessibility, "Option 1", onClick = {})
-                Text("Option 2", onClick = {}, background = UIKitColors.semantics.positive.fourth)
+                Text("Option 2", onClick = {})
                 Icon(FluentIcons.Text, onClick = {}, contentDescription = null)
             }
         }

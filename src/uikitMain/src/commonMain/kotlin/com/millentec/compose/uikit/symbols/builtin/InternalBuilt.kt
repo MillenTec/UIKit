@@ -10,7 +10,7 @@ import com.millentec.compose.uikit.symbols.draw.UIKitPathDrawType
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolColor
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolSelector
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 @Composable
 internal fun UIKitSymbol.UIKitSymbolColorSet(
@@ -18,7 +18,7 @@ internal fun UIKitSymbol.UIKitSymbolColorSet(
     layerInfo: Map<UIKitSymbolSelector, Float>,
     multiColor: Map<UIKitSymbolSelector, UIKitSymbolColor>
 ): Map<UIKitSymbolSelector, UIKitSymbolColor> {
-    val uikitColors = getUIKitColors()
+    val uikitColors = UIKitColors
     val colors = remember(style, this.groups, layerInfo, multiColor) {
         when (style) {
             is UIKitSymbolStyle.Hierarchical -> (layerInfo.map {
@@ -42,7 +42,7 @@ internal fun UIKitSymbol.UIKitSymbolColorSet(
                     it.second.drawType != UIKitPathDrawType.MaskFilled && it.second.drawType !is UIKitPathDrawType.MaskStroke
                 }.reversed().mapIndexed { index, group ->
                     val color = style.brushes.getOrElse(index) {
-                        preColor ?: UIKitBrush.solid(uikitColors.textFillColorPrimaryBrush)
+                        preColor ?: UIKitBrush.solid(uikitColors.text.primary)
                     }
                     preColor = color
 

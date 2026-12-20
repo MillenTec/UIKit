@@ -32,8 +32,7 @@ import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Search
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbol
-import com.millentec.compose.uikit.theme.getUIKitAnimate
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.token.UIKitMotions
 
 class UIKitHActionButtonsScope {
     internal val rootSize = mutableStateOf(DpSize.Zero)
@@ -76,25 +75,25 @@ class UIKitHActionButtonsScope {
         textFieldOptions: UIKitTextFieldOptions = UIKitTextFieldOptions(clear = true),
         maxWidth: Dp = (-1).dp,
         colors: UIKitTextFieldColors = UIKitTextFieldColors.default(
-            background = getUIKitColors().contentFillColorSecondaryBrush.copy(0f),
-            backgroundDisabled = getUIKitColors().contentFillColorBrushDisabled.copy(0.3f),
-            backgroundActive = getUIKitColors().contentFillColorSecondaryBrush.copy(0.15f),
+            surface = UIKitTextFieldColors.default().surface.copy(0f),
+            surfaceDisabled = UIKitTextFieldColors.default().surfaceDisabled.copy(0.3f),
+            surfaceActive = UIKitTextFieldColors.default().surfaceActive.copy(0.15f),
             border = Color.Transparent,
             borderActive = Color.Transparent,
             borderDisabled = Color.Transparent
         ),
         watermark: String? = null,
     ) {
-        val uikitAnimate by rememberUpdatedState(getUIKitAnimate())
+        val uikitMotions by rememberUpdatedState(UIKitMotions)
 
         AnimatedContent(
             targetState = focus,
             transitionSpec = {
                 fadeIn(
-                    animationSpec = tween(uikitAnimate.transformRegularDurationMillis),
+                    animationSpec = tween(uikitMotions.transformRegular),
                     initialAlpha = 0f
                 ).togetherWith(fadeOut(
-                    animationSpec = tween(uikitAnimate.transformRegularDurationMillis),
+                    animationSpec = tween(uikitMotions.transformRegular),
                     targetAlpha = 1f
                 ))
             }

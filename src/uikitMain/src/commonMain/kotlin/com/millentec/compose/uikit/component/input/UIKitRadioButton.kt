@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
+import com.millentec.compose.uikit.theme.UIKitColors
 import com.millentec.compose.uikit.theme.UIKitLight
 import com.millentec.compose.uikit.theme.UIKitSystemColors
 import com.millentec.compose.uikit.theme.UIKitTheme
@@ -33,7 +34,7 @@ import com.millentec.compose.uikit.theme.token.UIKitSpacing
 private fun Preview() {
     UIKitTheme(UIKitLight) {
         Column(
-            Modifier.background(UIKitSystemColors.applicationBackgroundColor)
+            Modifier.background(UIKitColors.surface.background)
         ) {
             UIKitRadioButton(
                 selected = false,

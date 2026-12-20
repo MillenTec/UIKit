@@ -17,7 +17,7 @@ import com.millentec.compose.uikit.symbols.animate.UIKitSymbolAnimTree
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitArrowSymbols.ArrowCircleDown: UIKitSymbol
     get() {
@@ -124,15 +124,15 @@ val UIKitArrowSymbols.ArrowCircleDown: UIKitSymbol
                     mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "arrow_down", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "circle_active", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "circle_inactive", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 0f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 0f)
                         )
                     )
                 else
@@ -146,15 +146,15 @@ val UIKitArrowSymbols.ArrowCircleDown: UIKitSymbol
                         multiColor = mapOf(
                             Pair(
                                 UIKitSymbolSelector(null, "arrow_down", null),
-                                UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                                UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                             ),
                             Pair(
                                 UIKitSymbolSelector(null, "circle_active", null),
-                                UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                                UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                             ),
                             Pair(
                                 UIKitSymbolSelector(null, "circle_inactive", null),
-                                UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().lineFillColorDisabled), 1f)
+                                UIKitSymbolColor(UIKitBrush.solid(UIKitColors.stroke.disabled), 1f)
                             )
                         )
                     )

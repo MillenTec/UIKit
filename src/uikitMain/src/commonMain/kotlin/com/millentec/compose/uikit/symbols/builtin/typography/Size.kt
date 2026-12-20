@@ -11,7 +11,7 @@ import com.millentec.compose.uikit.symbols.UIKitTypographySymbols
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitTypographySymbols.Size: UIKitSymbol
     get() {
@@ -97,11 +97,11 @@ val UIKitTypographySymbols.Size: UIKitSymbol
                     multiColor = mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "size", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "rect", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         )
                     )
                 )

@@ -17,8 +17,7 @@ import com.millentec.compose.uikit.symbols.animate.UIKitSymbolAnimTree
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.UIKitAnimate
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 import kotlin.math.abs
 
 val UIKitSystemUISymbols.Battery: UIKitSymbol
@@ -136,16 +135,16 @@ val UIKitSystemUISymbols.Battery: UIKitSymbol
                             UIKitSymbolSelector(null, "battery_remain", null),
                             UIKitSymbolColor(UIKitBrush.solid(
                                 when(remain) {
-                                    in 0f..<0.1f -> getUIKitColors().errorRedColorPrimaryBrush
-                                    in 0.1f..<0.3f -> getUIKitColors().warningYellowColorPrimaryBrush
-                                    in 0.3f..1f -> getUIKitColors().successGreenColorPrimaryBrush
-                                    else -> getUIKitColors().textFillColorPrimaryBrush
+                                    in 0f..<0.1f -> UIKitColors.semantics.negative.primary
+                                    in 0.1f..<0.3f -> UIKitColors.semantics.warning.primary
+                                    in 0.3f..1f -> UIKitColors.semantics.positive.primary
+                                    else -> UIKitColors.text.primary
                                 }
                             ), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "battery_border", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         )
                     )
                 )
@@ -185,7 +184,7 @@ val UIKitSystemUISymbols.Battery: UIKitSymbol
                     .addSequential(UIKitSymbolAnimNode.translateXTo(
                         selector = UIKitSymbolSelector(this, "battery_remain", "remain"),
                         targetValue = currentTranslate,
-                        animateSpec = spring(UIKitAnimate().standardSpringDampingRatio, UIKitAnimate().standardSpringStiffness)))
+                        animateSpec = spring(0.7f, 240f)))
             }
         }
 

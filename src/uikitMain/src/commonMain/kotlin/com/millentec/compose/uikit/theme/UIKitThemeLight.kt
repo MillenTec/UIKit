@@ -229,8 +229,6 @@ open class UIKitThemeLight : UIKitBasicTheme() {
 
     override val system: UIKitThemeSystem
         @Composable @ReadOnlyComposable get() = UIKitThemeSystem(
-            applicationBackgroundColor = this.colors.surface.background,
-
             controlSurfaceColor = when (LocalUIKitBackSurface.current) {
                 is UIKitBackSurfaceType.Material -> this.materials.surfaceOverlay.top
                 is UIKitBackSurfaceType.Solid -> this.colors.surface.top

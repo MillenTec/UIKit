@@ -14,7 +14,7 @@ import com.millentec.compose.uikit.symbols.UIKitSystemUISymbols
 import com.millentec.compose.uikit.symbols.animate.*
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitSystemUISymbols.Bluetooth: UIKitSymbol
     get() {
@@ -96,11 +96,11 @@ val UIKitSystemUISymbols.Bluetooth: UIKitSymbol
                     multiColor = mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "bluetooth", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "bluetooth_back", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().textFillColorPrimaryBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.text.primary), 1f)
                         )
                     )
                 )

@@ -11,7 +11,7 @@ import com.millentec.compose.uikit.symbols.UIKitSymbolAbility
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitObjectsSymbols.Leaf2: UIKitSymbol
     get() {
@@ -114,11 +114,11 @@ val UIKitObjectsSymbols.Leaf2: UIKitSymbol
                     multiColor = mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "leaf0", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().greenThemedBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.basicColors.green.primary), 1f)
                         ),
                         Pair(
                             UIKitSymbolSelector(null, "leaf1", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().greenThemedBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.basicColors.green.primary), 1f)
                         )
                     )
                 )

@@ -13,7 +13,6 @@ import com.millentec.compose.uikit.foundation.Pages
 import com.millentec.compose.uikit.foundation.UIKitNavigationType
 import com.millentec.compose.uikit.theme.LocalStrings
 import com.millentec.compose.uikit.theme.UIKitColors
-import com.millentec.compose.uikit.theme.UIKitSystemColors
 import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
@@ -25,7 +24,7 @@ fun ControlsBasicInputsPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(UIKitSystemColors.applicationBackgroundColor),
+            .background(UIKitColors.surface.background),
         contentPadding = PaddingValues(
             start = UIKitSpacing.screenSideSpacing,
             top = UIKitSpacing.screenSideSpacing,

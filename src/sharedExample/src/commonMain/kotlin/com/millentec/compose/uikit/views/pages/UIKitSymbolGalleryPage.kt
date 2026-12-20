@@ -29,8 +29,12 @@ import com.millentec.compose.uikit.BackHandler
 import com.millentec.compose.uikit.component.flyout.UIKitSwipeableFlyoutState
 import com.millentec.compose.uikit.component.input.UIKitHSVColorPicker
 import com.millentec.compose.uikit.component.input.UIKitToggleSwitch
-import com.millentec.compose.uikit.component.layout.*
+import com.millentec.compose.uikit.component.layout.UIKitBottomSheet
+import com.millentec.compose.uikit.component.layout.UIKitGroupedCard
+import com.millentec.compose.uikit.component.layout.UIKitHActionButtons
+import com.millentec.compose.uikit.component.layout.UIKitSettingsExpander
 import com.millentec.compose.uikit.component.media.UIKitIcon
+import com.millentec.compose.uikit.component.media.modalUIKit
 import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
@@ -127,284 +131,288 @@ fun UIKitSymbolsGalleryPage(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .uikitBottomSheetCollaborativeAnimation(commonOptionState)
+                    .modalUIKit(commonOptionState)
             ) {
-                AnimatedContent(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .acrylicMaterialSource(acrylicMaterialState),
-                    targetState = selectedSymbol.value,
-                    transitionSpec = { UIKitNavigationAnimate.Default.jump }
-                ) { state ->
-                    if (state != null && this@BoxWithConstraints.maxWidth <= 1024.dp) {
-                        BackHandler { selectedSymbol.value = null }
+                CompositionLocalProvider(LocalIsModal provides (commonOptionState.progress.value > 0f)) {
+                    AnimatedContent(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .acrylicMaterialSource(acrylicMaterialState),
+                        targetState = selectedSymbol.value,
+                        transitionSpec = { UIKitNavigationAnimate.Default.jump }
+                    ) { state ->
+                        if (state != null && this@BoxWithConstraints.maxWidth <= 1024.dp) {
+                            BackHandler { selectedSymbol.value = null }
 
-                        Column {
-                            Box(
-                                modifier = Modifier
-                                    .padding(PaddingValues(
-                                        top = UIKitSpacing.screenSideSpacing,
-                                        start = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.mediumSpacing + UIKitSpacing.screenSideSpacing,
-                                        end = UIKitSpacing.screenSideSpacing
-                                    ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current))
-                                    .fillMaxWidth()
-                                    .height(UIKitDefaultSize.interactiveHotspot),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                Text(
-                                    text = state.name,
-                                    style = UIKitTypography.headline,
-                                    color = UIKitColors.text.primary
-                                )
-                            }
-
-                            SymbolView(
-                                symbol = state,
-                                commonConfig = commonConfig,
-                                paddingValues = PaddingValues(
-                                    start = UIKitSpacing.screenSideSpacing,
-                                    end = UIKitSpacing.screenSideSpacing,
-                                    bottom = maxOf(
-                                        LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
-                                        UIKitSpacing.screenSideSpacing
-                                    )
-                                ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
-                            )
-                        }
-                    } else if (state != null && this@BoxWithConstraints.maxWidth > 1024.dp) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            UIKitIcon(
-                                modifier = Modifier
-                                    .fillMaxHeight(0.6f),
-                                symbol = state,
-                                contentDescription = LocalStrings.current.designs.uikitSymbols.preview,
-                                symbolStyle = commonConfig.symbolStyle,
-                                symbolEffect = UIKitSymbolEffect()
-                                    .visibleEffect(symbolConfig.visible.value)
-                                    .bounceEffect(symbolConfig.bounceTrigger.value)
-                                    .variableColorEffect(symbolConfig.variableColorActive.value)
-                                    .pulseEffect(symbolConfig.pulseActive.value)
-                                    .progressibleEffect(symbolConfig.progress.value)
-                                    .rotateEffect(symbolConfig.rotateAngle.value),
-                                weight = symbolConfig.weight.value
-                            )
-                        }
-                    } else {
-                        if (symbolsFiltered.value.isEmpty()) {
-                            Column (
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(UIKitSystemColors.applicationBackgroundColor),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                UIKitIcon(
+                            Column {
+                                Box(
                                     modifier = Modifier
-                                        .size(
-                                            minOf(
-                                                this@BoxWithConstraints.maxWidth,
-                                                this@BoxWithConstraints.maxHeight
-                                            ) * 0.3f
-                                        ),
-                                    symbol = UIKitImageVectorSymbol(
-                                        FluentIcons.dismissCircle(
-                                            UIKitColors.semantics.negative.primary,
-                                            true
+                                        .padding(
+                                            PaddingValues(
+                                                top = UIKitSpacing.screenSideSpacing,
+                                                start = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.mediumSpacing + UIKitSpacing.screenSideSpacing,
+                                                end = UIKitSpacing.screenSideSpacing
+                                            ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current)
                                         )
-                                    ),
-                                    symbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.semantics.negative.primary),
-                                    contentDescription = "No Symbol Found"
-                                )
-
-                                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
-
-                                Text(
-                                    text = "No matching symbols found.",
-                                    style = UIKitTypography.subtitle,
-                                    color = UIKitColors.text.primary
-                                )
-
-                                Spacer(Modifier.height(UIKitSpacing.itemSpacing))
-
-                                Text(
-                                    text = buildAnnotatedString {
-                                        val text = "Try other keywords, or reset the keywords."
-                                        val linkText = "reset the keywords"
-                                        val linkMatch = linkText.toRegex().find(text)
-
-                                        append("Try other keywords, or reset the keywords.")
-                                        linkMatch?.let {
-                                            addLink(
-                                                start = it.range.first,
-                                                end = it.range.last + 1,
-                                                clickable = LinkAnnotation.Clickable(
-                                                    tag = "Reset keywords",
-                                                    styles = TextLinkStyles(
-                                                        style = SpanStyle(
-                                                            color = UIKitColors.semantics.accent.secondary
-                                                        )
-                                                    ),
-                                                    linkInteractionListener = {
-                                                        symbolFilter.value = { _, _ -> true }
-                                                    }
-                                                )
-                                            )
-                                        }
-                                    },
-                                    style = UIKitTypography.body,
-                                    color = UIKitColors.text.secondary
-                                )
-                            }
-                        } else {
-                            LazyVerticalGrid(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(UIKitSystemColors.applicationBackgroundColor),
-                                contentPadding = PaddingValues(
-                                    start = UIKitSpacing.screenSideSpacing,
-                                    top = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.screenSideSpacing + UIKitSpacing.mediumSpacing,
-                                    end = UIKitSpacing.screenSideSpacing,
-                                    bottom = maxOf(
-                                        LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
-                                        UIKitSpacing.screenSideSpacing
-                                    )
-                                ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
-                                state = lazyGridState,
-                                columns = GridCells.Adaptive(128.dp)
-                            ) {
-                                item(span = { GridItemSpan(maxLineSpan) }) {
+                                        .fillMaxWidth()
+                                        .height(UIKitDefaultSize.interactiveHotspot),
+                                    contentAlignment = Alignment.CenterStart
+                                ) {
                                     Text(
-                                        text = title,
-                                        style = UIKitTypography.largeTitle,
+                                        text = state.name,
+                                        style = UIKitTypography.headline,
                                         color = UIKitColors.text.primary
                                     )
                                 }
 
-                                item(span = { GridItemSpan(maxLineSpan) }) {
-                                    Spacer(Modifier.height(UIKitSpacing.titleSpacing))
-                                }
-
-                                items(symbolsFiltered.value.size) {
-                                    Column(
+                                SymbolView(
+                                    symbol = state,
+                                    commonConfig = commonConfig,
+                                    paddingValues = PaddingValues(
+                                        start = UIKitSpacing.screenSideSpacing,
+                                        end = UIKitSpacing.screenSideSpacing,
+                                        bottom = maxOf(
+                                            LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                                            UIKitSpacing.screenSideSpacing
+                                        )
+                                    ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
+                                )
+                            }
+                        } else if (state != null && this@BoxWithConstraints.maxWidth > 1024.dp) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                UIKitIcon(
+                                    modifier = Modifier
+                                        .fillMaxHeight(0.6f),
+                                    symbol = state,
+                                    contentDescription = LocalStrings.current.designs.uikitSymbols.preview,
+                                    symbolStyle = commonConfig.symbolStyle,
+                                    symbolEffect = UIKitSymbolEffect()
+                                        .visibleEffect(symbolConfig.visible.value)
+                                        .bounceEffect(symbolConfig.bounceTrigger.value)
+                                        .variableColorEffect(symbolConfig.variableColorActive.value)
+                                        .pulseEffect(symbolConfig.pulseActive.value)
+                                        .progressibleEffect(symbolConfig.progress.value)
+                                        .rotateEffect(symbolConfig.rotateAngle.value),
+                                    weight = symbolConfig.weight.value
+                                )
+                            }
+                        } else {
+                            if (symbolsFiltered.value.isEmpty()) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(UIKitColors.surface.background),
+                                    verticalArrangement = Arrangement.Center,
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    UIKitIcon(
                                         modifier = Modifier
-                                            .padding(UIKitSpacing.smallSpacing)
-                                            .clip(UIKitShapes.card)
-                                            .background(commonConfig.backgroundColor.value)
-                                            .clickableUIKit(
-                                                onClick = {
-                                                    selectedSymbol.value = symbolsFiltered.value[it].second
-                                                },
-                                                indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
+                                            .size(
+                                                minOf(
+                                                    this@BoxWithConstraints.maxWidth,
+                                                    this@BoxWithConstraints.maxHeight
+                                                ) * 0.3f
+                                            ),
+                                        symbol = UIKitImageVectorSymbol(
+                                            FluentIcons.dismissCircle(
+                                                UIKitColors.semantics.negative.primary,
+                                                true
                                             )
-                                            .padding(UIKitSpacing.mediumSpacing),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) {
-                                        UIKitIcon(
-                                            modifier = Modifier
-                                                .fillMaxWidth(),
-                                            symbol = symbolsFiltered.value[it].second,
-                                            contentDescription = symbolsFiltered.value[it].second.name,
-                                            symbolEffect = null,
-                                            symbolStyle = commonConfig.symbolStyle
+                                        ),
+                                        symbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.semantics.negative.primary),
+                                        contentDescription = "No Symbol Found"
+                                    )
+
+                                    Spacer(Modifier.height(UIKitSpacing.itemSpacing))
+
+                                    Text(
+                                        text = "No matching symbols found.",
+                                        style = UIKitTypography.subtitle,
+                                        color = UIKitColors.text.primary
+                                    )
+
+                                    Spacer(Modifier.height(UIKitSpacing.itemSpacing))
+
+                                    Text(
+                                        text = buildAnnotatedString {
+                                            val text = "Try other keywords, or reset the keywords."
+                                            val linkText = "reset the keywords"
+                                            val linkMatch = linkText.toRegex().find(text)
+
+                                            append("Try other keywords, or reset the keywords.")
+                                            linkMatch?.let {
+                                                addLink(
+                                                    start = it.range.first,
+                                                    end = it.range.last + 1,
+                                                    clickable = LinkAnnotation.Clickable(
+                                                        tag = "Reset keywords",
+                                                        styles = TextLinkStyles(
+                                                            style = SpanStyle(
+                                                                color = UIKitColors.semantics.accent.secondary
+                                                            )
+                                                        ),
+                                                        linkInteractionListener = {
+                                                            symbolFilter.value = { _, _ -> true }
+                                                        }
+                                                    )
+                                                )
+                                            }
+                                        },
+                                        style = UIKitTypography.body,
+                                        color = UIKitColors.text.secondary
+                                    )
+                                }
+                            } else {
+                                LazyVerticalGrid(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(UIKitColors.surface.background),
+                                    contentPadding = PaddingValues(
+                                        start = UIKitSpacing.screenSideSpacing,
+                                        top = UIKitDefaultSize.interactiveHotspot + UIKitSpacing.screenSideSpacing + UIKitSpacing.mediumSpacing,
+                                        end = UIKitSpacing.screenSideSpacing,
+                                        bottom = maxOf(
+                                            LocalNavigationDockHeight.value + UIKitSpacing.screenSideSpacing,
+                                            UIKitSpacing.screenSideSpacing
                                         )
-
-                                        Spacer(Modifier.height(UIKitSpacing.itemSpacing))
-
+                                    ) + WindowInsets.safeDrawing.asPaddingValues(LocalDensity.current),
+                                    state = lazyGridState,
+                                    columns = GridCells.Adaptive(128.dp)
+                                ) {
+                                    item(span = { GridItemSpan(maxLineSpan) }) {
                                         Text(
-                                            text = symbolsFiltered.value[it].second.name,
-                                            style = UIKitTypography.body,
-                                            color = UIKitColors.text.secondary,
-                                            overflow = TextOverflow.Ellipsis,
-                                            maxLines = 1
+                                            text = title,
+                                            style = UIKitTypography.largeTitle,
+                                            color = UIKitColors.text.primary
                                         )
+                                    }
+
+                                    item(span = { GridItemSpan(maxLineSpan) }) {
+                                        Spacer(Modifier.height(UIKitSpacing.titleSpacing))
+                                    }
+
+                                    items(symbolsFiltered.value.size) {
+                                        Column(
+                                            modifier = Modifier
+                                                .padding(UIKitSpacing.smallSpacing)
+                                                .clip(UIKitShapes.card)
+                                                .background(commonConfig.backgroundColor.value)
+                                                .clickableUIKit(
+                                                    onClick = {
+                                                        selectedSymbol.value = symbolsFiltered.value[it].second
+                                                    },
+                                                    indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
+                                                )
+                                                .padding(UIKitSpacing.mediumSpacing),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                        ) {
+                                            UIKitIcon(
+                                                modifier = Modifier
+                                                    .fillMaxWidth(),
+                                                symbol = symbolsFiltered.value[it].second,
+                                                contentDescription = symbolsFiltered.value[it].second.name,
+                                                symbolEffect = null,
+                                                symbolStyle = commonConfig.symbolStyle
+                                            )
+
+                                            Spacer(Modifier.height(UIKitSpacing.itemSpacing))
+
+                                            Text(
+                                                text = symbolsFiltered.value[it].second.name,
+                                                style = UIKitTypography.body,
+                                                color = UIKitColors.text.secondary,
+                                                overflow = TextOverflow.Ellipsis,
+                                                maxLines = 1
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
-
-                Row(
-                    modifier = Modifier
-                        .padding(
-                            PaddingValues(
-                                top = UIKitSpacing.screenSideSpacing,
-                                start = UIKitSpacing.screenSideSpacing,
-                                end = UIKitSpacing.screenSideSpacing
-                            ) + WindowInsets.safeDrawing.asPaddingValues()
-                        )
-                ) {
-                    UIKitHActionButtons(
-                        acrylicEnabled = true,
-                        acrylicState = acrylicMaterialState
-                    ) {
-                        Button(
-                            symbol = UIKitImageVectorSymbol(FluentIcons.ChevronArrowLeft),
-                            contentDescription = LocalStrings.current.designs.uikitSymbols.goBack,
-                            onClick = {
-                                if (selectedSymbol.value != null)
-                                    selectedSymbol.value = null
-                                else
-                                    MainViewModel.navigation.goBack()
-                            }
-                        )
-                    }
-
-                    Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
 
                     Row(
                         modifier = Modifier
-                            .weight(1f),
-                        horizontalArrangement = Arrangement.End
+                            .padding(
+                                PaddingValues(
+                                    top = UIKitSpacing.screenSideSpacing,
+                                    start = UIKitSpacing.screenSideSpacing,
+                                    end = UIKitSpacing.screenSideSpacing
+                                ) + WindowInsets.safeDrawing.asPaddingValues()
+                            )
                     ) {
                         UIKitHActionButtons(
                             acrylicEnabled = true,
-                            acrylicState = acrylicMaterialState,
+                            acrylicState = acrylicMaterialState
+                        ) {
+                            Button(
+                                symbol = UIKitImageVectorSymbol(FluentIcons.ChevronArrowLeft),
+                                contentDescription = LocalStrings.current.designs.uikitSymbols.goBack,
+                                onClick = {
+                                    if (selectedSymbol.value != null)
+                                        selectedSymbol.value = null
+                                    else
+                                        MainViewModel.navigation.goBack()
+                                }
+                            )
+                        }
+
+                        Spacer(Modifier.width(UIKitSpacing.mediumSpacing))
+
+                        Row(
+                            modifier = Modifier
+                                .weight(1f),
                             horizontalArrangement = Arrangement.End
                         ) {
-                            SearchBar(
-                                onSearch = { input ->
-                                    symbolFilter.value = { _, symbol ->
-                                        symbol.name.contains(input, ignoreCase = true)
-                                                || symbol.tags.any { it.contains(input, ignoreCase = true) }
+                            UIKitHActionButtons(
+                                acrylicEnabled = true,
+                                acrylicState = acrylicMaterialState,
+                                horizontalArrangement = Arrangement.End
+                            ) {
+                                SearchBar(
+                                    onSearch = { input ->
+                                        symbolFilter.value = { _, symbol ->
+                                            symbol.name.contains(input, ignoreCase = true)
+                                                    || symbol.tags.any { it.contains(input, ignoreCase = true) }
+                                        }
                                     }
-                                }
-                            )
+                                )
 
-                            Button(
-                                symbol = UIKitImageVectorSymbol(FluentIcons.options()),
-                                contentDescription = LocalStrings.current.designs.uikitSymbols.commonOptions,
-                                onClick = {
-                                    commonOptionExpanded.value = !commonOptionExpanded.value
-                                }
-                            )
+                                Button(
+                                    symbol = UIKitImageVectorSymbol(FluentIcons.options()),
+                                    contentDescription = LocalStrings.current.designs.uikitSymbols.commonOptions,
+                                    onClick = {
+                                        commonOptionExpanded.value = !commonOptionExpanded.value
+                                    }
+                                )
+                            }
                         }
                     }
                 }
-            }
 
-            if (this@BoxWithConstraints.maxWidth > 1024.dp) {
-                LazyColumn(
-                    modifier = Modifier
-                        .width(420.dp),
-                    contentPadding = PaddingValues(UIKitSpacing.cardPadding)
-                ) {
-                    if (selectedSymbol.value != null) {
-                        selectedSymbol.value?.let { symbol ->
-                            symbolOptions(
-                                commonConfig = commonConfig,
-                                symbol = symbol,
-                                config = symbolConfig
+                if (this@BoxWithConstraints.maxWidth > 1024.dp) {
+                    LazyColumn(
+                        modifier = Modifier
+                            .width(420.dp),
+                        contentPadding = PaddingValues(UIKitSpacing.cardPadding)
+                    ) {
+                        if (selectedSymbol.value != null) {
+                            selectedSymbol.value?.let { symbol ->
+                                symbolOptions(
+                                    commonConfig = commonConfig,
+                                    symbol = symbol,
+                                    config = symbolConfig
+                                )
+                            }
+                        } else {
+                            CommonOptions(
+                                commonConfig,
                             )
                         }
-                    } else {
-                        CommonOptions(
-                            commonConfig,
-                        )
                     }
                 }
             }
@@ -434,7 +442,7 @@ fun UIKitSymbolsGalleryPage(
 private fun CommonOptionsPreview() {
     Box(
         modifier = Modifier
-            .background(UIKitSystemColors.applicationBackgroundColor)
+            .background(UIKitColors.surface.background)
     ) {
         val commonConfig = CommonConfig(
             style = Monochrome,
@@ -596,7 +604,7 @@ private fun LazyListScope.CommonOptions(
                     val itemHeight = 48.dp
 
                     val optionalColor = listOf(
-                        OptionalColorInfo(UIKitSystemColors.applicationBackgroundColor, LocalStrings.current.designs.fluentIcons.options.colors.primary),
+                        OptionalColorInfo(UIKitColors.surface.background, LocalStrings.current.designs.fluentIcons.options.colors.primary),
                         OptionalColorInfo(UIKitSystemColors.cardSurfaceColor, LocalStrings.current.designs.fluentIcons.options.colors.secondary),
                         OptionalColorInfo(UIKitColors.semantics.accent.fourth, LocalStrings.current.designs.fluentIcons.options.colors.highlight),
                         OptionalColorInfo(UIKitColors.semantics.positive.fourth, LocalStrings.current.designs.fluentIcons.options.colors.success),
@@ -839,7 +847,7 @@ private fun LazyListScope.symbolOptions(
 private fun SymbolViewPreview() {
     Box(
         modifier = Modifier
-            .background(UIKitSystemColors.applicationBackgroundColor)
+            .background(UIKitColors.surface.background)
     ) {
         SymbolView(UIKitSymbols.systemUI.Battery, CommonConfig(
             style = Monochrome,

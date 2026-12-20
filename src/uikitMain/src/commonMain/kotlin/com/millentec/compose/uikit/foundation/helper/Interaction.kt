@@ -15,9 +15,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.UIKitTheme
+import com.millentec.compose.uikit.theme.UIKitThemeDark
+import com.millentec.compose.uikit.theme.token.UIKitMotions
 import com.millentec.compose.uikit.theme.token.UIKitRectangleShape
 import com.millentec.compose.uikit.theme.token.UIKitShape
 
@@ -105,9 +111,9 @@ fun Modifier.clickableUIKit(
         val density = LocalDensity.current
 
         val targetColor = when {
-            isPressed -> getUIKitColors().pointerTapInteractionColor
-            isHovered -> getUIKitColors().pointerHoverInteractionColor
-            else -> getUIKitColors().pointerHoverInteractionColor.copy(0f)
+            isPressed -> UIKitSystemColors.pressOverlay
+            isHovered -> UIKitSystemColors.hoverOverlay
+            else -> UIKitSystemColors.indicationOverlay.copy(0f)
         }
 
         val animatedColor by animateColorAsState(
@@ -157,7 +163,7 @@ fun Modifier.clickableUIKit(
 }
 
 data class UIKitInteraction(
-    val interaction: @Composable Modifier.(isHover: State<Boolean>, isPress: State<Boolean>, shape: State<Shape>) -> Modifier
+    val interaction: @Composable Modifier.(isHover: State<Boolean>, isPress: State<Boolean>, shape: State<UIKitShape>) -> Modifier
 ) {
     companion object {
         val DarkenWithScale = UIKitInteraction { isHover, isPress, shape ->
@@ -179,7 +185,7 @@ data class UIKitInteraction(
                     scaleX = scaleAnimated
                     scaleY = scaleAnimated
                 }
-                .then(if (getUIKitColors().contentFillColorPrimaryBrush.toHsv().value <= 0.5f) {
+                .then(if (UIKitTheme is UIKitThemeDark) {
                     Modifier.lighten(
                         degreeAnimated,
                         shape.value
@@ -194,7 +200,7 @@ data class UIKitInteraction(
 
         @Composable
         fun ripple() = ripple(
-            color = getUIKitColors().pointerInteractionBrush
+            color = UIKitSystemColors.indicationOverlay
         )
     }
 }

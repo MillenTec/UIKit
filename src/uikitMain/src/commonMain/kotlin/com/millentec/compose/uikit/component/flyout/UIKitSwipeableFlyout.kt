@@ -42,8 +42,8 @@ private fun Preview() {
 }
 
 class UIKitSwipeableFlyoutState {
-    internal val progress = mutableStateOf(0f)
-    internal val size = mutableStateOf<IntSize?>(null)
+    val progress = mutableStateOf(0f)
+    val size = mutableStateOf<IntSize?>(null)
 }
 
 @Composable

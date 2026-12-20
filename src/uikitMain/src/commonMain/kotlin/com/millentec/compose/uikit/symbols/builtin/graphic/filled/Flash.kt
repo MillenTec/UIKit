@@ -11,7 +11,7 @@ import com.millentec.compose.uikit.symbols.UIKitSymbolAbility
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolGroupState
 import com.millentec.compose.uikit.symbols.builtin.UIKitSymbolColorSet
 import com.millentec.compose.uikit.symbols.draw.*
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 
 val UIKitGraphicSymbols.UIKitGraphicFilledSymbols.Flash: UIKitSymbol
     get() {
@@ -73,7 +73,7 @@ val UIKitGraphicSymbols.UIKitGraphicFilledSymbols.Flash: UIKitSymbol
                     multiColor = mapOf(
                         Pair(
                             UIKitSymbolSelector(null, "flash", null),
-                            UIKitSymbolColor(UIKitBrush.solid(getUIKitColors().yellowThemedBrush), 1f)
+                            UIKitSymbolColor(UIKitBrush.solid(UIKitColors.basicColors.yellow.primary), 1f)
                         )
                     ),
                 )

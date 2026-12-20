@@ -9,7 +9,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -44,6 +43,8 @@ import com.millentec.compose.uikit.symbols.UIKitSymbols
 import com.millentec.compose.uikit.symbols.entries
 import com.millentec.compose.uikit.theme.*
 import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitRoundedCornerShape
+import com.millentec.compose.uikit.theme.token.UIKitShapes
 import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.viewmodels.MainViewModel
 import com.millentec.compose.uikit.views.pages.*
@@ -77,7 +78,7 @@ fun MainView() {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(UIKitSystemColors.applicationBackgroundColor)
+            .background(UIKitColors.surface.background)
     ) {
         LaunchedEffect(maxWidth, maxHeight, page) {
             acrylicMaterialsState.invalidate()
@@ -104,7 +105,7 @@ fun MainView() {
                     Home -> HomePage()
                     Controls -> ControlsPage()
                     Designs -> DesignsPage()
-                    Designs_Icons -> IconGalleryPage()
+                    Designs_Icons -> DesignsPage()
                     Designs_UIKitSymbols -> UIKitSymbolsPage()
                     License -> LicensePage()
                     ThirdParty -> ThirdPartyPage()
@@ -159,6 +160,7 @@ fun MainView() {
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     val state = rememberUIKitAdaptiveCornerContainerState(
+                        expectCornerRadius = UIKitShapes.regular.topStart,
                         position = UIKitAlignment.BottomStart,
                         expectHeight = 56.dp,
                         expectWidth = 56.dp,
@@ -189,9 +191,8 @@ fun MainView() {
                                         dockGloballyPosition.value = it
                                 },
                             state = state,
-                            acrylicEffectEnabled = acrylicEnabled,
+                            acrylicEnabled = acrylicEnabled,
                             acrylicState = acrylicMaterialsState,
-                            shadowEnable = true,
                             checkedIndex = dockItems.value.ordinal,
                             onChecked = {
                                 nav.navTo(Pages.entries[it])
@@ -237,8 +238,8 @@ fun MainView() {
                             expanded = expanded.value,
                             onDismissRequest = { expanded.value = false },
                             appearPosition = Alignment.BottomEnd,
-                            acrylicMaterialState = LocalUIKitAcrylicMaterialState.current,
-                            acrylicEffectEnabled = AppTheme.useAcrylic.collectAsState().value,
+                            acrylicState = LocalUIKitAcrylicMaterialState.current,
+                            acrylicEnabled = AppTheme.useAcrylic.collectAsState().value,
                             clickableContent = {
                                 UIKitSurface(
                                     modifier = Modifier
@@ -247,7 +248,7 @@ fun MainView() {
                                             height = state.height,
                                         ),
                                     color = UIKitSystemColors.cardSurfaceColor,
-                                    shape = RoundedCornerShape(state.cornerRadius),
+                                    shape = UIKitRoundedCornerShape(state.cornerRadius),
                                     shadow = UIKitElevations.shadowL1,
                                     acrylicEffectEnabled = acrylicEnabled,
                                     acrylicMaterialState = acrylicMaterialsState,

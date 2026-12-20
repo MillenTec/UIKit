@@ -33,7 +33,7 @@ import com.millentec.compose.uikit.theme.token.*
 private fun Preview() {
     UIKitTheme(UIKitLight) {
         Column(
-            Modifier.background(UIKitSystemColors.applicationBackgroundColor)
+            Modifier.background(UIKitColors.surface.background)
         ) {
             UIKitToggleButton(
                 enabled = true,

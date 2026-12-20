@@ -22,7 +22,6 @@ import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Accessibility
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Text
 import com.millentec.compose.uikit.theme.UIKitAcrylicMaterial
-import com.millentec.compose.uikit.theme.UIKitColors
 import com.millentec.compose.uikit.theme.UIKitMaterials
 import com.millentec.compose.uikit.theme.UIKitSystemColors
 import com.millentec.compose.uikit.theme.token.UIKitMotions
@@ -36,7 +35,7 @@ private fun Preview() {
     UIKitVerticalMenu {
         TextWithIcon(FluentIcons.Accessibility, "Option 1", onClick = {})
         Divider()
-        Text("Option 2", onClick = {}, background = UIKitColors.semantics.positive.fourth)
+        Text("Option 2", onClick = {})
         Icon(FluentIcons.Text, onClick = {}, contentDescription = null)
     }
 }

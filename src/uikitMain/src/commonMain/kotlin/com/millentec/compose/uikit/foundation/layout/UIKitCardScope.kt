@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.millentec.compose.uikit.component.layout.LocalUIKitCardColors
+import com.millentec.compose.uikit.component.layout.UIKitCardColors
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.component.media.UIKitSymbolOptions
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
@@ -22,7 +24,11 @@ import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.ChevronArrowRi
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 
 class UIKitCardScope {
     @Deprecated("使用适用于 UIKitSymbols 的重载替换")
@@ -33,9 +39,9 @@ class UIKitCardScope {
         onClick: () -> Unit,
         enabled: Boolean = true,
         icon: ImageVector? = null,
-        iconColor: Color = getUIKitColors().textFillColorPrimaryBrush,
+        iconColor: Color = LocalUIKitCardColors.current.text,
         description: String? = null,
-        background: Color = getUIKitColors().contentFillColorSecondaryBrush,
+        background: Color = LocalUIKitCardColors.current.surface,
         contentPadding: PaddingValues = PaddingValues(UIKitSpacing.cardPadding),
         content: @Composable BoxScope.() -> Unit = {
             Icon(
@@ -43,19 +49,19 @@ class UIKitCardScope {
                     .size(UIKitTypography.footnote.lineHeight.value.dp),
                 imageVector = FluentIcons.ChevronArrowRight,
                 contentDescription = null,
-                tint = getUIKitColors().textFillColorPrimaryBrush
+                tint = UIKitColors.text.primary
             )
         }
     ) = SettingCard(
         modifier = modifier,
         title = title,
+        colors = LocalUIKitCardColors.current,
         clickable = true,
         onClick = onClick,
         enabled = enabled,
         symbol = icon?.let { UIKitImageVectorSymbol(it) },
         symbolOptions = UIKitSymbolOptions.default(symbolStyle = UIKitSymbolStyle.Monochrome(iconColor)),
         description = description,
-        background = background,
         contentPadding = contentPadding,
         actionSymbol = null,
         content = content
@@ -65,13 +71,13 @@ class UIKitCardScope {
     fun SettingCard(
         modifier: Modifier = Modifier,
         title: String,
+        colors: UIKitCardColors = LocalUIKitCardColors.current,
         clickable: Boolean = true,
         onClick: (() -> Unit)? = null,
         enabled: Boolean = true,
         symbol: UIKitSymbol? = null,
         symbolOptions: UIKitSymbolOptions = UIKitSymbolOptions.default(),
         description: String? = null,
-        background: Color = getUIKitColors().contentFillColorSecondaryBrush,
         contentPadding: PaddingValues = PaddingValues(UIKitSpacing.cardPadding),
         actionSymbol: UIKitSymbol? = null,
         actionSymbolOptions: UIKitSymbolOptions? = UIKitSymbolOptions.default(),
@@ -86,7 +92,7 @@ class UIKitCardScope {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(background)
+                    .background(colors.surface)
                     .then(if (clickable && onClick != null) {
                         Modifier.clickableUIKit(
                             onClick = onClick,
@@ -119,14 +125,14 @@ class UIKitCardScope {
                     Text(
                         text = title,
                         style = UIKitTypography.body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        color = UIKitColors.text.primary
                     )
 
                     if (description != null) {
                         Text(
                             text = description,
                             style = UIKitTypography.footnote,
-                            color = getUIKitColors().textFillColorSecondaryBrush
+                            color = UIKitColors.text.secondary
                         )
                     }
                 }
@@ -157,7 +163,7 @@ class UIKitCardScope {
 
     @Composable
     fun Divider(
-        color: Color = getUIKitColors().lineFillColorPrimaryBrush,
+        color: Color = UIKitSystemColors.separatorColor,
         lineWidth: Dp = 1.dp,
     ) {
         HorizontalDivider(

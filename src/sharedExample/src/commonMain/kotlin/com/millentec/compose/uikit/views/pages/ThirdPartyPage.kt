@@ -52,7 +52,7 @@ fun ThirdPartyPage() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(UIKitSystemColors.applicationBackgroundColor)
+            .background(UIKitColors.surface.background)
     ) {
         Column(
             modifier = Modifier

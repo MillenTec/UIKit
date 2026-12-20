@@ -52,7 +52,7 @@ open class ControlGalleryBasic(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UIKitSystemColors.applicationBackgroundColor),
+                .background(UIKitColors.surface.background),
             contentPadding = PaddingValues(
                 start = UIKitSpacing.screenSideSpacing,
                 top = UIKitSpacing.screenSideSpacing,

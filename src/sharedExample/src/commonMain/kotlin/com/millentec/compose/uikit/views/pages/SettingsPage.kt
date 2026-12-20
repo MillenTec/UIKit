@@ -23,8 +23,11 @@ import com.millentec.compose.uikit.foundation.Pages
 import com.millentec.compose.uikit.foundation.UIKitNavigationType
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.*
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.AppTheme
+import com.millentec.compose.uikit.theme.LocalStrings
+import com.millentec.compose.uikit.theme.ThemeType
 import com.millentec.compose.uikit.theme.ThemeType.*
+import com.millentec.compose.uikit.theme.UIKitColors
 import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.viewmodels.MainViewModel
@@ -36,7 +39,7 @@ fun SettingsPage() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(UIKitSystemColors.applicationBackgroundColor),
+            .background(UIKitColors.surface.background),
         contentPadding = PaddingValues(
             start = UIKitSpacing.screenSideSpacing,
             top = UIKitSpacing.screenSideSpacing,
@@ -77,8 +80,8 @@ fun SettingsPage() {
                         onDismissRequest = {
                             themeOptionsExpanded.value = false
                         },
-                        acrylicMaterialState = LocalUIKitAcrylicMaterialState.current,
-                        acrylicEffectEnabled = AppTheme.useAcrylic.collectAsState().value,
+                        acrylicState = LocalUIKitAcrylicMaterialState.current,
+                        acrylicEnabled = AppTheme.useAcrylic.collectAsState().value,
                         offset = DpOffset(
                             x = UIKitSpacing.mediumSpacing,
                             y = 0.dp
