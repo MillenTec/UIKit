@@ -2,6 +2,7 @@ package com.millentec.compose.uikit.foundation
 
 import com.millentec.compose.uikit.getOperatingSystem
 
+@Suppress("EnumEntryName")
 enum class OperatingSystem {
     Android,
     iOS,

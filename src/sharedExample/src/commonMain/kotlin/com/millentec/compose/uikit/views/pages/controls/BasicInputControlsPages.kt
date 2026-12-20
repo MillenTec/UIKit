@@ -2,7 +2,6 @@ package com.millentec.compose.uikit.views.pages.controls
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +28,7 @@ import com.millentec.compose.uikit.theme.LocalStrings
 import com.millentec.compose.uikit.theme.UIKitColors
 import com.millentec.compose.uikit.theme.UIKitComponentsTheme
 import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitRoundedCornerShape
 import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.theme.token.UIKitTypography
 import com.millentec.compose.uikit.views.component.CommonSlider
@@ -76,12 +76,12 @@ val BasicInputControls = listOf(
                                 buttonSize.value = it
                             },
                         text = LocalStrings.current.controls.inputs.button.button0Content,
-                        shape = RoundedCornerShape(
+                        shape = UIKitRoundedCornerShape(
                             (buttonSize.value.height / LocalDensity.current.density / 2).dp * buttonCornerRadius.value
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitButtonColors.default(
-                            background = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
+                            surface = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
                         ),
                         onClick = {
                             count.value++
@@ -119,12 +119,12 @@ val BasicInputControls = listOf(
                                 buttonSize.value = it
                             },
                         text = LocalStrings.current.controls.inputs.button.button1Content,
-                        shape = RoundedCornerShape(
+                        shape = UIKitRoundedCornerShape(
                             (buttonSize.value.height / LocalDensity.current.density / 2).dp * buttonCornerRadius.value
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitButtonColors.default(
-                            background = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
+                            surface = buttonBackground.value ?: UIKitComponentsTheme.buttonControl.surface
                         ),
                         icon = FluentIcons.Add,
                         onClick = {
@@ -271,12 +271,12 @@ val BasicInputControls = listOf(
                             },
                         checked = checked.value,
                         text = LocalStrings.current.controls.inputs.toggleButton.button0Content,
-                        shape = RoundedCornerShape(
+                        shape = UIKitRoundedCornerShape(
                             (buttonSize.value.height / LocalDensity.current.density / 2).dp * buttonCornerRadius.value
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleButtonColors.default(
-                            backgroundChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
+                            surfaceChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
                         ),
                         onCheckedChange = {
                             checked.value = it
@@ -317,12 +317,12 @@ val BasicInputControls = listOf(
                             },
                         text = LocalStrings.current.controls.inputs.toggleButton.button1Content,
                         checked = checked.value,
-                        shape = RoundedCornerShape(
+                        shape = UIKitRoundedCornerShape(
                             (buttonSize.value.height / LocalDensity.current.density / 2).dp * buttonCornerRadius.value
                         ),
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleButtonColors.default(
-                            backgroundChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
+                            surfaceChecked = buttonBackground.value ?: UIKitSystemColors.controlAccentColor
                         ),
                         icon = FluentIcons.Checkmark,
                         onCheckedChange = {
@@ -465,7 +465,7 @@ val BasicInputControls = listOf(
                         checked = checked.value,
                         enabled = buttonEnabled.value,
                         colors = UIKitToggleSwitchColors.default(
-                            backgroundChecked = buttonBackground.value ?: UIKitColors.semantics.accent.primary,
+                            surfaceChecked = buttonBackground.value ?: UIKitColors.semantics.accent.primary,
                             borderChecked = buttonBackground.value ?: UIKitColors.semantics.accent.primary
                         ),
                         onCheckedChange = {

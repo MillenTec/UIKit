@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 @Immutable
 data class UIKitThemeComponents(
     val buttonControl: UIKitButtonControlTheme,
+    val toggle: UIKitToggleTheme,
     val menu: UIKitMenuTheme,
     val card: UIKitCardTheme,
     val flyout: UIKitFlyoutTheme,
@@ -19,6 +20,22 @@ data class UIKitThemeComponents(
         val surfaceDisabled: Color,
         val textDisabled: Color,
         val borderDisabled: Color
+    )
+
+    @Immutable
+    data class UIKitToggleTheme(
+        val surface: Color,
+        val thumb: Color,
+        val border: Color,
+        val surfaceChecked: Color,
+        val thumbChecked: Color,
+        val borderChecked: Color,
+        val surfaceDisabled: Color,
+        val thumbDisabled: Color,
+        val borderDisabled: Color,
+        val surfaceCheckedDisabled: Color,
+        val thumbCheckedDisabled: Color,
+        val borderCheckedDisabled: Color
     )
 
     @Immutable

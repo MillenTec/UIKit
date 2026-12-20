@@ -3,6 +3,7 @@ package com.millentec.compose.uikit.theme
 import androidx.annotation.FloatRange
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import com.millentec.compose.uikit.foundation.graphics.mixOf
 
@@ -51,11 +52,20 @@ data class UIKitThemeColors(
         @FloatRange(from = 0.0, to = 1.0) private val fourthProp: Float = 0.14f
     ) {
         val secondary: Color
-            @Composable get() = LocalBackSurface.current.mixOf(primary, secondaryProp)
+            @Composable @ReadOnlyComposable get() = when(val surface = LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> primary.copy(alpha = secondaryProp)
+                is UIKitBackSurfaceType.Solid -> surface.color.mixOf(primary, secondaryProp)
+            }
         val tertiary: Color
-            @Composable get() = LocalBackSurface.current.mixOf(primary, tertiaryProp)
+            @Composable @ReadOnlyComposable get() = when(val surface = LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> primary.copy(alpha = tertiaryProp)
+                is UIKitBackSurfaceType.Solid -> surface.color.mixOf(primary, tertiaryProp)
+            }
         val fourth: Color
-            @Composable get() = LocalBackSurface.current.mixOf(primary, fourthProp)
+            @Composable @ReadOnlyComposable get() = when(val surface = LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> primary.copy(alpha = fourthProp)
+                is UIKitBackSurfaceType.Solid -> surface.color.mixOf(primary, fourthProp)
+            }
     }
 
     @Immutable

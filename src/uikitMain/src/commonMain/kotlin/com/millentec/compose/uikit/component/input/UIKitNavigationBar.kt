@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,9 +33,11 @@ import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Alert
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Settings
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Text
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
-import com.millentec.compose.uikit.theme.getUIKitAnimate
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitShapes
+import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitShapes
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sqrt
@@ -53,48 +56,84 @@ private fun Preview(){
             TextWithIcon(
                 text = "Text",
                 symbol = UIKitImageVectorSymbol(FluentIcons.Text),
-                color = getUIKitColors().textFillColorPrimaryBrush,
-                colorChecked = getUIKitColors().highlightColorPrimaryBrush,
                 contentDescription = "Text",
             )
             TextWithIcon(
                 text = "Accessibility",
                 symbol = UIKitImageVectorSymbol(FluentIcons.Accessibility),
-                color = getUIKitColors().textFillColorPrimaryBrush,
-                colorChecked = getUIKitColors().highlightColorPrimaryBrush,
                 contentDescription = "Accessibility",
             )
             TextWithIcon(
                 text = "Settings",
                 symbol = UIKitImageVectorSymbol(FluentIcons.Settings),
-                color = getUIKitColors().textFillColorPrimaryBrush,
-                colorChecked = getUIKitColors().highlightColorPrimaryBrush,
                 contentDescription = "Settings",
             )
             TextWithIcon(
                 text = "Alert",
                 symbol = UIKitImageVectorSymbol(FluentIcons.Alert),
-                color = getUIKitColors().textFillColorPrimaryBrush,
-                colorChecked = getUIKitColors().highlightColorPrimaryBrush,
                 contentDescription = "Alert",
             )
         }
     }
 }
 
+data class UIKitNavigationBarColors(
+    val materialTint: Color,
+    val materialBorder: Color,
+    val materialText: Color,
+    val materialSelectedText: Color,
+    val materialIndicator: Color,
+    val fallbackSurface: Color,
+    val fallbackBorder: Color,
+    val fallbackText: Color,
+    val fallbackSelectedText: Color,
+    val fallbackIndicator: Color
+) {
+    companion object {
+        @Composable
+        @ReadOnlyComposable
+        fun default(
+            materialTint: Color = UIKitComponentsTheme.materialControl.surface,
+            materialBorder: Color = UIKitComponentsTheme.materialControl.border,
+            materialText: Color = UIKitComponentsTheme.materialControl.label,
+            materialSelectedText: Color = UIKitColors.semantics.accent.primary,
+            materialIndicator: Color = UIKitComponentsTheme.materialControl.overlayIndicator,
+            fallbackSurface: Color = UIKitSystemColors.controlSurfaceColor,
+            fallbackBorder: Color = UIKitSystemColors.controlBorderColor,
+            fallbackText: Color = UIKitSystemColors.labelColor,
+            fallbackSelectedText: Color = UIKitColors.semantics.accent.primary,
+            fallbackIndicator: Color = UIKitColors.surface.surface
+        ): UIKitNavigationBarColors = UIKitNavigationBarColors(
+            materialTint = materialTint,
+            materialBorder = materialBorder,
+            materialText = materialText,
+            materialSelectedText = materialSelectedText,
+            materialIndicator = materialIndicator,
+            fallbackSurface = fallbackSurface,
+            fallbackBorder = fallbackBorder,
+            fallbackText = fallbackText,
+            fallbackSelectedText = fallbackSelectedText,
+            fallbackIndicator = fallbackIndicator
+        )
+    }
+}
+
+val LocalUIKitNavigationBarColors = staticCompositionLocalOf<UIKitNavigationBarColors> { error("No NavigationBar control provides it.") }
+
 @Composable
 fun UIKitNavigationBar(
     modifier: Modifier = Modifier,
-    minHeight: Dp = 56.dp,
-    minMargin: Dp = UIKitSpacing.mediumSpacing,
     checkedIndex: Int,
     onChecked: (Int) -> Unit,
+    colors: UIKitNavigationBarColors = UIKitNavigationBarColors.default(),
+    border: Dp? = 1.dp,
+    minHeight: Dp = 56.dp,
+    minMargin: Dp = UIKitSpacing.mediumSpacing,
     position: UIKitAlignment = UIKitAlignment.BottomCenter,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    indicatorBackground: Color = getUIKitColors().textFillColorPrimaryBrush.copy(0.2f),
-    acrylicEffectEnabled: Boolean = false,
+    acrylicEnabled: Boolean = false,
+    acrylicMaterial: UIKitAcrylicMaterial = UIKitMaterials.regular,
     acrylicState: UIKitAcrylicMaterialState? = null,
-    shadowEnable: Boolean = true,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL1,
     maxWidth: Dp = (-1).dp,
     content: @Composable UIKitNavigationBarScope.() -> Unit,
 ) {
@@ -102,7 +141,8 @@ fun UIKitNavigationBar(
         expectHeight = minHeight,
         expectWidth = minHeight,
         minMargin = minMargin,
-        fallbackCornerRadius = getUIKitShapes().circular,
+        expectCornerRadius = UIKitShapes.regular.topStart,
+        fallbackCornerRadius = UIKitCircleShape.topStart,
         position = position,
         fillHeight = false,
         fillWidth = true
@@ -112,12 +152,13 @@ fun UIKitNavigationBar(
         modifier = modifier,
         checkedIndex = checkedIndex,
         onChecked = onChecked,
-        background = background,
-        indicatorBackground = indicatorBackground,
+        colors = colors,
+        border = border,
         state = state,
-        acrylicEffectEnabled = acrylicEffectEnabled,
+        acrylicEnabled = acrylicEnabled,
+        acrylicMaterial = acrylicMaterial,
         acrylicState = acrylicState,
-        shadowEnable = shadowEnable,
+        shadow = shadow,
         maxWidth = maxWidth,
         content = content
     )
@@ -128,12 +169,13 @@ fun UIKitNavigationBar(
     modifier: Modifier = Modifier,
     checkedIndex: Int,
     onChecked: (Int) -> Unit,
-    background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-    indicatorBackground: Color = getUIKitColors().textFillColorPrimaryBrush.copy(0.2f),
+    colors: UIKitNavigationBarColors = UIKitNavigationBarColors.default(),
+    border: Dp? = 1.dp,
     state: UIKitAdaptiveCornerContainerState,
-    acrylicEffectEnabled: Boolean = false,
+    acrylicEnabled: Boolean = false,
+    acrylicMaterial: UIKitAcrylicMaterial? = UIKitMaterials.regular,
     acrylicState: UIKitAcrylicMaterialState? = null,
-    shadowEnable: Boolean = true,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL1,
     maxWidth: Dp = (-1).dp,
     content: @Composable UIKitNavigationBarScope.() -> Unit
 ) {
@@ -157,12 +199,26 @@ fun UIKitNavigationBar(
         ) {
             UIKitAdaptiveCornerContainer(
                 state = state,
-                background = background,
-                acrylicEffectEnabled = acrylicEffectEnabled,
+                background = colors.fallbackSurface,
+                acrylicEnabled = acrylicEnabled,
+                acrylicMaterial = acrylicMaterial?.copy(
+                    tint = colors.materialTint
+                ),
                 acrylicState = acrylicState,
-                shadowEnable = shadowEnable
+                shadow = shadow
             ) {
-                BoxWithConstraints {
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .then(run {
+                            val target = if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
+                                colors.materialBorder
+                            else colors.fallbackBorder
+
+                            if (border != null && target.alpha > 0f)
+                                Modifier.border(border, target)
+                            else Modifier
+                        })
+                ) {
                     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     val isRtlCurrent by rememberUpdatedState(isRtl)
                     val itemWidth = (this.maxWidth - UIKitSpacing.smallSpacing * 2) / items.size
@@ -187,7 +243,7 @@ fun UIKitNavigationBar(
                         indicatorScaleAnimated.snapTo(targetIndicatorScale.value)
                     }
 
-                    val uiKitAnimate = getUIKitAnimate()
+                    val uiKitMotions = UIKitMotions
                     LaunchedEffect(checkedIndex) {
                         if (isDragging.value) {
                             offsetAnimated.snapTo(currentOffset)
@@ -196,8 +252,8 @@ fun UIKitNavigationBar(
                         offsetAnimated.animateTo(
                             currentOffset,
                             animationSpec = spring(
-                                dampingRatio = uiKitAnimate.standardSpringDampingRatio,
-                                stiffness = uiKitAnimate.standardSpringStiffness
+                                dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                stiffness = uiKitMotions.regularSpringStiffness
                             )
                         )
                     }
@@ -207,8 +263,8 @@ fun UIKitNavigationBar(
                             offsetAnimated.animateTo(
                                 currentOffset,
                                 animationSpec = spring(
-                                    dampingRatio = uiKitAnimate.standardSpringDampingRatio,
-                                    stiffness = uiKitAnimate.standardSpringStiffness
+                                    dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                    stiffness = uiKitMotions.regularSpringStiffness
                                 )
                             )
                             return@LaunchedEffect
@@ -237,7 +293,8 @@ fun UIKitNavigationBar(
                             .fillMaxHeight()
                             .width(itemWidth)
                             .drawBehind {
-                                drawRect(indicatorBackground)
+                                drawRect(if (acrylicEnabled && acrylicMaterial != null && acrylicState != null)
+                                    colors.materialIndicator else colors.fallbackIndicator)
                             }
                             .pointerInput(Unit) {
                                 detectDragGestures(
@@ -316,8 +373,8 @@ fun UIKitNavigationBar(
                                         scope.launch {
                                             indicatorScaleAnimated.animateTo(
                                                 1f, animationSpec = spring(
-                                                    dampingRatio = uiKitAnimate.standardSpringDampingRatio,
-                                                    stiffness = uiKitAnimate.standardSpringStiffness
+                                                    dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                                    stiffness = uiKitMotions.regularSpringStiffness
                                                 )
                                             )
                                         }
@@ -329,8 +386,8 @@ fun UIKitNavigationBar(
                                         scope.launch {
                                             indicatorScaleAnimated.animateTo(
                                                 1f, animationSpec = spring(
-                                                    dampingRatio = uiKitAnimate.standardSpringDampingRatio,
-                                                    stiffness = uiKitAnimate.standardSpringStiffness
+                                                    dampingRatio = uiKitMotions.regularSpringDampingRatio,
+                                                    stiffness = uiKitMotions.regularSpringStiffness
                                                 )
                                             )
                                         }
@@ -345,26 +402,30 @@ fun UIKitNavigationBar(
                             .fillMaxSize()
                             .padding(UIKitSpacing.smallSpacing)
                     ) {
-                        items.forEachIndexed { index, item ->
-                            val checked = index == checkedIndex
+                        CompositionLocalProvider(LocalUIKitNavigationBarColors provides colors) {
+                            items.forEachIndexed { index, item ->
+                                val checked = index == checkedIndex
 
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxHeight()
-                                    .weight(1f)
-                                    .background(Color.Transparent)
-                                    .then(if (checked) Modifier else
-                                        Modifier.clickableUIKit(
-                                            onClick = {
-                                                onChecked(index)
-                                            },
-                                            indicationEnabled = false
-                                        ))  // 将 padding 置于 checkable 之后可以最大化可交互面积
-                                    .padding(UIKitSpacing.smallSpacing),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                item.Content(checked)
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .weight(1f)
+                                        .background(Color.Transparent)
+                                        .then(
+                                            if (checked) Modifier else
+                                                Modifier.clickableUIKit(
+                                                    onClick = {
+                                                        onChecked(index)
+                                                    },
+                                                    indicationEnabled = false
+                                                )
+                                        )  // 将 padding 置于 checkable 之后可以最大化可交互面积
+                                        .padding(UIKitSpacing.smallSpacing),
+                                    verticalArrangement = Arrangement.Center,
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    item.Content(checked)
+                                }
                             }
                         }
                     }

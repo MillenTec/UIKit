@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.millentec.compose.uikit.component.layout.UIKitSurface
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.component.media.UIKitSymbolOptions
+import com.millentec.compose.uikit.foundation.graphics.contentColor
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
@@ -31,24 +31,21 @@ import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.designIdeas
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(
-        IUIKitTheme(
-            colors = UIKitColors.getLight()
-        )
-    ) {
+    UIKitTheme(UIKitLight) {
         Column(
-            Modifier.background(getUIKitColors().contentFillColorPrimaryBrush)
+            Modifier.background(UIKitSystemColors.applicationBackgroundColor)
         ) {
             UIKitButton(
                 enabled = true,
                 onClick = {
 
                 },
-                icon = FluentIcons.designIdeas(getUIKitColors().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitColors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -60,7 +57,7 @@ private fun Preview() {
                 onClick = {
 
                 },
-                icon = FluentIcons.designIdeas(getUIKitColors().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitColors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -69,29 +66,29 @@ private fun Preview() {
 }
 
 data class UIKitButtonColors(
-    val background: Color,
-    val backgroundDisabled: Color,
-    val content: Color,
-    val contentDisabled: Color,
+    val surface: Color,
+    val text: Color,
     val border: Color,
+    val surfaceDisabled: Color,
+    val textDisabled: Color,
     val borderDisabled: Color,
 ) {
     companion object {
         @Composable
         fun default(
-            background: Color = getUIKitColors().contentFillColorTertiaryBrush,
-            backgroundDisabled: Color = getUIKitColors().contentFillColorBrushDisabled,
-            content: Color = UIKitColors.contentColor(background),
-            contentDisabled: Color = getUIKitColors().textFillColorDisabled,
-            border: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            borderDisabled: Color = getUIKitColors().lineFillColorPrimaryBrush
+            surface: Color = UIKitComponentsTheme.buttonControl.surface,
+            text: Color = surface.contentColor(),
+            border: Color = UIKitComponentsTheme.buttonControl.border,
+            surfaceDisabled: Color = UIKitComponentsTheme.buttonControl.surfaceDisabled,
+            textDisabled: Color = UIKitComponentsTheme.buttonControl.textDisabled,
+            borderDisabled: Color = UIKitComponentsTheme.buttonControl.borderDisabled
         ): UIKitButtonColors {
             return UIKitButtonColors(
-                background = background,
-                backgroundDisabled = backgroundDisabled,
-                content = content,
-                contentDisabled = contentDisabled,
+                surface = surface,
+                text = text,
                 border = border,
+                surfaceDisabled = surfaceDisabled,
+                textDisabled = textDisabled,
                 borderDisabled = borderDisabled
             )
         }
@@ -113,7 +110,7 @@ data class UIKitButtonStyle(
         @Composable
         fun default(
             colors: UIKitButtonColors = UIKitButtonColors.default(),
-            shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+            shape: UIKitShape = UIKitCircleShape,
             border: Dp? = null,
             textStyle: TextStyle = UIKitTypography.body,
             contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
@@ -143,16 +140,21 @@ data class UIKitButtonStyle(
             @Composable
             get() = UIKitButtonStyle.default(
                 colors = UIKitButtonColors.default(
-                    background = getUIKitColors().highlightColorPrimaryBrush,
-                    content = UIKitColors.White
+                    surface = UIKitSystemColors.controlAccentColor,
+                    text = UIKitSystemColors.controlAccentTextColor,
+                    border = UIKitSystemColors.controlAccentBorderColor
                 )
             )
 
         val Ghost: UIKitButtonStyle
             @Composable
-            get() = UIKitButtonStyle.default(
+            get() = default(
                 colors = UIKitButtonColors.default(
-                    background = Color.Transparent
+                    surface = Color.Transparent,
+                    text = when (val surface = LocalUIKitBackSurface.current) {
+                        is UIKitBackSurfaceType.Material -> UIKitMaterials.textOverlay.primary
+                        is UIKitBackSurfaceType.Solid -> surface.color.contentColor()
+                    }
                 )
             )
     }
@@ -166,10 +168,10 @@ fun UIKitButton(
     onClick: () -> Unit,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val uiKitAnimate by rememberUpdatedState(getUIKitAnimate())
+    val uiKitMotions by rememberUpdatedState(UIKitMotions)
 
     val backgroundColorAnimated = remember { Animatable(
-        initialValue = if (enabled) style.colors.background else style.colors.backgroundDisabled,
+        initialValue = if (enabled) style.colors.surface else style.colors.surfaceDisabled,
     ) }
 
     val borderColorAnimated = remember { Animatable(
@@ -179,16 +181,16 @@ fun UIKitButton(
     LaunchedEffect(enabled, style.colors) {
         if (style.animateEnabled) {
             backgroundColorAnimated.animateTo(
-                targetValue = if (enabled) style.colors.background else style.colors.backgroundDisabled,
-                animationSpec = tween(uiKitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                targetValue = if (enabled) style.colors.surface else style.colors.surfaceDisabled,
+                animationSpec = tween(uiKitMotions.transformRegular, easing = LinearEasing)
             )
             borderColorAnimated.animateTo(
                 targetValue = if (enabled) style.colors.border else style.colors.borderDisabled,
-                animationSpec = tween(uiKitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                animationSpec = tween(uiKitMotions.transformRegular, easing = LinearEasing)
             )
         } else {
             backgroundColorAnimated.snapTo(
-                targetValue = if (enabled) style.colors.background else style.colors.backgroundDisabled
+                targetValue = if (enabled) style.colors.surface else style.colors.surfaceDisabled
             )
             borderColorAnimated.snapTo(
                 targetValue = if (enabled) style.colors.border else style.colors.borderDisabled
@@ -238,21 +240,21 @@ fun UIKitButton(
     style = style,
     onClick = onClick,
 ) {
-    val uiKitAnimate by rememberUpdatedState(getUIKitAnimate())
+    val uiKitMotions by rememberUpdatedState(UIKitMotions)
 
     val contentColorAnimated = remember { Animatable(
-        initialValue = if (enabled) style.colors.content else style.colors.contentDisabled
+        initialValue = if (enabled) style.colors.text else style.colors.textDisabled
     ) }
 
     LaunchedEffect(enabled, style.colors) {
         if (style.animateEnabled) {
             contentColorAnimated.animateTo(
-                targetValue = if (enabled) style.colors.content else style.colors.contentDisabled,
-                animationSpec = tween(uiKitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                targetValue = if (enabled) style.colors.text else style.colors.textDisabled,
+                animationSpec = tween(uiKitMotions.transformRegular, easing = LinearEasing)
             )
         } else {
             contentColorAnimated.snapTo(
-                targetValue = if (enabled) style.colors.content else style.colors.contentDisabled
+                targetValue = if (enabled) style.colors.text else style.colors.textDisabled
             )
         }
     }
@@ -306,21 +308,21 @@ fun UIKitButton(
     style = style,
     onClick = onClick
 ) {
-    val uiKitAnimate by rememberUpdatedState(getUIKitAnimate())
+    val uiKitMotions by rememberUpdatedState(UIKitMotions)
 
     val contentColorAnimated = remember { Animatable(
-        initialValue = if (enabled) style.colors.content else style.colors.contentDisabled
+        initialValue = if (enabled) style.colors.text else style.colors.textDisabled
     ) }
 
     LaunchedEffect(enabled, style.colors) {
         if (style.animateEnabled) {
             contentColorAnimated.animateTo(
-                targetValue = if (enabled) style.colors.content else style.colors.contentDisabled,
-                animationSpec = tween(uiKitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                targetValue = if (enabled) style.colors.text else style.colors.textDisabled,
+                animationSpec = tween(uiKitMotions.transformRegular, easing = LinearEasing)
             )
         } else {
             contentColorAnimated.snapTo(
-                targetValue = if (enabled) style.colors.content else style.colors.contentDisabled
+                targetValue = if (enabled) style.colors.text else style.colors.textDisabled
             )
         }
     }
@@ -353,7 +355,7 @@ fun UIKitButton(
 @Composable
 fun UIKitButton(
     modifier: Modifier = Modifier,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
@@ -387,7 +389,7 @@ fun UIKitButton(
 fun UIKitButton(
     text: String,
     modifier: Modifier = Modifier,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
@@ -425,7 +427,7 @@ fun UIKitButton(
     modifier: Modifier = Modifier,
     icon: ImageVector,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),
@@ -463,7 +465,7 @@ fun UIKitButton(
     icon: ImageVector,
     iconSize: DpSize = DpSize(icon.defaultWidth, icon.defaultHeight),
     text: String,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitButtonColors = UIKitButtonColors.default(),
     border: Dp? = null,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.basicSpacing),

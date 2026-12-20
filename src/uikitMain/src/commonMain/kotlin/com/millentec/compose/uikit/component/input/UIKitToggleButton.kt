@@ -6,10 +6,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,17 +26,14 @@ import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.designIdeas
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(
-        IUIKitTheme(
-            colors = UIKitColors.getLight()
-        )
-    ) {
+    UIKitTheme(UIKitLight) {
         Column(
-            Modifier.background(getUIKitColors().contentFillColorPrimaryBrush)
+            Modifier.background(UIKitSystemColors.applicationBackgroundColor)
         ) {
             UIKitToggleButton(
                 enabled = true,
@@ -44,7 +41,7 @@ private fun Preview() {
                 onCheckedChange = {
 
                 },
-                icon = FluentIcons.designIdeas(getUIKitColors().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitColors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -57,7 +54,7 @@ private fun Preview() {
                 onCheckedChange = {
 
                 },
-                icon = FluentIcons.designIdeas(UIKitColors.getDark().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitDark.colors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -70,7 +67,7 @@ private fun Preview() {
                 onCheckedChange = {
 
                 },
-                icon = FluentIcons.designIdeas(getUIKitColors().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitColors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -83,7 +80,7 @@ private fun Preview() {
                 onCheckedChange = {
 
                 },
-                icon = FluentIcons.designIdeas(getUIKitColors().textFillColorPrimaryBrush, layered = true),
+                icon = FluentIcons.designIdeas(UIKitColors.text.primary, layered = true),
                 iconSize = DpSize(32.dp, 32.dp),
                 text = "Designs"
             )
@@ -94,38 +91,48 @@ private fun Preview() {
 }
 
 data class UIKitToggleButtonColors(
-    val background: Color,
-    val backgroundDisabled: Color,
-    val backgroundChecked: Color,
+    val surface: Color,
     val content: Color,
-    val contentDisabled: Color,
-    val contentChecked: Color,
     val border: Color,
-    val borderDisabled: Color,
+    val surfaceChecked: Color,
+    val textChecked: Color,
     val borderChecked: Color,
+    val surfaceDisabled: Color,
+    val contentDisabled: Color,
+    val borderDisabled: Color,
+    val surfaceCheckedDisabled: Color,
+    val textCheckedDisabled: Color,
+    val borderCheckedDisabled: Color
 ) {
     companion object {
         @Composable
+        @ReadOnlyComposable
         fun default(
-            background: Color = getUIKitColors().contentFillColorTertiaryBrush,
-            backgroundDisabled: Color = getUIKitColors().contentFillColorBrushDisabled,
-            backgroundChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
-            content: Color = UIKitColors.contentColor(background),
-            contentDisabled: Color = getUIKitColors().textFillColorDisabled,
-            contentChecked: Color = UIKitColors.contentColor(backgroundChecked),
-            border: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            borderDisabled: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            borderChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
+            surface: Color = UIKitComponentsTheme.buttonControl.surface,
+            text: Color = UIKitComponentsTheme.buttonControl.text,
+            border: Color = UIKitComponentsTheme.buttonControl.border,
+            surfaceChecked: Color = UIKitSystemColors.controlAccentColor,
+            textChecked: Color = UIKitSystemColors.controlAccentTextColor,
+            borderChecked: Color = UIKitSystemColors.controlAccentBorderColor,
+            surfaceDisabled: Color = UIKitComponentsTheme.buttonControl.surfaceDisabled,
+            textDisabled: Color = UIKitComponentsTheme.buttonControl.textDisabled,
+            borderDisabled: Color = UIKitComponentsTheme.buttonControl.borderDisabled,
+            surfaceCheckedDisabled: Color = UIKitComponentsTheme.buttonControl.surfaceDisabled,
+            textCheckedDisabled: Color = UIKitComponentsTheme.buttonControl.textDisabled,
+            borderCheckedDisabled: Color = UIKitComponentsTheme.buttonControl.borderDisabled
         ): UIKitToggleButtonColors = UIKitToggleButtonColors(
-            background = background,
-            backgroundDisabled = backgroundDisabled,
-            backgroundChecked = backgroundChecked,
-            content = content,
-            contentDisabled = contentDisabled,
-            contentChecked = contentChecked,
+            surface = surface,
+            content = text,
             border = border,
+            surfaceChecked = surfaceChecked,
+            textChecked = textChecked,
+            borderChecked = borderChecked,
+            surfaceDisabled = surfaceDisabled,
+            contentDisabled = textDisabled,
             borderDisabled = borderDisabled,
-            borderChecked = borderChecked
+            surfaceCheckedDisabled = surfaceCheckedDisabled,
+            textCheckedDisabled = textCheckedDisabled,
+            borderCheckedDisabled = borderCheckedDisabled
         )
     }
 }
@@ -135,7 +142,7 @@ fun UIKitToggleButton(
     modifier: Modifier = Modifier,
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit),
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
@@ -144,13 +151,13 @@ fun UIKitToggleButton(
     content: @Composable BoxScope.() -> Unit
 ) {
     val backgroundColorAnimated = animateColorAsState(
-        targetValue = if (!enabled) colors.backgroundDisabled else if (checked) colors.backgroundChecked else colors.background,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+        targetValue = if (!enabled) colors.surfaceDisabled else if (checked) colors.surfaceChecked else colors.surface,
+        animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     val borderColorAnimated = animateColorAsState(
         targetValue = if (!enabled) colors.borderDisabled else if (checked) colors.borderChecked else colors.border,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+        animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     UIKitSurface(
@@ -185,7 +192,7 @@ fun UIKitToggleButton(
     text: String,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
@@ -205,8 +212,8 @@ fun UIKitToggleButton(
     onCheckedChange = onCheckedChange
 ) {
     val contentColorAnimated by animateColorAsState(
-        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.textChecked else colors.content,
+        animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Text(
@@ -221,7 +228,7 @@ fun UIKitToggleButton(
     icon: ImageVector,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
@@ -241,8 +248,8 @@ fun UIKitToggleButton(
     onCheckedChange = onCheckedChange
 ) {
     val contentColorAnimated by animateColorAsState(
-        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.textChecked else colors.content,
+        animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Icon(
@@ -260,7 +267,7 @@ fun UIKitToggleButton(
     text: String,
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     colors: UIKitToggleButtonColors = UIKitToggleButtonColors.default(),
     hasBorder: Boolean = false,
     borderWidth: Dp = 1.dp,
@@ -281,8 +288,8 @@ fun UIKitToggleButton(
     onCheckedChange = onCheckedChange
 ) {
     val contentColorAnimated by animateColorAsState(
-        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.contentChecked else colors.content,
-        animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+        targetValue = if (!enabled) colors.contentDisabled else if (checked) colors.textChecked else colors.content,
+        animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
     Row(

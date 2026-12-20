@@ -12,7 +12,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -55,7 +54,9 @@ import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbols
 import com.millentec.compose.uikit.symbols.builtin.systemui.Bluetooth
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
@@ -67,58 +68,59 @@ private fun Preview() {
         mask = UIKitTextFieldMask.None,
         symbol = UIKitSymbols.systemUI.Bluetooth,
         options = UIKitTextFieldOptions(clear = true),
-        shape = RoundedCornerShape(12.dp)
+        shape = UIKitRoundedCornerShape(12.dp)
     )
 }
 
 data class UIKitTextFieldColors(
-    val background: Color,
-    val backgroundDisabled: Color,
-    val backgroundActive: Color,
+    val surface: Color,
     val border: Color,
-    val borderDisabled: Color,
+    val text: Color,
+    val placeholder: Color,
+    val surfaceActive: Color,
     val borderActive: Color,
-    val watermark: Color,
-    val watermarkDisabled: Color,
-    val watermarkActive: Color,
-    val content: Color,
-    val contentDisabled: Color,
-    val contentActive: Color,
-    val textSelectionColors: TextSelectionColors
+    val textActive: Color,
+    val placeholderActive: Color,
+    val surfaceDisabled: Color,
+    val borderDisabled: Color,
+    val textDisabled: Color,
+    val placeholderDisabled: Color,
+    val cursorColors: Color,
+    val selectionTextBackgroundColor: Color
 ) {
     companion object {
         @Composable
+        @ReadOnlyComposable
         fun default(
-            background: Color = getUIKitColors().contentFillColorTertiaryBrush,
-            backgroundDisabled: Color = getUIKitColors().contentFillColorBrushDisabled,
-            backgroundActive: Color = getUIKitColors().contentFillColorSecondaryBrush,
-            border: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            borderActive: Color = getUIKitColors().highlightColorPrimaryBrush,
-            borderDisabled: Color = getUIKitColors().lineFillColorDisabled,
-            watermark: Color = getUIKitColors().textFillColorSecondaryBrush,
-            watermarkActive: Color = getUIKitColors().textFillColorSecondaryBrush,
-            watermarkDisabled: Color = getUIKitColors().textFillColorDisabled,
-            content: Color = getUIKitColors().textFillColorPrimaryBrush,
-            contentActive: Color = getUIKitColors().textFillColorPrimaryBrush,
-            contentDisabled: Color = getUIKitColors().textFillColorDisabled,
-            textSelectionColors: TextSelectionColors = TextSelectionColors(
-                handleColor = getUIKitColors().highlightColorPrimaryBrush,
-                backgroundColor = getUIKitColors().highlightColorPrimaryBrush.copy(0.3f)
-            )
+            surface: Color = UIKitSystemColors.controlSurfaceColor,
+            border: Color = UIKitSystemColors.controlBorderColor,
+            text: Color = UIKitSystemColors.controlTextColor,
+            placeholder: Color = UIKitSystemColors.placeholderTextColor,
+            surfaceActive: Color = UIKitColors.surface.surface,
+            borderActive: Color = UIKitSystemColors.controlAccentColor,
+            textActive: Color = UIKitSystemColors.controlTextColor,
+            placeholderActive: Color = UIKitSystemColors.placeholderTextColor,
+            surfaceDisabled: Color = UIKitSystemColors.controlDisabledColor,
+            borderDisabled: Color = UIKitSystemColors.controlDisabledBorderColor,
+            textDisabled: Color = UIKitSystemColors.controlDisabledTextColor,
+            placeholderDisabled: Color = UIKitSystemColors.placeholderTextColor,
+            cursorColors: Color = UIKitSystemColors.cursorColor,
+            selectionTextBackgroundColor: Color = UIKitSystemColors.selectedTextBackgroundColor
         ): UIKitTextFieldColors = UIKitTextFieldColors(
-            background,
-            backgroundDisabled,
-            backgroundActive,
-            border,
-            borderDisabled,
-            borderActive,
-            watermark,
-            watermarkDisabled,
-            watermarkActive,
-            content,
-            contentDisabled,
-            contentActive,
-            textSelectionColors
+            surface = surface,
+            border = border,
+            text = text,
+            placeholder = placeholder,
+            surfaceActive = surfaceActive,
+            borderActive = borderActive,
+            textActive = textActive,
+            placeholderActive = placeholderActive,
+            surfaceDisabled = surfaceDisabled,
+            borderDisabled = borderDisabled,
+            textDisabled = textDisabled,
+            placeholderDisabled = placeholderDisabled,
+            cursorColors = cursorColors,
+            selectionTextBackgroundColor = selectionTextBackgroundColor
         )
     }
 }
@@ -158,7 +160,7 @@ fun UIKitTextField(
     symbol: UIKitSymbol? = null,
     onSymbolClick: ((String) -> Unit)? = null,
     mask: UIKitTextFieldMask = UIKitTextFieldMask.None,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     border: Dp? = 1.dp,
     colors: UIKitTextFieldColors = UIKitTextFieldColors.default(),
     textStyle: TextStyle = UIKitTypography.body,
@@ -205,7 +207,7 @@ fun UIKitTextField(
     symbol: UIKitSymbol? = null,
     onSymbolClick: ((String) -> Unit)? = null,
     mask: UIKitTextFieldMask = UIKitTextFieldMask.None,
-    shape: UIKitShape = RoundedCornerShape(getUIKitShapes().circular),
+    shape: UIKitShape = UIKitCircleShape,
     border: Dp? = 1.dp,
     colors: UIKitTextFieldColors = UIKitTextFieldColors.default(),
     textStyle: TextStyle = UIKitTypography.body,
@@ -221,9 +223,9 @@ fun UIKitTextField(
     val isFocused = remember { mutableStateOf(false) }
 
     val backgroundAnimated by animateColorAsState(
-        targetValue = if (!enabled) colors.backgroundDisabled
-        else if (isFocused.value) colors.backgroundActive
-        else colors.background,
+        targetValue = if (!enabled) colors.surfaceDisabled
+        else if (isFocused.value) colors.surfaceActive
+        else colors.surface,
         animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
@@ -235,9 +237,9 @@ fun UIKitTextField(
     )
 
     val contentAnimated by animateColorAsState(
-        targetValue = if (!enabled) colors.contentDisabled
-        else if (isFocused.value) colors.contentActive
-        else colors.content,
+        targetValue = if (!enabled) colors.textDisabled
+        else if (isFocused.value) colors.textActive
+        else colors.text,
         animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
     )
 
@@ -250,6 +252,11 @@ fun UIKitTextField(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
+    val textSelectionColors = remember(colors) { TextSelectionColors(
+        handleColor = colors.cursorColors,
+        backgroundColor = colors.selectionTextBackgroundColor
+    ) }
+
     LaunchedEffect(isFocus) {
         if (isFocus) {
             focusRequester.requestFocus()
@@ -260,7 +267,7 @@ fun UIKitTextField(
         }
     }
 
-    CompositionLocalProvider(LocalTextSelectionColors provides colors.textSelectionColors) {
+    CompositionLocalProvider(LocalTextSelectionColors provides textSelectionColors) {
         Box(
             modifier = Modifier
                 .background(backgroundAnimated, shape)
@@ -373,7 +380,7 @@ fun UIKitTextField(
                         singleLine = maxLines == 1,
                         maxLines = maxLines,
                         minLines = minLines,
-                        cursorBrush = SolidColor(colors.textSelectionColors.handleColor),
+                        cursorBrush = SolidColor(colors.cursorColors),
                         visualTransformation = when (mask) {
                             UIKitTextFieldMask.None -> VisualTransformation.None
                             is UIKitTextFieldMask.Char -> VisualTransformation { string ->
@@ -398,7 +405,7 @@ fun UIKitTextField(
                                 modifier = Modifier
                                     .fillMaxWidth(),
                                 text = it,
-                                style = textStyle.merge(color = colors.watermark)
+                                style = textStyle.merge(color = colors.placeholder)
                             )
                         }
                     }
@@ -446,8 +453,8 @@ fun UIKitTextField(
                                 .size(textStyle.lineHeight.value.dp),
                             symbol = UIKitImageVectorSymbol(FluentIcons.dismissCircle()),
                             symbolStyle = UIKitSymbolStyle.Palette(
-                                UIKitBrush.solid(getUIKitColors().textFillColorSecondaryBrush),
-                                UIKitBrush.solid(getUIKitColors().textFillColorSecondaryBrush.copy(alphaAnimated))
+                                UIKitBrush.solid(UIKitColors.text.secondary),
+                                UIKitBrush.solid(UIKitColors.text.secondary.copy(alphaAnimated))
                             ),
                             contentDescription = "Clear"
                         )

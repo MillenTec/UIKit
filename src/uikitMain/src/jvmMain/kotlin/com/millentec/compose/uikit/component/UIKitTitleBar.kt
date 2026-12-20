@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
@@ -37,7 +36,8 @@ import com.millentec.compose.uikit.symbols.builtin.systemui.Dismiss
 import com.millentec.compose.uikit.symbols.builtin.systemui.Maximize
 import com.millentec.compose.uikit.symbols.builtin.systemui.Windowize
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 fun FrameWindowScope.UIKitTitleBar(
@@ -94,7 +94,7 @@ fun FrameWindowScope.UIKitTitleBar(
                     Text(
                         text = it,
                         style = UIKitTypography.body,
-                        color = getUIKitColors().textFillColorPrimaryBrush
+                        color = UIKitColors.text.primary
                     )
                 }
             }
@@ -119,7 +119,7 @@ fun FrameWindowScope.UIKitTitleBar(
                     symbol = UIKitSymbols.graphic.HorizontalLine,
                     contentDescription = "Minimize",
                     style = UIKitButtonStyle.Ghost.copy(
-                        shape = RectangleShape
+                        shape = UIKitRectangleShape
                     ),
                     onClick = ::minimize
                 )
@@ -138,7 +138,7 @@ fun FrameWindowScope.UIKitTitleBar(
                     else
                         "To Window",
                     style = UIKitButtonStyle.Ghost.copy(
-                        shape = RectangleShape
+                        shape = UIKitRectangleShape
                     ),
                     onClick = ::toggleMaximize
                 )
@@ -147,18 +147,18 @@ fun FrameWindowScope.UIKitTitleBar(
             var isCloseHover by remember { mutableStateOf(false) }
             var isClosePressed by remember { mutableStateOf(false) }
             val buttonContentColor by animateColorAsState(
-                targetValue = if (isClosePressed || isCloseHover) UIKitColors.White
-                else getUIKitColors().textFillColorPrimaryBrush,
-                animationSpec = tween(getUIKitAnimate().transformFastDurationMillis, easing = LinearEasing)
+                targetValue = if (isClosePressed || isCloseHover) UIKitColors.basicColors.white.primary
+                else UIKitColors.text.primary,
+                animationSpec = tween(UIKitMotions.transformFast, easing = LinearEasing)
             )
             val buttonBackground by animateColorAsState(
                 targetValue = if (isClosePressed)
-                    getUIKitColors().errorRedColorPrimaryBrush.darken(0.15f)
+                    UIKitColors.semantics.negative.primary.darken(0.15f)
                 else if (isCloseHover)
-                    getUIKitColors().errorRedColorPrimaryBrush
-                else getUIKitColors().errorRedColorPrimaryBrush.copy(0f),
+                    UIKitColors.semantics.negative.primary
+                else UIKitColors.semantics.negative.primary.copy(0f),
                 animationSpec = tween(
-                    if (isClosePressed) getUIKitAnimate().transformFastDurationMillis
+                    if (isClosePressed) UIKitMotions.transformFast
                     else UIKitMotions.transformRegular,
                     easing = LinearEasing
                 )
@@ -175,11 +175,11 @@ fun FrameWindowScope.UIKitTitleBar(
                     contentDescription = "Minimize",
                     style = UIKitButtonStyle.Ghost.copy(
                         colors = UIKitButtonColors.default(
-                            background = buttonBackground,
-                            content = buttonContentColor
+                            surface = buttonBackground,
+                            text = buttonContentColor
                         ),
                         animateEnabled = false,
-                        shape = RectangleShape,
+                        shape = UIKitRectangleShape,
                         indication = null,
                         interaction = UIKitInteraction { isHover, isPress, _ ->
                             isClosePressed = isPress.value

@@ -82,7 +82,7 @@ fun UIKitGroupedCard(
     content: @Composable UIKitCardScope.() -> Unit
 ) {
     CompositionLocalProvider(LocalUIKitCardColors provides colors) {
-        CompositionLocalProvider(LocalBackSurface provides colors.surface) {
+        CompositionLocalProvider(LocalUIKitBackSurface provides UIKitBackSurfaceType.Solid(colors.surface)) {
             val scope = remember { UIKitCardScope() }
             Column(
                 modifier = modifier

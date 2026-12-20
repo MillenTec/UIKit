@@ -8,14 +8,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -23,9 +23,15 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
 import com.millentec.compose.uikit.foundation.UIKitHSVColor
+import com.millentec.compose.uikit.foundation.graphics.contentColor
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.toHsv
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitElevations
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.*
+import kotlin.math.ceil
 
 @Composable
 @Preview
@@ -58,7 +64,7 @@ fun UIKitHueSlider(
         contentAlignment = Alignment.CenterStart,
     ) {
         val density = LocalDensity.current
-        val uikitAnimate = getUIKitAnimate()
+        val uikitMotions = UIKitMotions
         val value = value.coerceIn(0f..360f)
         val valueChangeType = remember { mutableStateOf<UIKitSliderChangeType?>(null) }
 
@@ -105,7 +111,7 @@ fun UIKitHueSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -119,7 +125,7 @@ fun UIKitHueSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionMomentaryDurationMillis,
+                            uikitMotions.motionMomentary,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -129,7 +135,7 @@ fun UIKitHueSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -139,7 +145,7 @@ fun UIKitHueSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -212,11 +218,11 @@ fun UIKitHueSlider(
                         scaleX = thumbScaleAnimated,
                         scaleY = thumbScaleAnimated,
                     )
-                    .dropShadow(
-                        shadow = UIKitShadowMaterial.getMarginal(),
-                        shape = RoundedCornerShape(getUIKitShapes().circular)
+                    .shadowUIKit(
+                        shadow = UIKitElevations.shadowL1,
+                        shape = UIKitCircleShape
                     )
-                    .clip(RoundedCornerShape(getUIKitShapes().circular))
+                    .clip(UIKitCircleShape)
                     .background(Color.hsv(
                         hue = toValue(thumbOffsetAnimated.value).coerceIn(0f..360f),
                         saturation = saturationAnimated,
@@ -246,7 +252,8 @@ fun UIKitAlphaSlider(
         contentAlignment = Alignment.CenterStart,
     ) {
         val density = LocalDensity.current
-        val uikitAnimate = getUIKitAnimate()
+        val uikitMotions = UIKitMotions
+        val uikitColors = UIKitColors
         val value = value.coerceIn(0f..1f)
         val valueChangeType = remember { mutableStateOf<UIKitSliderChangeType?>(null) }
 
@@ -265,7 +272,7 @@ fun UIKitAlphaSlider(
         }
 
         val colorAnimated by animateColorAsState(
-            targetValue = if (enabled) color else getUIKitColors().lineFillColorDisabled,
+            targetValue = if (enabled) color else UIKitColors.stroke.disabled,
             animationSpec = tween(UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
@@ -288,7 +295,7 @@ fun UIKitAlphaSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -302,7 +309,7 @@ fun UIKitAlphaSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionMomentaryDurationMillis,
+                            uikitMotions.motionMomentary,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -312,7 +319,7 @@ fun UIKitAlphaSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -322,7 +329,7 @@ fun UIKitAlphaSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = toOffset(value),
                         animationSpec = tween(
-                            uikitAnimate.motionFastDurationMillis,
+                            uikitMotions.motionFast,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -359,6 +366,10 @@ fun UIKitAlphaSlider(
                         trackInteraction
                     } else Modifier)
             ) {
+                checkerboard(
+                    blockSize = 4.dp,
+                    color = Pair(uikitColors.surface.background, uikitColors.surface.top)
+                )
                 drawLine(
                     brush = Brush.horizontalGradient(
                         colors = listOf(
@@ -390,12 +401,12 @@ fun UIKitAlphaSlider(
                         scaleX = thumbScaleAnimated,
                         scaleY = thumbScaleAnimated,
                     )
-                    .dropShadow(
-                        shadow = UIKitShadowMaterial.getMarginal(),
-                        shape = RoundedCornerShape(getUIKitShapes().circular)
+                    .shadowUIKit(
+                        shadow = UIKitElevations.shadowL1,
+                        shape = UIKitCircleShape
                     )
-                    .clip(RoundedCornerShape(getUIKitShapes().circular))
-                    .background(UIKitColors.getLight().contentFillColorPrimaryBrush)
+                    .clip(UIKitCircleShape)
+                    .background(UIKitColors.basicColors.white.primary)
                     .then(if (enabled) {
                         thumbInteraction
                     } else Modifier)
@@ -413,20 +424,20 @@ fun UIKitSVPlane(
     value: Float = 1f,
     onValueChange: (UIKitColorSV) -> Unit,
     thumbSize: Dp = 12.dp,
-    cornerRadius: Dp = getUIKitShapes().rightAngle,
-    shadowEnabled: Boolean = false,
+    shape: UIKitShape = UIKitRectangleShape,
 ) {
     BoxWithConstraints(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .aspectRatio(1f)
             .padding(
                 bottom = thumbSize,
                 end = thumbSize
-            ),
+            )
+            .then(modifier),
         contentAlignment = Alignment.Center
     ) {
-        val uikitAnimate = getUIKitAnimate()
+        val uikitMotions = UIKitMotions
         val hue = hue.coerceIn(0f..360f)
         val saturation = saturation.coerceIn(0f..1f)
         val value = value.coerceIn(0f..1f)
@@ -463,7 +474,7 @@ fun UIKitSVPlane(
             if (animatedTransitionEnable.value) {
                 offsetAnimated.animateTo(
                     targetValue = toOffset(saturation, value),
-                    animationSpec = tween(uikitAnimate.motionFastDurationMillis, easing = FastOutSlowInEasing)
+                    animationSpec = tween(uikitMotions.motionFast, easing = FastOutSlowInEasing)
                 )
                 animatedTransitionEnable.value = false
             } else {
@@ -514,11 +525,7 @@ fun UIKitSVPlane(
                                 }
                             )
                         } else Modifier)
-                .dropShadow(
-                    shadow = UIKitShadowMaterial.getMarginal(),
-                    shape = RoundedCornerShape(cornerRadius)
-                )
-                .clip(RoundedCornerShape(cornerRadius))
+                .clip(shape)
                 .fillMaxSize()
                 .aspectRatio(1f)
         ) {
@@ -554,12 +561,12 @@ fun UIKitSVPlane(
                 if (enabled) {
                     thumbSaturationAnimated.animateTo(
                         targetValue = saturationCurrent,
-                        animationSpec = tween(uikitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                        animationSpec = tween(uikitMotions.transformRegular, easing = LinearEasing)
                     )
                 } else {
                     thumbSaturationAnimated.animateTo(
                         targetValue = 0f,
-                        animationSpec = tween(uikitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                        animationSpec = tween(uikitMotions.transformRegular, easing = LinearEasing)
                     )
                 }
             }
@@ -568,32 +575,54 @@ fun UIKitSVPlane(
                 thumbSaturationAnimated.snapTo(saturationCurrent)
             }
 
+            val thumbColorRgb = remember(hue, thumbSaturationAnimated.value, currentSV.value.value) { Color.hsv(
+                hue = hue,
+                saturation = thumbSaturationAnimated.value,
+                value = currentSV.value.value
+            ) }
+            val borderColorAnimated = animateColorAsState(
+                targetValue = thumbColorRgb.contentColor(),
+                animationSpec = tween(UIKitMotions.transformFast, easing = LinearEasing)
+            )
             Box(
                 modifier = Modifier
                     .offset(
                         x = offsetAnimated.value.x,
                         y = offsetAnimated.value.y
                     )
-                    .then(if (shadowEnabled) {
-                        Modifier.dropShadow(
-                            shadow = UIKitShadowMaterial.getMarginal(),
-                            shape = RoundedCornerShape(getUIKitShapes().circular)
-                        )
-                    } else Modifier)
-                    .clip(RoundedCornerShape(getUIKitShapes().circular))
+                    .clip(UIKitCircleShape)
                     .size(thumbSize)
-                    .background(
-                        Color.hsv(
-                            hue = hue,
-                            saturation = thumbSaturationAnimated.value,
-                            value = currentSV.value.value
-                        )
-                    )
+                    .background(thumbColorRgb)
                     .border(
                         width = 0.5.dp,
-                        color = getUIKitColors().lineFillColorPrimaryBrush,
-                        shape = RoundedCornerShape(getUIKitShapes().circular)
+                        color = borderColorAnimated.value,
+                        shape = UIKitCircleShape
                     )
+            )
+        }
+    }
+}
+
+private fun DrawScope.checkerboard(
+    blockSize: Dp = 8.dp,
+    color: Pair<Color, Color>,
+) {
+    val size = blockSize.toPx()
+    val vertical = ceil(this.size.height / size).toInt()
+    val horizontal = ceil(this.size.width / size).toInt()
+
+    for (v in 0..vertical) {
+        val x = v * size
+        val vn = v % 2
+
+        for (h in 0..horizontal) {
+            val y = h * size
+            val hn = h % 2
+
+            drawRect(
+                topLeft = Offset(x, y),
+                size = Size(size, size),
+                color = if ((vn + hn) % 2 == 0) color.first else color.second
             )
         }
     }
@@ -607,13 +636,21 @@ fun UIKitHSVColorPicker(
     onColorChange: (UIKitHSVColor) -> Unit,
     hasColorPreviewBox: Boolean = true,
     hasAlphaSlider: Boolean = true,
-    colorPreviewBoxBackground: Color = getUIKitColors().contentFillColorPrimaryBrush
+    colorPreviewBoxBackground: (DrawScope.() -> Unit)? = null
 ) {
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        val uiKitAnimate = getUIKitAnimate()
+        val uiKitMotions = UIKitMotions
+        val uikitColors = UIKitColors
+        val colorPreviewBoxBackground = colorPreviewBoxBackground ?: {
+            checkerboard(
+                blockSize = 8.dp,
+                color = Pair(uikitColors.surface.background, uikitColors.surface.top)
+            )
+        }
+
         val hue = remember { mutableStateOf(color.hue) }
         val svPlaneThumbSize = 12.dp
         val colorSv = remember { mutableStateOf(UIKitColorSV(
@@ -659,8 +696,7 @@ fun UIKitHSVColorPicker(
                     colorSv.value = it
                 },
                 thumbSize = svPlaneThumbSize,
-                cornerRadius = getUIKitShapes().smallRounded,
-                shadowEnabled = true
+                shape = UIKitShapes.small
             )
 
             if (hasColorPreviewBox) {
@@ -676,7 +712,7 @@ fun UIKitHSVColorPicker(
                 LaunchedEffect(enabled) {
                     colorPreviewSaturationAnimated.animateTo(
                         targetValue = if (enabled) colorSv.value.saturation else 0f,
-                        animationSpec = tween(uiKitAnimate.transformRegularDurationMillis, easing = LinearEasing)
+                        animationSpec = tween(uiKitMotions.transformRegular, easing = LinearEasing)
                     )
                 }
 
@@ -690,25 +726,28 @@ fun UIKitHSVColorPicker(
                             end = svPlaneThumbSize / 2,
                             top = svPlaneThumbSize / 2
                         )
-                        .dropShadow(
-                            shadow = UIKitShadowMaterial.getMarginal(),
-                            shape = RoundedCornerShape(getUIKitShapes().regularRounded)
-                        )
-                        .clip(RoundedCornerShape(getUIKitShapes().regularRounded))
+                        .border(1.dp, UIKitSystemColors.controlBorderColor)
+                        .clip(UIKitShapes.regular)
                         .height(
                             svPlaneSize.value.height.dp / LocalDensity.current.density - svPlaneThumbSize,
                         )
                         .width(48.dp)
-                        .background(colorPreviewBoxBackground)
-                        .background(
-                            Color.hsv(
+                ) {
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                    ) {
+                        colorPreviewBoxBackground()
+                        drawRect(
+                            color = Color.hsv(
                                 hue = hue.value,
                                 saturation = colorPreviewSaturationAnimated.value,
                                 value = colorSv.value.value,
                                 alpha = alpha.value
                             )
                         )
-                )
+                    }
+                }
             }
         }
 

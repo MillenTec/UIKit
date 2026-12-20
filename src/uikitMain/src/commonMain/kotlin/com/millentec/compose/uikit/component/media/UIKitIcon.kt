@@ -32,7 +32,7 @@ import com.millentec.compose.uikit.symbols.builtin.systemui.Bluetooth
 import com.millentec.compose.uikit.symbols.draw.UIKitPathDrawType
 import com.millentec.compose.uikit.symbols.draw.UIKitPathNode
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.UIKitColors
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -44,7 +44,7 @@ private fun Preview() {
 //            .size(100.dp),
         symbol = UIKitSymbols.systemUI.Bluetooth,
         contentDescription = "AddCircle",
-        symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().highlightColorPrimaryBrush)
+        symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.accent.primary)
     )
 }
 
@@ -65,7 +65,7 @@ private fun UIKitIconSample() {
             .size(32.dp),
         symbol = UIKitSymbols.systemUI.Bluetooth,
         contentDescription = "Volume",
-        symbolStyle = UIKitSymbolStyle.Hierarchical(getUIKitColors().highlightColorPrimaryBrush),
+        symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.accent.primary),
         symbolEffect = UIKitSymbolEffect()
             .visibleEffect(true)
     )
@@ -764,7 +764,7 @@ data class UIKitSymbolOptions(
          */
         @Composable
         fun default(
-            symbolStyle: UIKitSymbolStyle = UIKitSymbolStyle.Monochrome(getUIKitColors().textFillColorPrimaryBrush),
+            symbolStyle: UIKitSymbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.text.primary),
             symbolEffect: UIKitSymbolEffect? = null,
             weight: Float = 1f,
         ): UIKitSymbolOptions {
@@ -799,7 +799,7 @@ fun UIKitIcon(
     modifier: Modifier = Modifier,
     symbol: UIKitSymbol,
     contentDescription: String?,
-    symbolStyle: UIKitSymbolStyle = UIKitSymbolStyle.Monochrome(getUIKitColors().textFillColorPrimaryBrush),
+    symbolStyle: UIKitSymbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.text.primary),
     symbolEffect: UIKitSymbolEffect? = null,
     weight: Float = 1f,
 ) {

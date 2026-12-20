@@ -14,13 +14,11 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -31,11 +29,13 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
 import com.millentec.compose.uikit.component.input.UIKitSliderChangeType.*
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.UIKitShadowMaterial
-import com.millentec.compose.uikit.theme.getUIKitAnimate
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitShapes
+import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitElevations
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitMotions
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -82,25 +82,26 @@ private fun Preview() {
 
 data class UIKitSliderColors(
     val thumb: Color,
-    val thumbDisabled: Color,
     val activeTrack: Color,
     val inactiveTrack: Color,
+    val tick: Color,
+    val thumbDisabled: Color,
     val activeTrackDisabled: Color,
     val inactiveTrackDisabled: Color,
-    val tick: Color,
     val tickDisabled: Color,
 ) {
     companion object {
         @Composable
+        @ReadOnlyComposable
         fun default(
             thumb: Color = Color.White,
-            thumbDisabled: Color = getUIKitColors().contentFillColorBrushDisabled,
-            activeTrack: Color = getUIKitColors().highlightColorPrimaryBrush,
-            inactiveTrack: Color = getUIKitColors().contentFillColorTertiaryBrush,
-            activeTrackDisabled: Color = getUIKitColors().lineFillColorDisabled,
-            inactiveTrackDisabled: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            tick: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            tickDisabled: Color = getUIKitColors().lineFillColorDisabled
+            activeTrack: Color = UIKitSystemColors.controlAccentColor,
+            inactiveTrack: Color = UIKitColors.surface.top,
+            tick: Color = UIKitColors.stroke.primary,
+            thumbDisabled: Color = UIKitSystemColors.controlDisabledColor,
+            activeTrackDisabled: Color = UIKitColors.stroke.disabled,
+            inactiveTrackDisabled: Color = UIKitColors.stroke.primary,
+            tickDisabled: Color = UIKitColors.stroke.disabled
         ) = UIKitSliderColors(
             thumb = thumb,
             thumbDisabled = thumbDisabled,
@@ -376,7 +377,7 @@ fun UIKitSlider(
         }
 
         val density = LocalDensity.current
-        val uikitAnimate = getUIKitAnimate()
+        val uikitMotions = UIKitMotions
         val valueChangeType = remember { mutableStateOf<UIKitSliderChangeType?>(null) }
 
         val thumbColorAnimated by animateColorAsState(
@@ -445,7 +446,7 @@ fun UIKitSlider(
                     thumbOffsetAnimated.animateTo(
                         targetValue = targetOffset,
                         animationSpec = tween(
-                            uikitAnimate.motionMomentaryDurationMillis,
+                            uikitMotions.motionMomentary,
                             easing = FastOutSlowInEasing
                         )
                     )
@@ -456,7 +457,7 @@ fun UIKitSlider(
                 thumbOffsetAnimated.animateTo(
                     targetValue = targetOffset,
                     animationSpec = tween(
-                        uikitAnimate.motionFastDurationMillis,
+                        uikitMotions.motionFast,
                         easing = FastOutSlowInEasing
                     )
                 )
@@ -655,11 +656,11 @@ fun UIKitSlider(
                         scaleX = thumbScaleAnimated
                         scaleY = thumbScaleAnimated
                     }
-                    .dropShadow(
-                        shadow = UIKitShadowMaterial.getMarginal(),
-                        shape = RoundedCornerShape(getUIKitShapes().circular)
+                    .shadowUIKit(
+                        shadow = UIKitElevations.shadowL1,
+                        shape = UIKitCircleShape
                     )
-                    .clip(RoundedCornerShape(getUIKitShapes().circular))
+                    .clip(UIKitCircleShape)
                     .drawBehind {
                         drawRect(thumbColorAnimated)
                     }

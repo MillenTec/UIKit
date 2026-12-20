@@ -25,6 +25,9 @@ import com.millentec.compose.uikit.foundation.graphics.acrylicMaterialSource
 import com.millentec.compose.uikit.foundation.graphics.rememberAcrylicMaterialState
 import com.millentec.compose.uikit.foundation.helper.onClickOutside
 import com.millentec.compose.uikit.theme.UIKitColors
+import com.millentec.compose.uikit.theme.UIKitMaterials
+import com.millentec.compose.uikit.theme.token.UIKitRectangleShape
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
 
 @Composable
 @Preview
@@ -35,7 +38,7 @@ private fun Preview() {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(UIKitColors.Blue)
+                .background(UIKitColors.basicColors.blue.primary)
                 .acrylicMaterialSource(acrylicMaterialsState)
         ) {
             UIKitPopup(
@@ -44,7 +47,11 @@ private fun Preview() {
             ) {
                 Box(
                     modifier = Modifier
-                        .acrylicMaterial(acrylicMaterialsState)
+                        .acrylicMaterial(
+                            state = acrylicMaterialsState,
+                            acrylicMaterial = UIKitMaterials.regular,
+                            shape = UIKitRectangleShape
+                        )
                         .padding(UIKitSpacing.mediumSpacing)
                 ) {
                     Text("Hello World!")

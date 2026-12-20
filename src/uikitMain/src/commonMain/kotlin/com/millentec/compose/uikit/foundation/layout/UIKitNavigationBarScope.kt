@@ -14,20 +14,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
+import com.millentec.compose.uikit.component.input.LocalUIKitNavigationBarColors
 import com.millentec.compose.uikit.component.media.UIKitIcon
 import com.millentec.compose.uikit.symbols.UIKitImageVectorSymbol
 import com.millentec.compose.uikit.symbols.UIKitSymbol
 import com.millentec.compose.uikit.symbols.animate.UIKitSymbolEffect
 import com.millentec.compose.uikit.symbols.animate.bounceEffect
 import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
-import com.millentec.compose.uikit.theme.getUIKitColors
+import com.millentec.compose.uikit.theme.LocalUIKitBackSurface
+import com.millentec.compose.uikit.theme.UIKitBackSurfaceType
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitTypography
 
 class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     @Composable
     fun Text(
         text: String,
-        color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        colorChecked: Color = getUIKitColors().highlightColorPrimaryBrush
+        color: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackText
+        },
+        colorChecked: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialSelectedText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackSelectedText
+        },
     ) {
         add(object : UIKitCheckableItem() {
             @Composable
@@ -56,8 +66,14 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     @Composable
     fun Icon(
         symbol: UIKitSymbol,
-        color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        colorChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
+        color: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackText
+        },
+        colorChecked: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialSelectedText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackSelectedText
+        },
         contentDescription: String?,
     ) {
         add(object : UIKitCheckableItem() {
@@ -104,8 +120,14 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     @Composable
     fun Icon(
         icon: ImageVector,
-        color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        colorChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
+        color: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackText
+        },
+        colorChecked: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialSelectedText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackSelectedText
+        },
         contentDescription: String?,
     ) {
         Icon(
@@ -120,8 +142,14 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     fun TextWithIcon(
         text: String,
         symbol: UIKitSymbol,
-        color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        colorChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
+        color: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackText
+        },
+        colorChecked: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialSelectedText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackSelectedText
+        },
         contentDescription: String? = text,
     ) {
         add(object : UIKitCheckableItem() {
@@ -183,8 +211,14 @@ class UIKitNavigationBarScope : UIKitItemScope<UIKitCheckableItem>() {
     fun TextWithIcon(
         text: String,
         icon: ImageVector,
-        color: Color = getUIKitColors().textFillColorPrimaryBrush,
-        colorChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
+        color: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackText
+        },
+        colorChecked: Color = when (LocalUIKitBackSurface.current) {
+            is UIKitBackSurfaceType.Material -> LocalUIKitNavigationBarColors.current.materialSelectedText
+            is UIKitBackSurfaceType.Solid -> LocalUIKitNavigationBarColors.current.fallbackSelectedText
+        },
         contentDescription: String? = text,
     ) {
         TextWithIcon(

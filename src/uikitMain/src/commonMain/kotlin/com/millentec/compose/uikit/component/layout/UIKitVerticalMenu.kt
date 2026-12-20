@@ -4,6 +4,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -93,7 +94,7 @@ data class UIKitMenuColors(
     }
 }
 
-val LocalUIKitMenuColors = compositionLocalOf<UIKitMenuColors> { error("No UIKitMenu control provides it.") }
+val LocalUIKitMenuColors = staticCompositionLocalOf <UIKitMenuColors> { error("No UIKitMenu control provides it.") }
 
 @Composable
 fun UIKitVerticalMenu(
@@ -102,6 +103,7 @@ fun UIKitVerticalMenu(
     minWidth: Dp = 200.dp,
     colors: UIKitMenuColors = UIKitMenuColors.default(),
     shape: UIKitShape = UIKitShapes.card,
+    border: Dp? = null,
     acrylicEnabled: Boolean = false,
     acrylicMaterial: UIKitAcrylicMaterial? = null,
     acrylicState: UIKitAcrylicMaterialState? = null,
@@ -113,6 +115,9 @@ fun UIKitVerticalMenu(
             modifier = modifier
                 .clip(shape)
                 .background(colors.surface)
+                .then(if (border != null) {
+                    Modifier.border(border, colors.border)
+                } else Modifier)
                 .defaultMinSize(minWidth = minWidth)
                 .width(IntrinsicSize.Max)
                 .then(

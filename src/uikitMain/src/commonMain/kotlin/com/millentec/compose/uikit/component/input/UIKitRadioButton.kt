@@ -10,8 +10,8 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,18 +21,19 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitLight
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.UIKitTheme
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(
-        IUIKitTheme(
-            colors = UIKitColors.getLight()
-        )
-    ) {
+    UIKitTheme(UIKitLight) {
         Column(
-            Modifier.background(getUIKitColors().contentFillColorPrimaryBrush)
+            Modifier.background(UIKitSystemColors.applicationBackgroundColor)
         ) {
             UIKitRadioButton(
                 selected = false,
@@ -73,11 +74,12 @@ data class UIKitRadioButtonColors(
 ) {
     companion object {
         @Composable
+        @ReadOnlyComposable
         fun default(
-            selected: Color = getUIKitColors().highlightColorPrimaryBrush,
-            unselected: Color = getUIKitColors().contentFillColorTertiaryBrush,
-            selectedDisabled: Color = getUIKitColors().lineFillColorDisabled,
-            unselectedDisable: Color = getUIKitColors().lineFillColorDisabled
+            selected: Color = UIKitSystemColors.controlAccentColor,
+            unselected: Color = UIKitSystemColors.controlSurfaceColor,
+            selectedDisabled: Color = UIKitSystemColors.controlDisabledColor,
+            unselectedDisable: Color = UIKitSystemColors.controlDisabledColor
         ) = UIKitRadioButtonColors(
             selected = selected,
             unselected = unselected,
@@ -110,12 +112,12 @@ fun UIKitRadioButton(
 
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().circular))
+                .clip(UIKitCircleShape)
                 .size(size)
                 .border(
                     width = 1.dp,
                     color = colorAnimated,
-                    shape = RoundedCornerShape(getUIKitShapes().circular)
+                    shape = UIKitCircleShape
                 )
                 .clickableUIKit(
                     enabled = enabled && !selected,
@@ -144,7 +146,7 @@ fun UIKitRadioButton(
                     modifier = Modifier
                         .padding(UIKitSpacing.smallSpacing)
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(getUIKitShapes().circular))
+                        .clip(UIKitCircleShape)
                         .background(colorAnimated)
                 )
             }

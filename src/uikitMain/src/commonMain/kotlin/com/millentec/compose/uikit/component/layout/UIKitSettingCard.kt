@@ -23,10 +23,12 @@ import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Apps
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.ChevronArrowRight
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Tools
-import com.millentec.compose.uikit.theme.LocalBackSurface
+import com.millentec.compose.uikit.theme.LocalUIKitBackSurface
+import com.millentec.compose.uikit.theme.UIKitBackSurfaceType
 import com.millentec.compose.uikit.theme.UIKitElevations
 import com.millentec.compose.uikit.theme.UIKitSystemColors
 import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
+import com.millentec.compose.uikit.theme.token.UIKitRoundedCornerShape
 import com.millentec.compose.uikit.theme.token.UIKitSpacing
 import com.millentec.compose.uikit.theme.token.UIKitTypography
 
@@ -89,7 +91,7 @@ fun UIKitSettingCard(
             modifier = Modifier
                 .then(if (shadowEnabled) {
                     Modifier.shadowUIKit(
-                        shape = RoundedCornerShape(cornerRadius),
+                        shape = UIKitRoundedCornerShape(cornerRadius),
                         shadow = UIKitElevations.shadowL1
                     )
                 } else Modifier)
@@ -163,7 +165,7 @@ fun UIKitSettingCard(
             modifier = Modifier
                 .then(if (shadowEnabled) {
                     Modifier.shadowUIKit(
-                        shape = RoundedCornerShape(cornerRadius),
+                        shape = UIKitRoundedCornerShape(cornerRadius),
                         shadow = UIKitElevations.shadowL1
                     )
                 } else Modifier)
@@ -196,7 +198,7 @@ fun UIKitSettingCard(
 
             Spacer(Modifier.height(UIKitSpacing.basicSpacing))
 
-            CompositionLocalProvider(LocalBackSurface provides background) {
+            CompositionLocalProvider(LocalUIKitBackSurface provides UIKitBackSurfaceType.Solid(background)) {
                 Column(
                     content = content
                 )

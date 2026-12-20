@@ -220,7 +220,7 @@ fun UIKitAdaptiveCornerContainer(
                 .padding(state.margins)
                 .then(if (shadow != null)
                     Modifier.shadowUIKit(
-                        shape = RoundedCornerShape(state.cornerRadius),
+                        shape = UIKitRoundedCornerShape(state.cornerRadius),
                         shadow = shadow
                     ) else Modifier)
                 .clickableUIKit(
@@ -228,7 +228,7 @@ fun UIKitAdaptiveCornerContainer(
                     enabled = clickable,
                     indication = indication,
                     interaction = interaction,
-                    shape = RoundedCornerShape(state.cornerRadius)
+                    shape = UIKitRoundedCornerShape(state.cornerRadius)
                 )
                 .then(if (state.fillWidth) Modifier.fillMaxWidth() else Modifier.width(state.width))
                 .then(if (state.fillHeight) Modifier.fillMaxHeight() else Modifier.height(state.height))
@@ -238,7 +238,7 @@ fun UIKitAdaptiveCornerContainer(
                     Modifier.acrylicMaterial(
                         state = acrylicState,
                         acrylicMaterial = acrylicMaterial,
-                        shape = RoundedCornerShape(state.cornerRadius),
+                        shape = UIKitRoundedCornerShape(state.cornerRadius),
                         enabled = acrylicEnabled
                     )
                 } else Modifier)

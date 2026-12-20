@@ -279,7 +279,7 @@ fun FluentIcons.AnimatableIcons.AddCircleFilled(
         animationSpec = tween(
             UIKitMotions.transformRegular,
             easing = LinearEasing,
-            delayMillis = if (state == UIKitAddCircleAnimateState.Success) (getUIKitAnimate().motionFastDurationMillis / 1.5f).toInt() else 0
+            delayMillis = if (state == UIKitAddCircleAnimateState.Success) (UIKitMotions.motionFast / 1.5f).toInt() else 0
         )
     )
 

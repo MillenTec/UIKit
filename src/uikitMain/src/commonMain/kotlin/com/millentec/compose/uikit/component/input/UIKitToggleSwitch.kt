@@ -5,11 +5,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,14 +18,18 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
-import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.UIKitComponentsTheme
+import com.millentec.compose.uikit.theme.UIKitLight
+import com.millentec.compose.uikit.theme.UIKitTheme
+import com.millentec.compose.uikit.theme.token.UIKitCircleShape
+import com.millentec.compose.uikit.theme.token.UIKitMotions
+import com.millentec.compose.uikit.theme.token.UIKitShape
+import com.millentec.compose.uikit.theme.token.UIKitSpacing
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(IUIKitTheme(
-        colors = UIKitColors.getLight()
-    )) {
+    UIKitTheme(UIKitLight) {
         Column {
             UIKitToggleSwitch(
                 checked = false,
@@ -57,38 +57,48 @@ private fun Preview() {
 }
 
 data class UIKitToggleSwitchColors(
-    val background: Color,
-    val backgroundDisabled: Color,
-    val backgroundChecked: Color,
-    val border: Color,
-    val borderDisabled: Color,
-    val borderChecked: Color,
+    val surface: Color,
     val thumb: Color,
-    val thumbDisabled: Color,
+    val border: Color,
+    val surfaceChecked: Color,
+    val borderChecked: Color,
     val thumbChecked: Color,
+    val surfaceDisabled: Color,
+    val thumbDisabled: Color,
+    val borderDisabled: Color,
+    val surfaceCheckedDisabled: Color,
+    val thumbCheckedDisabled: Color,
+    val borderCheckedDisabled: Color
 ) {
     companion object {
         @Composable
+        @ReadOnlyComposable
         fun default(
-            background: Color = getUIKitColors().contentFillColorSecondaryBrush,
-            backgroundDisabled: Color = getUIKitColors().contentFillColorBrushDisabled,
-            backgroundChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
-            border: Color = getUIKitColors().lineFillColorPrimaryBrush,
-            borderDisabled: Color = getUIKitColors().lineFillColorDisabled,
-            borderChecked: Color = getUIKitColors().highlightColorPrimaryBrush,
-            thumb: Color = getUIKitColors().contentFillColorFourthBrush,
-            thumbDisabled: Color = getUIKitColors().lineFillColorDisabled,
-            thumbChecked: Color = UIKitColors.White
+            surface: Color = UIKitComponentsTheme.toggle.surface,
+            thumb: Color = UIKitComponentsTheme.toggle.thumb,
+            border: Color = UIKitComponentsTheme.toggle.border,
+            surfaceChecked: Color = UIKitComponentsTheme.toggle.surfaceChecked,
+            thumbChecked: Color = UIKitComponentsTheme.toggle.thumbChecked,
+            borderChecked: Color = UIKitComponentsTheme.toggle.borderChecked,
+            surfaceDisabled: Color = UIKitComponentsTheme.toggle.surfaceDisabled,
+            thumbDisabled: Color = UIKitComponentsTheme.toggle.thumbDisabled,
+            borderDisabled: Color = UIKitComponentsTheme.toggle.borderDisabled,
+            surfaceCheckedDisabled: Color = UIKitComponentsTheme.toggle.surfaceCheckedDisabled,
+            thumbCheckedDisabled: Color = UIKitComponentsTheme.toggle.thumbCheckedDisabled,
+            borderCheckedDisabled: Color = UIKitComponentsTheme.toggle.borderCheckedDisabled
         ) = UIKitToggleSwitchColors(
-            background = background,
-            backgroundDisabled = backgroundDisabled,
-            backgroundChecked = backgroundChecked,
-            border = border,
-            borderDisabled = borderDisabled,
-            borderChecked = borderChecked,
+            surface = surface,
             thumb = thumb,
+            border = border,
+            surfaceChecked = surfaceChecked,
+            thumbChecked = thumbChecked,
+            borderChecked = borderChecked,
+            surfaceDisabled = surfaceDisabled,
             thumbDisabled = thumbDisabled,
-            thumbChecked = thumbChecked
+            borderDisabled = borderDisabled,
+            surfaceCheckedDisabled = surfaceCheckedDisabled,
+            thumbCheckedDisabled = thumbCheckedDisabled,
+            borderCheckedDisabled = borderCheckedDisabled
         )
     }
 }
@@ -97,6 +107,7 @@ data class UIKitToggleSwitchColors(
 fun UIKitToggleSwitch(
     modifier: Modifier = Modifier,
     size: DpSize = DpSize(48.dp, 24.dp),
+    shape: UIKitShape = UIKitCircleShape,
     enabled: Boolean = true,
     checked: Boolean,
     colors: UIKitToggleSwitchColors = UIKitToggleSwitchColors.default(),
@@ -107,18 +118,18 @@ fun UIKitToggleSwitch(
         contentAlignment = Alignment.Center,
     ) {
         val backgroundColorAnimated by animateColorAsState(
-            targetValue = if (!enabled) colors.backgroundDisabled else if (checked) colors.backgroundChecked else colors.background,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+            targetValue = if (!enabled) colors.surfaceDisabled else if (checked) colors.surfaceChecked else colors.surface,
+            animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val thumbColorAnimated by animateColorAsState(
             targetValue = if (!enabled) colors.thumbDisabled else if (checked) colors.thumbChecked else colors.thumb,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformFastDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+            animationSpec = tween(if (enabled) UIKitMotions.transformFast else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val borderColorAnimated by animateColorAsState(
             targetValue = if (!enabled) colors.borderDisabled else if (checked) colors.borderChecked else colors.border,
-            animationSpec = tween(if (enabled) getUIKitAnimate().transformMomentaryDurationMillis else UIKitMotions.transformRegular, easing = LinearEasing)
+            animationSpec = tween(if (enabled) UIKitMotions.transformMomentary else UIKitMotions.transformRegular, easing = LinearEasing)
         )
 
         val thumbSizeUnchecked = size.height - UIKitSpacing.basicSpacing
@@ -126,7 +137,7 @@ fun UIKitToggleSwitch(
 
         val thumbSizeAnimated by animateDpAsState(
             targetValue = if (checked) thumbSizeChecked else thumbSizeUnchecked,
-            animationSpec = tween(getUIKitAnimate().motionFastDurationMillis, easing = FastOutSlowInEasing)
+            animationSpec = tween(UIKitMotions.motionFast, easing = FastOutSlowInEasing)
         )
 
         val thumbOffsetUnchecked = UIKitSpacing.basicSpacing / 2
@@ -137,23 +148,23 @@ fun UIKitToggleSwitch(
             typeConverter = Dp.VectorConverter
         ) }
 
-        val uikitAnimate = getUIKitAnimate()
+        val uikitMotions = UIKitMotions
         LaunchedEffect(checked) {
             thumbOffsetAnimated.animateTo(
                 if (checked) thumbOffsetChecked else thumbOffsetUnchecked,
-                animationSpec = spring(dampingRatio = uikitAnimate.standardSpringDampingRatio, stiffness = uikitAnimate.standardSpringStiffness)
+                animationSpec = spring(dampingRatio = uikitMotions.regularSpringDampingRatio, stiffness = uikitMotions.regularSpringStiffness)
             )
         }
 
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(getUIKitShapes().circular))
+                .clip(shape)
                 .size(size)
                 .background(backgroundColorAnimated)
                 .border(
                     width = 1.dp,
                     color = borderColorAnimated,
-                    shape = RoundedCornerShape(getUIKitShapes().circular)
+                    shape = shape
                 )
                 .clickableUIKit(
                     enabled = enabled,
@@ -166,7 +177,7 @@ fun UIKitToggleSwitch(
             Box(
                 modifier = Modifier
                     .offset { IntOffset((thumbOffsetAnimated.value).roundToPx(), 0) }
-                    .clip(RoundedCornerShape(getUIKitShapes().circular))
+                    .clip(shape)
                     .size(thumbSizeAnimated)
                     .drawBehind {
                         drawRect(thumbColorAnimated)

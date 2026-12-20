@@ -432,9 +432,9 @@ fun FluentIcons.AnimatableIcons.ArrowCircle(
             easing = LinearEasing,
             delayMillis = when(state) {
                 Running -> 0
-                Success -> getUIKitAnimate().motionFastDurationMillis
+                Success -> UIKitMotions.motionFast
                 Stopped -> 0
-                Error -> getUIKitAnimate().motionFastDurationMillis
+                Error -> UIKitMotions.motionFast
             }
         )
     )

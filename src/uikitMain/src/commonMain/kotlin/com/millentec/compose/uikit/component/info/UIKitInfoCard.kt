@@ -3,47 +3,44 @@ package com.millentec.compose.uikit.component.info
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.millentec.compose.uikit.component.info.UIKitInfoCardType.*
+import com.millentec.compose.uikit.component.media.UIKitIcon
+import com.millentec.compose.uikit.component.media.UIKitSymbolOptions
+import com.millentec.compose.uikit.foundation.graphics.shadowUIKit
 import com.millentec.compose.uikit.foundation.helper.UIKitInteraction
+import com.millentec.compose.uikit.foundation.helper.asGlyphSize
 import com.millentec.compose.uikit.foundation.helper.clickableUIKit
 import com.millentec.compose.uikit.foundation.isDesktopOS
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
-import com.millentec.compose.uikit.icons.fluenticons.filled.dp20.checkmarkCircle
-import com.millentec.compose.uikit.icons.fluenticons.filled.dp20.dismissCircle
-import com.millentec.compose.uikit.icons.fluenticons.filled.dp20.info
-import com.millentec.compose.uikit.icons.fluenticons.filled.dp20.warning
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Dismiss
-import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.info
+import com.millentec.compose.uikit.symbols.UIKitSymbol
+import com.millentec.compose.uikit.symbols.draw.UIKitSymbolStyle
 import com.millentec.compose.uikit.theme.*
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
 private fun Preview() {
-    UIKitThemeHost(IUIKitTheme(
-        colors = UIKitColors.getLight()
-    )) {
+    UIKitTheme(UIKitLight) {
         Column(
             modifier = Modifier
-                .background(getUIKitColors().contentFillColorPrimaryBrush)
+                .background(UIKitSystemColors.applicationBackgroundColor)
                 .padding(UIKitSpacing.mediumSpacing)
         ) {
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
-                type = Info,
-                title = "Info",
+                style = UIKitInfoCardStyle.Info,
+                header = "Info",
                 body = "This the body."
             )
 
@@ -51,8 +48,8 @@ private fun Preview() {
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
-                type = HighlightInfo,
-                title = "Highlight Info",
+                style = UIKitInfoCardStyle.Accent,
+                header = "Highlight Info",
                 body = "This the body."
             )
 
@@ -60,8 +57,8 @@ private fun Preview() {
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
-                type = Success,
-                title = "Success",
+                style = UIKitInfoCardStyle.Success,
+                header = "Success",
                 body = "This the body."
             )
 
@@ -69,8 +66,8 @@ private fun Preview() {
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
-                type = Warning,
-                title = "Warning",
+                style = UIKitInfoCardStyle.Warning,
+                header = "Warning",
                 body = "This the body."
             )
 
@@ -78,62 +75,125 @@ private fun Preview() {
 
             UIKitInfoCard(
                 modifier = Modifier.fillMaxWidth(),
-                type = Error,
-                title = "Error",
+                style = UIKitInfoCardStyle.Error,
+                header = "Error",
                 body = "This the body."
             )
         }
     }
 }
 
-enum class UIKitInfoCardType {
-    Info,
-    HighlightInfo,
-    Warning,
-    Success,
-    Error
+data class UIKitInfoCardStyle(
+    val surface: Color,
+    val header: Color,
+    val body: Color,
+    val dismiss: Color,
+    val symbol: UIKitSymbol?,
+    val symbolOptions: UIKitSymbolOptions?
+) {
+    companion object {
+        @Composable
+        @ReadOnlyComposable
+        fun default(
+            surface: Color = UIKitSystemColors.cardSurfaceColor,
+            header: Color = UIKitSystemColors.headerTextColor,
+            body: Color = UIKitColors.text.primary,
+            dismiss: Color = UIKitColors.text.primary,
+            symbol: UIKitSymbol? = TODO("Info Symbol"),
+            symbolOptions: UIKitSymbolOptions? = UIKitSymbolOptions(
+                symbolStyle = UIKitSymbolStyle.Monochrome(UIKitColors.text.primary),
+                symbolEffect = null,
+                weight = 1f
+            )
+        ) = UIKitInfoCardStyle(
+            surface = surface,
+            header = header,
+            body = body,
+            dismiss = dismiss,
+            symbol = symbol,
+            symbolOptions = symbolOptions
+        )
+
+        val Info: UIKitInfoCardStyle
+            @Composable @ReadOnlyComposable get() = default(
+                symbol = TODO("Info Symbol"),
+                symbolOptions = UIKitSymbolOptions(
+                    symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.accent.primary),
+                    symbolEffect = null,
+                    weight = 1f
+                )
+            )
+
+        val Accent: UIKitInfoCardStyle
+            @Composable @ReadOnlyComposable get() = default(
+                surface = UIKitColors.semantics.accent.fourth,
+                header = UIKitColors.semantics.accent.primary,
+                body = UIKitColors.text.primary,
+                dismiss = UIKitColors.text.primary,
+                symbol = TODO("Info Symbol Filled"),
+                symbolOptions = UIKitSymbolOptions(
+                    symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.accent.primary),
+                    symbolEffect = null,
+                    weight = 1f
+                )
+            )
+
+        val Success: UIKitInfoCardStyle
+            @Composable @ReadOnlyComposable get() = default(
+                surface = UIKitColors.semantics.positive.fourth,
+                header = UIKitColors.semantics.positive.primary,
+                body = UIKitColors.text.primary,
+                dismiss = UIKitColors.text.primary,
+                symbol = TODO("Checkmark Symbol Filled"),
+                symbolOptions = UIKitSymbolOptions(
+                    symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.positive.primary),
+                    symbolEffect = null,
+                    weight = 1f
+                )
+            )
+
+        val Warning: UIKitInfoCardStyle
+            @Composable @ReadOnlyComposable get() = default(
+                surface = UIKitColors.semantics.warning.fourth,
+                header = UIKitColors.semantics.warning.primary,
+                body = UIKitColors.text.primary,
+                dismiss = UIKitColors.text.primary,
+                symbol = TODO("Warning Symbol Filled"),
+                symbolOptions = UIKitSymbolOptions(
+                    symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.warning.primary),
+                    symbolEffect = null,
+                    weight = 1f
+                )
+            )
+
+        val Error: UIKitInfoCardStyle
+            @Composable @ReadOnlyComposable get() = default(
+                surface = UIKitColors.semantics.negative.fourth,
+                header = UIKitColors.semantics.negative.primary,
+                body = UIKitColors.text.primary,
+                dismiss = UIKitColors.text.primary,
+                symbol = TODO("Dismiss Symbol"),
+                symbolOptions = UIKitSymbolOptions(
+                    symbolStyle = UIKitSymbolStyle.Hierarchical(UIKitColors.semantics.negative.primary),
+                    symbolEffect = null,
+                    weight = 1f
+                )
+            )
+    }
 }
 
 @Composable
 fun UIKitInfoCard(
     modifier: Modifier = Modifier,
-    type: UIKitInfoCardType = Info,
-    background: Color = when(type) {
-        Info -> getUIKitColors().contentFillColorSecondaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorFourthBrush
-        Warning -> getUIKitColors().warningYellowColorFourthBrush
-        Success -> getUIKitColors().semantics.positive.fourth
-        Error -> getUIKitColors().errorRedColorFourthBrush
-    },
-    contentColor: Color = when(type) {
-        Info -> getUIKitColors().textFillColorPrimaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorPrimaryBrush
-        Warning -> getUIKitColors().warningYellowColorPrimaryBrush
-        Success -> getUIKitColors().successGreenColorPrimaryBrush
-        Error -> getUIKitColors().errorRedColorPrimaryBrush
-    },
-    icon: ImageVector? = when(type) {
-        Info -> FluentIcons.info(getUIKitColors().highlightColorPrimaryBrush, true)
-        HighlightInfo -> FluentIcons.Filled.info(getUIKitColors().highlightColorPrimaryBrush, true)
-        Warning -> FluentIcons.Filled.warning(getUIKitColors().warningYellowColorPrimaryBrush, true)
-        Success -> FluentIcons.Filled.checkmarkCircle(getUIKitColors().successGreenColorPrimaryBrush, true)
-        Error -> FluentIcons.Filled.dismissCircle(getUIKitColors().errorRedColorPrimaryBrush, true)
-    },
-    iconColor: Color = when(type) {
-        Info -> getUIKitColors().highlightColorPrimaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorPrimaryBrush
-        Warning -> getUIKitColors().warningYellowColorPrimaryBrush
-        Success -> getUIKitColors().successGreenColorPrimaryBrush
-        Error -> getUIKitColors().errorRedColorPrimaryBrush
-    },
-    shadowEnabled: Boolean = false,
-    title: String,
+    style: UIKitInfoCardStyle = UIKitInfoCardStyle.Info,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL1,
+    header: String,
     clickable: Boolean = false,
     onClick: () -> Unit = {},
     visible: Boolean = true,
     closeable: Boolean = true,
-    onClose: () -> Unit = {},
-    cornerRadius: Dp = getUIKitShapes().cardRounded,
+    onCloseRequest: () -> Unit = {},
+    shape: UIKitShape = UIKitShapes.card,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.mediumSpacing),
     body: (@Composable BoxScope.() -> Unit)? = null,
 ) {
@@ -143,16 +203,16 @@ fun UIKitInfoCard(
         Box {
             Column(
                 modifier = modifier
-                    .clip(RoundedCornerShape(cornerRadius))
+                    .clip(shape)
                     .then(
-                        if (shadowEnabled) {
-                            Modifier.dropShadow(
-                                shadow = UIKitShadowMaterial.getPrimary(),
-                                shape = RoundedCornerShape(cornerRadius)
+                        if (shadow != null) {
+                            Modifier.shadowUIKit(
+                                shadow = shadow,
+                                shape = shape
                             )
                         } else Modifier
                     )
-                    .background(background)
+                    .background(style.surface)
                     .clickableUIKit(
                         enabled = clickable,
                         onClick = onClick,
@@ -163,22 +223,22 @@ fun UIKitInfoCard(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (icon != null) {
-                        Icon(
+                    if (style.symbol != null) {
+                        UIKitIcon(
                             modifier = Modifier
-                                .size(UIKitTypography.body.lineHeight.value.dp),
-                            imageVector = icon,
-                            contentDescription = type.name,
-                            tint = iconColor
+                                .size(UIKitTypography.body.asGlyphSize()),
+                            symbol = style.symbol,
+                            contentDescription = TODO("添加本地化"),
+                            options = style.symbolOptions ?: UIKitSymbolOptions.default()
                         )
                     }
 
                     Spacer(Modifier.width(UIKitSpacing.basicSpacing))
 
                     Text(
-                        text = title,
-                        style = UIKitTypography.body,
-                        color = contentColor
+                        text = header,
+                        style = UIKitTypography.headline,
+                        color = style.header
                     )
                 }
 
@@ -202,15 +262,15 @@ fun UIKitInfoCard(
                         modifier = Modifier
                             .padding(UIKitSpacing.basicSpacing)
                             .clip(
-                                RoundedCornerShape(
-                                    maxOf(cornerRadius - UIKitSpacing.basicSpacing, getUIKitShapes().basicRounded)
+                                UIKitRoundedCornerShape(
+                                    maxOf(shape.topEnd - UIKitSpacing.basicSpacing, UIKitShapes.regular.topEnd)
                                 )
                             )
                             .size(
                                 (contentPadding.calculateTopPadding() - UIKitSpacing.basicSpacing) * 2 + UIKitTypography.body.lineHeight.value.dp
                             )
                             .clickableUIKit(
-                                onClick = onClose,
+                                onClick = onCloseRequest,
                                 indication = if (isDesktopOS()) null else UIKitInteraction.ripple()
                             ),
                         contentAlignment = Alignment.Center
@@ -220,7 +280,7 @@ fun UIKitInfoCard(
                                 .size(20.dp),
                             imageVector = FluentIcons.Dismiss,
                             contentDescription = "Close Info Bar",
-                            tint = getUIKitColors().textFillColorPrimaryBrush
+                            tint = UIKitColors.text.primary
                         )
                     }
                 }
@@ -232,66 +292,34 @@ fun UIKitInfoCard(
 @Composable
 fun UIKitInfoCard(
     modifier: Modifier = Modifier,
-    type: UIKitInfoCardType = Info,
-    background: Color = when(type) {
-        Info -> getUIKitColors().contentFillColorSecondaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorFourthBrush
-        Warning -> getUIKitColors().warningYellowColorFourthBrush
-        Success -> getUIKitColors().semantics.positive.fourth
-        Error -> getUIKitColors().errorRedColorFourthBrush
-    },
-    titleColor: Color = when(type) {
-        Info -> getUIKitColors().textFillColorPrimaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorPrimaryBrush
-        Warning -> getUIKitColors().warningYellowColorPrimaryBrush
-        Success -> getUIKitColors().successGreenColorPrimaryBrush
-        Error -> getUIKitColors().errorRedColorPrimaryBrush
-    },
-    icon: ImageVector? = when(type) {
-        Info -> FluentIcons.info(getUIKitColors().highlightColorPrimaryBrush, true)
-        HighlightInfo -> FluentIcons.Filled.info(getUIKitColors().highlightColorPrimaryBrush, true)
-        Warning -> FluentIcons.Filled.warning(getUIKitColors().warningYellowColorPrimaryBrush, true)
-        Success -> FluentIcons.Filled.checkmarkCircle(getUIKitColors().successGreenColorPrimaryBrush, true)
-        Error -> FluentIcons.Filled.dismissCircle(getUIKitColors().errorRedColorPrimaryBrush, true)
-    },
-    iconColor: Color = when(type) {
-        Info -> getUIKitColors().highlightColorPrimaryBrush
-        HighlightInfo -> getUIKitColors().highlightColorPrimaryBrush
-        Warning -> getUIKitColors().warningYellowColorPrimaryBrush
-        Success -> getUIKitColors().successGreenColorPrimaryBrush
-        Error -> getUIKitColors().errorRedColorPrimaryBrush
-    },
-    shadowEnabled: Boolean = false,
-    title: String,
+    style: UIKitInfoCardStyle = UIKitInfoCardStyle.Info,
+    shadow: List<UIKitShadowSchema>? = UIKitElevations.shadowL1,
+    header: String,
     clickable: Boolean = false,
     onClick: () -> Unit = {},
     visible: Boolean = true,
     closeable: Boolean = true,
-    onClose: () -> Unit = {},
-    cornerRadius: Dp = getUIKitShapes().cardRounded,
+    onCloseRequest: () -> Unit = {},
+    shape: UIKitShape = UIKitShapes.card,
     contentPadding: PaddingValues = PaddingValues(UIKitSpacing.mediumSpacing),
     body: String,
-    bodyColor: Color = getUIKitColors().textFillColorPrimaryBrush
+    textStyle: TextStyle = UIKitTypography.footnote
 ) = UIKitInfoCard(
     modifier = modifier,
-    type = type,
-    background = background,
-    contentColor = titleColor,
-    icon = icon,
-    iconColor = iconColor,
-    shadowEnabled = shadowEnabled,
-    title = title,
+    style = style,
+    shadow = shadow,
+    header = header,
     clickable = clickable,
     onClick = onClick,
     visible = visible,
     closeable = closeable,
-    onClose = onClose,
-    cornerRadius = cornerRadius,
-    contentPadding = contentPadding,
+    onCloseRequest = onCloseRequest,
+    shape = shape,
+    contentPadding = contentPadding
 ) {
     Text(
         text = body,
-        style = UIKitTypography.footnote,
-        color = bodyColor,
+        style = textStyle,
+        color = UIKitColors.text.primary
     )
 }

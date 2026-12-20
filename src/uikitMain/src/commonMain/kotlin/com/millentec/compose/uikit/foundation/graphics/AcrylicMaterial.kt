@@ -3,10 +3,10 @@ package com.millentec.compose.uikit.foundation.graphics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import com.millentec.compose.uikit.theme.UIKitAcrylicMaterial
+import com.millentec.compose.uikit.theme.token.UIKitShape
 import com.skydoves.cloudy.Sky
 import com.skydoves.cloudy.cloudy
 import com.skydoves.cloudy.rememberSky
@@ -38,7 +38,7 @@ fun rememberAcrylicMaterialState(): UIKitAcrylicMaterialState {
 fun Modifier.acrylicMaterial(
     state: UIKitAcrylicMaterialState,
     acrylicMaterial: UIKitAcrylicMaterial,
-    shape: Shape,
+    shape: UIKitShape,
     enabled: Boolean = true,
 ): Modifier {
     return this.cloudy(

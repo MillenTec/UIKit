@@ -28,13 +28,11 @@ import com.millentec.compose.uikit.foundation.helper.asGlyphSize
 import com.millentec.compose.uikit.icons.fluenticons.FluentIcons
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.ChevronArrowDown
 import com.millentec.compose.uikit.icons.fluenticons.regular.dp20.Wheelchair
-import com.millentec.compose.uikit.theme.LocalBackSurface
+import com.millentec.compose.uikit.theme.LocalUIKitBackSurface
+import com.millentec.compose.uikit.theme.UIKitBackSurfaceType
 import com.millentec.compose.uikit.theme.UIKitElevations
 import com.millentec.compose.uikit.theme.UIKitSystemColors
-import com.millentec.compose.uikit.theme.token.UIKitDefaultSize
-import com.millentec.compose.uikit.theme.token.UIKitMotions
-import com.millentec.compose.uikit.theme.token.UIKitSpacing
-import com.millentec.compose.uikit.theme.token.UIKitTypography
+import com.millentec.compose.uikit.theme.token.*
 
 @Composable
 @Preview
@@ -77,7 +75,7 @@ fun UIKitSettingsExpander(
             modifier = Modifier
                 .then(if (shadowEnabled) {
                     Modifier.shadowUIKit(
-                        shape = RoundedCornerShape(cornerRadius),
+                        shape = UIKitRoundedCornerShape(cornerRadius),
                         shadow = UIKitElevations.shadowL1
                     )
                 } else Modifier)
@@ -139,7 +137,7 @@ fun UIKitSettingsExpander(
                     )
                 )
             ) {
-                CompositionLocalProvider(LocalBackSurface provides background) {
+                CompositionLocalProvider(LocalUIKitBackSurface provides UIKitBackSurfaceType.Solid(background)) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()

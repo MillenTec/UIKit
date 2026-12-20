@@ -231,28 +231,48 @@ open class UIKitThemeLight : UIKitBasicTheme() {
         @Composable @ReadOnlyComposable get() = UIKitThemeSystem(
             applicationBackgroundColor = this.colors.surface.background,
 
-            controlSurfaceColor = this.colors.surface.top,
+            controlSurfaceColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.surfaceOverlay.top
+                is UIKitBackSurfaceType.Solid -> this.colors.surface.top
+            },
             controlTextColor = this.colors.text.primary,
-            controlBorderColor = this.colors.stroke.primary,
+            controlBorderColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.strokeOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.stroke.primary
+            },
 
             controlAccentColor = this.colors.semantics.accent.primary,
             controlAccentTextColor = this.colors.basicColors.white.primary,
             controlAccentBorderColor = this.colors.semantics.accent.primary,
 
-            controlDisabledColor = this.colors.surface.disabled,
-            controlDisabledTextColor = this.colors.text.disabled,
-            controlDisabledBorderColor = this.colors.stroke.disabled,
+            controlDisabledColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.surfaceOverlay.disabled
+                is UIKitBackSurfaceType.Solid -> this.colors.surface.disabled
+            },
+            controlDisabledTextColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.primary
+            },
+            controlDisabledBorderColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.strokeOverlay.disabled
+                is UIKitBackSurfaceType.Solid -> this.colors.stroke.disabled
+            },
 
             controlSelectedColor = this.colors.surface.overlay,
             controlSelectedTextColor = this.colors.semantics.accent.primary,
             controlSelectedBorderColor = this.colors.semantics.accent.primary,
 
-            cardSurfaceColor = when(LocalBackSurface.current) {
-                this.colors.surface.background -> this.colors.surface.surface
-                this.colors.surface.surfaceModal -> this.colors.surface.elevated
-                this.colors.surface.elevated -> this.colors.surface.overlay
-                this.colors.surface.overlay -> this.colors.surface.top
-                else -> this.colors.surface.surface
+            cardSurfaceColor = when (val surface = LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.surfaceOverlay.surface
+                is UIKitBackSurfaceType.Solid -> {
+                    when (surface.color) {
+                        this.colors.surface.background -> this.colors.surface.surface
+                        this.colors.surface.surfaceModal -> this.colors.surface.elevated
+                        this.colors.surface.elevated -> this.colors.surface.overlay
+                        this.colors.surface.overlay -> this.colors.surface.top
+                        else -> this.colors.surface.surface
+                    }
+                }
             },
             cardBorderColor = Color.Transparent,
 
@@ -260,15 +280,39 @@ open class UIKitThemeLight : UIKitBasicTheme() {
             modalSurfaceColor = this.colors.surface.background,
             modalMaskColor = Color.Black.copy(0.2f),
 
-            gridColor = this.colors.stroke.primary,
-            separatorColor = this.colors.stroke.primary,
+            gridColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.strokeOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.stroke.primary
+            },
+            separatorColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.strokeOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.stroke.primary
+            },
 
-            labelColor = this.colors.text.primary,
-            headerTextColor = this.colors.text.primary,
-            secondaryLabelColor = this.colors.text.secondary,
-            tertiaryLabelColor = this.colors.text.tertiary,
-            fourthLabelColor = this.colors.text.fourth,
-            placeholderTextColor = this.colors.text.secondary,
+            labelColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.primary
+            },
+            headerTextColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.primary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.primary
+            },
+            secondaryLabelColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.secondary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.secondary
+            },
+            tertiaryLabelColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.tertiary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.tertiary
+            },
+            fourthLabelColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.fourth
+                is UIKitBackSurfaceType.Solid -> this.colors.text.fourth
+            },
+            placeholderTextColor = when (LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.textOverlay.secondary
+                is UIKitBackSurfaceType.Solid -> this.colors.text.secondary
+            },
             linkTextColor = this.colors.semantics.accent.primary,
 
             selectedTextBackgroundColor = this.colors.semantics.accent.primary.copy(0.3f),
@@ -288,6 +332,20 @@ open class UIKitThemeLight : UIKitBasicTheme() {
                 surfaceDisabled = this.system.controlDisabledColor,
                 textDisabled = this.system.controlDisabledTextColor,
                 borderDisabled = this.system.controlDisabledBorderColor
+            ),
+            toggle = UIKitThemeComponents.UIKitToggleTheme(
+                surface = this.colors.surface.surface,
+                thumb = Color(0xFF666668),
+                border = this.system.controlBorderColor,
+                surfaceChecked = this.system.controlAccentColor,
+                thumbChecked = this.colors.basicColors.white.primary,
+                borderChecked = this.system.controlAccentColor,
+                surfaceDisabled = this.system.controlDisabledColor,
+                thumbDisabled = this.system.controlDisabledBorderColor,
+                borderDisabled = this.system.controlDisabledBorderColor,
+                surfaceCheckedDisabled = this.system.controlDisabledColor,
+                thumbCheckedDisabled = this.system.controlDisabledBorderColor,
+                borderCheckedDisabled = this.system.controlDisabledBorderColor
             ),
             menu = UIKitThemeComponents.UIKitMenuTheme(
                 surface = this.colors.surface.surface,
@@ -326,3 +384,13 @@ open class UIKitThemeLight : UIKitBasicTheme() {
             )
         )
 }
+
+val UIKitLight: UIKitThemeLight
+    get() {
+        if (light == null)
+            light = UIKitThemeLight()
+
+        return light!!
+    }
+
+private var light: UIKitThemeLight? = null

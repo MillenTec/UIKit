@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.millentec.compose.uikit.foundation.helper.uikitSwipeable
 import com.millentec.compose.uikit.foundation.layout.UIKitAlignment
-import com.millentec.compose.uikit.theme.getUIKitColors
-import com.millentec.compose.uikit.theme.getUIKitTheme
+import com.millentec.compose.uikit.theme.UIKitSystemColors
+import com.millentec.compose.uikit.theme.token.UIKitMotions
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -35,7 +35,7 @@ private fun Preview() {
             Box(
                 modifier = Modifier
                     .size(100.dp)
-                    .background(getUIKitColors().contentFillColorSecondaryBrush)
+                    .background(UIKitSystemColors.cardSurfaceColor)
             )
         }
     }
@@ -62,10 +62,9 @@ fun UIKitSwipeableFlyout(
         return sqrt(offset.x.pow(2) + offset.y.pow(2))
     }
 
-    val uikitTheme by rememberUpdatedState(getUIKitTheme())
+    val uikitMotions by rememberUpdatedState(UIKitMotions)
     val layoutDirection by rememberUpdatedState(LocalLayoutDirection.current)
     val stateCurrent by rememberUpdatedState(state)
-    val visibleCurrent by rememberUpdatedState(visible)
     val onDismissRequestCurrent by rememberUpdatedState(onDismissRequest)
     val swipeDirectionCurrent by rememberUpdatedState(swipeDirection)
 
@@ -110,8 +109,8 @@ fun UIKitSwipeableFlyout(
                             x = swipeDirectionCurrent.horizontalBias,
                             y = swipeDirectionCurrent.verticalBias
                         )) * 0.5f) {
-                        uikitTheme.animate.motionMediumDurationMillis
-                    } else uikitTheme.animate.motionRegularDurationMillis,
+                        uikitMotions.motionMedium
+                    } else uikitMotions.motionRegular,
                     easing = animateEasing.value
                 )
             )

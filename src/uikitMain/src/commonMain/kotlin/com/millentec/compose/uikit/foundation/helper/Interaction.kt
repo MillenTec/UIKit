@@ -18,8 +18,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import com.millentec.compose.uikit.theme.getUIKitAnimate
-import com.millentec.compose.uikit.theme.getUIKitColors
 import com.millentec.compose.uikit.theme.token.UIKitRectangleShape
 import com.millentec.compose.uikit.theme.token.UIKitShape
 
@@ -117,7 +115,7 @@ fun Modifier.clickableUIKit(
             animationSpec = tween(
                 durationMillis = if (isHovered && !isPressed)
                     UIKitMotions.transformRegular
-                else getUIKitAnimate().transformMomentaryDurationMillis
+                else UIKitMotions.transformMomentary
             )
         )
 

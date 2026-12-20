@@ -50,7 +50,18 @@ sealed class UIKitBasicTheme: IUIKitTheme {
 
 val LocalUIKitTheme = staticCompositionLocalOf { IUIKitTheme.Default }
 
-val LocalBackSurface = compositionLocalOf<Color> { error("Back surface not initialized.") }
+sealed class UIKitBackSurfaceType {
+    sealed class Material: UIKitBackSurfaceType() {
+        object Thin: Material()
+        object UltraThin: Material()
+        object Regular: Material()
+        object Thick: Material()
+    }
+
+    data class Solid(val color: Color): UIKitBackSurfaceType()
+}
+
+val LocalUIKitBackSurface = compositionLocalOf<UIKitBackSurfaceType> { error("Back surface not initialized.") }
 val LocalIsModal = compositionLocalOf { false }
 
 val UIKitTheme: IUIKitTheme

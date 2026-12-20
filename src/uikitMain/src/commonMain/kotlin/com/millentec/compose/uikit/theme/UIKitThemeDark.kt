@@ -247,12 +247,17 @@ open class UIKitThemeDark : UIKitBasicTheme() {
             controlSelectedTextColor = this.colors.semantics.accent.primary,
             controlSelectedBorderColor = this.colors.semantics.accent.primary,
 
-            cardSurfaceColor = when (LocalBackSurface.current) {
-                this.colors.surface.background -> this.colors.surface.surface
-                this.colors.surface.surfaceModal -> this.colors.surface.elevated
-                this.colors.surface.elevated -> this.colors.surface.overlay
-                this.colors.surface.overlay -> this.colors.surface.top
-                else -> this.colors.surface.surface
+            cardSurfaceColor = when (val surface = LocalUIKitBackSurface.current) {
+                is UIKitBackSurfaceType.Material -> this.materials.surfaceOverlay.surface
+                is UIKitBackSurfaceType.Solid -> {
+                    when (surface.color) {
+                        this.colors.surface.background -> this.colors.surface.surface
+                        this.colors.surface.surfaceModal -> this.colors.surface.elevated
+                        this.colors.surface.elevated -> this.colors.surface.overlay
+                        this.colors.surface.overlay -> this.colors.surface.top
+                        else -> this.colors.surface.surface
+                    }
+                }
             },
             cardBorderColor = Color.Transparent,
 
@@ -288,6 +293,20 @@ open class UIKitThemeDark : UIKitBasicTheme() {
                 surfaceDisabled = this.system.controlDisabledColor,
                 textDisabled = this.system.controlDisabledTextColor,
                 borderDisabled = this.system.controlDisabledBorderColor
+            ),
+            toggle = UIKitThemeComponents.UIKitToggleTheme(
+                surface = this.colors.surface.surface,
+                thumb = Color(0xFF7D7D7F),
+                border = this.system.controlBorderColor,
+                surfaceChecked = this.system.controlAccentColor,
+                thumbChecked = this.colors.basicColors.white.primary,
+                borderChecked = this.system.controlAccentColor,
+                surfaceDisabled = this.system.controlDisabledColor,
+                thumbDisabled = this.system.controlDisabledBorderColor,
+                borderDisabled = this.system.controlDisabledBorderColor,
+                surfaceCheckedDisabled = this.system.controlDisabledColor,
+                thumbCheckedDisabled = this.system.controlDisabledBorderColor,
+                borderCheckedDisabled = this.system.controlDisabledBorderColor
             ),
             menu = UIKitThemeComponents.UIKitMenuTheme(
                 surface = this.colors.surface.surface,
@@ -326,3 +345,13 @@ open class UIKitThemeDark : UIKitBasicTheme() {
             )
         )
 }
+
+val UIKitDark: UIKitThemeDark
+    get() {
+        if (dark == null)
+            dark = UIKitThemeDark()
+
+        return dark!!
+    }
+
+private var dark: UIKitThemeDark? = null

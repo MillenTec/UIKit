@@ -3,6 +3,7 @@ package com.millentec.compose.uikit.foundation.graphics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import com.millentec.compose.uikit.theme.UIKitShadowSchema
+import com.millentec.compose.uikit.theme.token.UIKitShape
 
 fun Modifier.shadowUIKit(
     shape: UIKitShape,

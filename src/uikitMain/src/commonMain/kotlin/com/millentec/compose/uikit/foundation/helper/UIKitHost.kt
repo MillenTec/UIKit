@@ -8,7 +8,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import com.millentec.compose.uikit.component.flyout.UIKitFlyouter
 import com.millentec.compose.uikit.theme.IUIKitTheme
-import com.millentec.compose.uikit.theme.LocalBackSurface
+import com.millentec.compose.uikit.theme.LocalUIKitBackSurface
+import com.millentec.compose.uikit.theme.UIKitBackSurfaceType
 import com.millentec.compose.uikit.theme.UIKitTheme
 
 @Composable
@@ -22,7 +23,7 @@ fun UIKitHost(
                 .fillMaxSize()
                 .background(UIKitTheme.system.applicationBackgroundColor)
         ) {
-            CompositionLocalProvider(LocalBackSurface provides UIKitTheme.system.applicationBackgroundColor) {
+            CompositionLocalProvider(LocalUIKitBackSurface provides UIKitBackSurfaceType.Solid(UIKitTheme.system.applicationBackgroundColor)) {
                 UIKitOutsideClickHost {
                     UIKitFlyouter {
                         content()
